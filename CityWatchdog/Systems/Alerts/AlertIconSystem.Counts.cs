@@ -519,6 +519,20 @@ namespace CityWatchdog.Systems
                 return true;
             }
 
+            if (index >= 63 && index <= 64 && m_VisitorNotificationParameterQuery.TryGetSingleton(out VisitorNotificationParameterData visitor))
+            {
+                matcher = PrefabMatcher(index == 63
+                    ? visitor.m_CrowdedNotificationPrefab
+                    : visitor.m_NoVisitorsNotificationPrefab);
+                return true;
+            }
+
+            if (index == 65 && m_ParkNotificationParameterQuery.TryGetSingleton(out ParkNotificationParameterData park))
+            {
+                matcher = PrefabMatcher(park.m_LowMaintenanceNotificationPrefab);
+                return true;
+            }
+
             return false;
         }
 
