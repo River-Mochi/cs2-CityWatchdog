@@ -41,6 +41,8 @@ namespace CityWatchdog.Systems
         private EntityQuery m_ResourceConnectionNotificationParameterQuery;
         private EntityQuery m_RouteNotificationParameterQuery;
         private EntityQuery m_TransportLineNotificationParameterQuery;
+        private EntityQuery m_VisitorNotificationParameterQuery;
+        private EntityQuery m_ParkNotificationParameterQuery;
 
         protected override void OnGameLoaded(Context serializationContext) {
             base.OnGameLoaded(serializationContext);
@@ -65,6 +67,8 @@ namespace CityWatchdog.Systems
             SetResourceConnectionNotifications();
             SetRouteNotifications();
             SetTransportLineNotifications();
+            SetVisitorNotifications();
+            SetParkNotifications();
     #if DEBUG
             Debug();
     #endif
@@ -108,6 +112,8 @@ namespace CityWatchdog.Systems
             m_ResourceConnectionNotificationParameterQuery = GetEntityQuery(ComponentType.ReadOnly<ResourceConnectionData>());
             m_RouteNotificationParameterQuery = GetEntityQuery(ComponentType.ReadOnly<RouteConfigurationData>());
             m_TransportLineNotificationParameterQuery = GetEntityQuery(ComponentType.ReadOnly<TransportLineData>());
+            m_VisitorNotificationParameterQuery = GetEntityQuery(ComponentType.ReadOnly<VisitorNotificationParameterData>());
+            m_ParkNotificationParameterQuery = GetEntityQuery(ComponentType.ReadOnly<ParkNotificationParameterData>());
             RequireForUpdate(m_ElectricParameterQuery);
             RequireForUpdate(m_WaterPipeParameterQuery);
             RequireForUpdate(m_BuildingConfigurationDataQuery);
@@ -172,6 +178,8 @@ namespace CityWatchdog.Systems
             SetResourceConnectionNotifications(false);
             SetRouteNotifications(false);
             SetTransportLineNotifications(false);
+            SetVisitorNotifications(false);
+            SetParkNotifications(false);
 
             RefreshIcon();
         }
@@ -198,6 +206,8 @@ namespace CityWatchdog.Systems
             SetResourceConnectionNotifications(false);
             SetRouteNotifications(false);
             SetTransportLineNotifications(false);
+            SetVisitorNotifications(false);
+            SetParkNotifications(false);
 
             RefreshIcon();
         }
@@ -280,6 +290,9 @@ namespace CityWatchdog.Systems
             notification.RoutePathfindNotification = enabled;
             notification.RouteGateBypassNotification = enabled;
             notification.TransportLineVehicleNotification = enabled;
+            notification.VisitorCrowdedNotification = enabled;
+            notification.VisitorNoVisitorsNotification = enabled;
+            notification.ParkLowMaintenanceNotification = enabled;
         }
 
 

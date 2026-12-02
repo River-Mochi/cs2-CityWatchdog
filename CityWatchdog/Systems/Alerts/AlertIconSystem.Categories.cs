@@ -21,6 +21,38 @@ namespace CityWatchdog.Systems
 
     public partial class AlertIconSystem
     {
+        public void EnableVisitorCrowdedNotification(bool value, bool refresh = false) {
+            if (m_VisitorNotificationParameterQuery.TryGetSingleton(out VisitorNotificationParameterData visitor)) {
+                SetNotificationIconDisplayEnabled(visitor.m_CrowdedNotificationPrefab, value);
+            }
+            if (refresh) RefreshIcon();
+        }
+
+        public void EnableVisitorNoVisitorsNotification(bool value, bool refresh = false) {
+            if (m_VisitorNotificationParameterQuery.TryGetSingleton(out VisitorNotificationParameterData visitor)) {
+                SetNotificationIconDisplayEnabled(visitor.m_NoVisitorsNotificationPrefab, value);
+            }
+            if (refresh) RefreshIcon();
+        }
+
+        public void SetVisitorNotifications(bool refresh = true) {
+            EnableVisitorCrowdedNotification(CwdSettings.Instance.Notification.VisitorCrowdedNotification);
+            EnableVisitorNoVisitorsNotification(CwdSettings.Instance.Notification.VisitorNoVisitorsNotification);
+            if (refresh) RefreshIcon();
+        }
+
+        public void EnableParkLowMaintenanceNotification(bool value, bool refresh = false) {
+            if (m_ParkNotificationParameterQuery.TryGetSingleton(out ParkNotificationParameterData park)) {
+                SetNotificationIconDisplayEnabled(park.m_LowMaintenanceNotificationPrefab, value);
+            }
+            if (refresh) RefreshIcon();
+        }
+
+        public void SetParkNotifications(bool refresh = true) {
+            EnableParkLowMaintenanceNotification(CwdSettings.Instance.Notification.ParkLowMaintenanceNotification);
+            if (refresh) RefreshIcon();
+        }
+
         public void EnableTransportLineNotification(TransportLineNotificationIcon transportLineNotificationIcon, bool value, bool refresh = false) {
             TransportLineData singleton = m_TransportLineNotificationParameterQuery.GetSingleton<TransportLineData>();
             if (transportLineNotificationIcon == TransportLineNotificationIcon.VehicleNotification) {

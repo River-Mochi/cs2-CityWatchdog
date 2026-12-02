@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "Pathfinding failed",
   "RouteGateBypassNotification": "Gate Bypass Exists",
   "TransportLine": "TRANSPORT LINE",
-  "TransportLineVehicleNotification": "No vehicles"
+  "TransportLineVehicleNotification": "No vehicles",
+  "Visitor": "VISITORS",
+  "VisitorCrowdedNotification": "Crowded",
+  "VisitorNoVisitorsNotification": "No visitors",
+  "Park": "PARK",
+  "ParkLowMaintenanceNotification": "Low maintenance"
 }

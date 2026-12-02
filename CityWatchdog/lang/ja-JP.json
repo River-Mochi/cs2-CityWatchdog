@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "経路探索失敗",
   "RouteGateBypassNotification": "ゲート迂回あり",
   "TransportLine": "交通路線",
-  "TransportLineVehicleNotification": "車両なし"
+  "TransportLineVehicleNotification": "車両なし",
+  "Visitor": "訪問者",
+  "VisitorCrowdedNotification": "混雑",
+  "VisitorNoVisitorsNotification": "訪問者なし",
+  "Park": "公園",
+  "ParkLowMaintenanceNotification": "メンテナンス不足"
 }

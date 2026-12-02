@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "หาเส้นทางไม่สำเร็จ",
   "RouteGateBypassNotification": "มีทางเลี่ยงประตู",
   "TransportLine": "สายขนส่ง",
-  "TransportLineVehicleNotification": "ไม่มียานพาหนะ"
+  "TransportLineVehicleNotification": "ไม่มียานพาหนะ",
+  "Visitor": "ผู้เยี่ยมชม",
+  "VisitorCrowdedNotification": "แออัด",
+  "VisitorNoVisitorsNotification": "ไม่มีผู้เยี่ยมชม",
+  "Park": "สวนสาธารณะ",
+  "ParkLowMaintenanceNotification": "การบำรุงรักษาต่ำ"
 }

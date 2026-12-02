@@ -187,6 +187,9 @@ namespace CityWatchdog.Systems
             m_RouteGateBypassNotificationBinding = AddBoolBindingAndTriggerBinding(nameof(CwdSettings.Instance.Notification.RouteGateBypassNotification), CwdSettings.Instance.Notification.RouteGateBypassNotification, OnRouteGateBypassNotificationToggle);
 
             m_TransportLineVehicleNotificationBinding = AddBoolBindingAndTriggerBinding(nameof(CwdSettings.Instance.Notification.TransportLineVehicleNotification), CwdSettings.Instance.Notification.TransportLineVehicleNotification, OnTransportLineVehicleNotificationToggle);
+            m_VisitorCrowdedNotificationBinding = AddBoolBindingAndTriggerBinding(nameof(CwdSettings.Instance.Notification.VisitorCrowdedNotification), CwdSettings.Instance.Notification.VisitorCrowdedNotification, OnVisitorCrowdedNotificationToggle);
+            m_VisitorNoVisitorsNotificationBinding = AddBoolBindingAndTriggerBinding(nameof(CwdSettings.Instance.Notification.VisitorNoVisitorsNotification), CwdSettings.Instance.Notification.VisitorNoVisitorsNotification, OnVisitorNoVisitorsNotificationToggle);
+            m_ParkLowMaintenanceNotificationBinding = AddBoolBindingAndTriggerBinding(nameof(CwdSettings.Instance.Notification.ParkLowMaintenanceNotification), CwdSettings.Instance.Notification.ParkLowMaintenanceNotification, OnParkLowMaintenanceNotificationToggle);
         }
     }
 }

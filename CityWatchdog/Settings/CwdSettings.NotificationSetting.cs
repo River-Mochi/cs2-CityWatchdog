@@ -94,6 +94,9 @@ namespace CityWatchdog
             public bool RouteGateBypassNotification { get; set; }
 
             public bool TransportLineVehicleNotification { get; set; }
+            public bool VisitorCrowdedNotification { get; set; } = true;
+            public bool VisitorNoVisitorsNotification { get; set; } = true;
+            public bool ParkLowMaintenanceNotification { get; set; } = true;
 
             // Copies every notification flag from another snapshot. Used by the in-city preset slots
             // (save = copy live -> preset; load = copy preset -> live). Unlike SHOW ICONS, a preset
@@ -177,6 +180,9 @@ namespace CityWatchdog
                 RouteGateBypassNotification = other.RouteGateBypassNotification;
 
                 TransportLineVehicleNotification = other.TransportLineVehicleNotification;
+                VisitorCrowdedNotification = other.VisitorCrowdedNotification;
+                VisitorNoVisitorsNotification = other.VisitorNoVisitorsNotification;
+                ParkLowMaintenanceNotification = other.ParkLowMaintenanceNotification;
             }
 
             public void SetDefaults() {
@@ -257,6 +263,9 @@ namespace CityWatchdog
                 RouteGateBypassNotification = true;
 
                 TransportLineVehicleNotification = true;
+                VisitorCrowdedNotification = true;
+                VisitorNoVisitorsNotification = true;
+                ParkLowMaintenanceNotification = true;
             }
         }
     }

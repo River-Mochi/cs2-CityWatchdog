@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "Rota falhou",
   "RouteGateBypassNotification": "Existe um desvio no portão",
   "TransportLine": "LINHA DE TRANSPORTE",
-  "TransportLineVehicleNotification": "Sem veículos"
+  "TransportLineVehicleNotification": "Sem veículos",
+  "Visitor": "VISITANTES",
+  "VisitorCrowdedNotification": "Lotado",
+  "VisitorNoVisitorsNotification": "Sem visitantes",
+  "Park": "PARQUE",
+  "ParkLowMaintenanceNotification": "Manutenção insuficiente"
 }

@@ -72,6 +72,27 @@ namespace CityWatchdog.Systems
             builder.AppendLine($"Tracked CWD prefabs missing NotificationIconDisplayData: {missingTrackedRows.Count}");
             builder.AppendLine();
 
+            builder.AppendLine("--- 1.7 PREFAB ICON MAPPING ---");
+            if (TryGetQuerySingleton(m_VisitorNotificationParameterQuery, out VisitorNotificationParameterData visitor))
+            {
+                AppendPatchIconMapping(builder, visitor.m_CrowdedNotificationPrefab, "VisitorCrowdedNotification", "Crowded.svg");
+                AppendPatchIconMapping(builder, visitor.m_NoVisitorsNotificationPrefab, "VisitorNoVisitorsNotification", "NoVisitors.svg");
+            }
+            else
+            {
+                builder.AppendLine("Visitor notification parameters unavailable");
+            }
+
+            if (TryGetQuerySingleton(m_ParkNotificationParameterQuery, out ParkNotificationParameterData park))
+            {
+                AppendPatchIconMapping(builder, park.m_LowMaintenanceNotificationPrefab, "ParkLowMaintenanceNotification", "NoMaintenance.svg");
+            }
+            else
+            {
+                builder.AppendLine("Park notification parameters unavailable");
+            }
+            builder.AppendLine();
+
             AppendAuditSection(builder, "CWD TRACKED PREFABS FOUND", trackedRows);
             AppendAuditSection(builder, "UNTRACKED GAME NOTIFICATION ICON PREFABS - REVIEW THESE AFTER PATCHES", untrackedGameNotificationRows);
             AppendAuditSection(builder, "UNTRACKED OTHER NOTIFICATION PREFABS - OFTEN TOOL/MARKER/EDITOR ITEMS", untrackedOtherRows);
@@ -79,6 +100,14 @@ namespace CityWatchdog.Systems
 
             builder.AppendLine("=== End City Watchdog Notification Coverage Audit ===");
             return builder.ToString();
+        }
+
+        private void AppendPatchIconMapping(StringBuilder builder, Entity entity, string settingName, string expectedFile)
+        {
+            NotificationIconPrefab? prefab = TryGetNotificationIconPrefab(entity);
+            string actualIcon = prefab == null ? string.Empty : ImageSystem.GetIcon(prefab) ?? string.Empty;
+            bool matches = actualIcon.EndsWith("/" + expectedFile, StringComparison.OrdinalIgnoreCase);
+            builder.AppendLine($"- setting={settingName} | prefab=\"{Clean(prefab?.name)}\" | expected=\"{expectedFile}\" | actual=\"{Clean(actualIcon)}\" | match={matches}");
         }
 
         private Dictionary<Entity, string> BuildTrackedNotificationPrefabMap()
@@ -199,6 +228,17 @@ namespace CityWatchdog.Systems
             if (TryGetQuerySingleton(m_TransportLineNotificationParameterQuery, out TransportLineData transportLine))
             {
                 AddTracked(tracked, transportLine.m_VehicleNotification, "TransportLineVehicleNotification");
+            }
+
+            if (TryGetQuerySingleton(m_VisitorNotificationParameterQuery, out VisitorNotificationParameterData visitor))
+            {
+                AddTracked(tracked, visitor.m_CrowdedNotificationPrefab, "VisitorCrowdedNotification");
+                AddTracked(tracked, visitor.m_NoVisitorsNotificationPrefab, "VisitorNoVisitorsNotification");
+            }
+
+            if (TryGetQuerySingleton(m_ParkNotificationParameterQuery, out ParkNotificationParameterData park))
+            {
+                AddTracked(tracked, park.m_LowMaintenanceNotificationPrefab, "ParkLowMaintenanceNotification");
             }
 
             return tracked;

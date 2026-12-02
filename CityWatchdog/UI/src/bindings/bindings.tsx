@@ -117,6 +117,9 @@ export const ResourceConnectionFishingPierNotConnectedNotificationBinding$ = bin
 export const RoutePathfindNotificationBinding$ = bindValue<boolean>(mod.id, "RoutePathfindNotification");
 export const RouteGateBypassNotificationBinding$ = bindValue<boolean>(mod.id, "RouteGateBypassNotification");
 export const TransportLineVehicleNotificationBinding$ = bindValue<boolean>(mod.id, "TransportLineVehicleNotification");
+export const VisitorCrowdedNotificationBinding$ = bindValue<boolean>(mod.id, "VisitorCrowdedNotification");
+export const VisitorNoVisitorsNotificationBinding$ = bindValue<boolean>(mod.id, "VisitorNoVisitorsNotification");
+export const ParkLowMaintenanceNotificationBinding$ = bindValue<boolean>(mod.id, "ParkLowMaintenanceNotification");
 
 export const OnControlPanelBindingToggle = (enable: boolean) => trigger(mod.id, "ControlPanelEnabled", enable);
 export const OnToggleAllNotifications = (enable: boolean) => trigger(mod.id, "ToggleAllNotifications", enable);
@@ -202,3 +205,6 @@ export const OnResourceConnectionFishingPierNotConnectedNotificationBindingToggl
 export const OnRoutePathfindNotificationBindingToggle = (enable: boolean) => trigger(mod.id, "RoutePathfindNotification", enable);
 export const OnRouteGateBypassNotificationBindingToggle = (enable: boolean) => trigger(mod.id, "RouteGateBypassNotification", enable);
 export const OnTransportLineVehicleNotificationBindingToggle = (enable: boolean) => trigger(mod.id, "TransportLineVehicleNotification", enable);
+export const OnVisitorCrowdedNotificationBindingToggle = (enable: boolean) => trigger(mod.id, "VisitorCrowdedNotification", enable);
+export const OnVisitorNoVisitorsNotificationBindingToggle = (enable: boolean) => trigger(mod.id, "VisitorNoVisitorsNotification", enable);
+export const OnParkLowMaintenanceNotificationBindingToggle = (enable: boolean) => trigger(mod.id, "ParkLowMaintenanceNotification", enable);

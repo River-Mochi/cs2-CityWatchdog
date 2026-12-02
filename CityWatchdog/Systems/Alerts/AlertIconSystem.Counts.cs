@@ -19,7 +19,7 @@ namespace CityWatchdog.Systems
 
     public partial class AlertIconSystem
     {
-        public const int NotificationCountLength = 63;
+        public const int NotificationCountLength = 66;
         private readonly Dictionary<int, int> m_NextNotificationEntityOffsets = new();
 
         public int[] GetNotificationCounts()
@@ -205,6 +205,25 @@ namespace CityWatchdog.Systems
             if (m_TransportLineNotificationParameterQuery.TryGetSingleton(out TransportLineData transport))
             {
                 counts[index++] = Count(transport.m_VehicleNotification);
+            }
+            else
+            {
+                index++;
+            }
+
+            if (m_VisitorNotificationParameterQuery.TryGetSingleton(out VisitorNotificationParameterData visitor))
+            {
+                counts[index++] = Count(visitor.m_CrowdedNotificationPrefab);
+                counts[index++] = Count(visitor.m_NoVisitorsNotificationPrefab);
+            }
+            else
+            {
+                index += 2;
+            }
+
+            if (m_ParkNotificationParameterQuery.TryGetSingleton(out ParkNotificationParameterData park))
+            {
+                counts[index++] = Count(park.m_LowMaintenanceNotificationPrefab);
             }
             else
             {

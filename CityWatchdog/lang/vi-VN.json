@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "Tìm đường thất bại",
   "RouteGateBypassNotification": "Có đường vòng cổng",
   "TransportLine": "TUYẾN VẬN TẢI",
-  "TransportLineVehicleNotification": "Không có xe"
+  "TransportLineVehicleNotification": "Không có xe",
+  "Visitor": "KHÁCH THAM QUAN",
+  "VisitorCrowdedNotification": "Đông đúc",
+  "VisitorNoVisitorsNotification": "Không có khách tham quan",
+  "Park": "CÔNG VIÊN",
+  "ParkLowMaintenanceNotification": "Bảo trì kém"
 }

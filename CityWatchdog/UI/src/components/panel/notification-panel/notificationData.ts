@@ -82,6 +82,10 @@ import {
     TrafficTrackConnectionNotificationBinding$,
     TrafficTrainConnectionNotificationBinding$,
     TransportLineVehicleNotificationBinding$,
+    VisitorCrowdedNotificationBinding$, VisitorNoVisitorsNotificationBinding$,
+    ParkLowMaintenanceNotificationBinding$,
+    OnVisitorCrowdedNotificationBindingToggle, OnVisitorNoVisitorsNotificationBindingToggle,
+    OnParkLowMaintenanceNotificationBindingToggle,
     WaterPipeDirtyWaterNotificationBinding$,
     WaterPipeDirtyWaterPumpNotificationBinding$,
     WaterPipeNotEnoughGroundwaterNotificationBinding$,
@@ -356,13 +360,25 @@ export const sections: NotificationSection[] = [
             { icon: icon("NoVehicles"), localeId: "TransportLineVehicleNotification", countIndex: 62, binding: TransportLineVehicleNotificationBinding$, onToggle: OnTransportLineVehicleNotificationBindingToggle },
         ],
     },
-    // Appended LAST (not inserted alphabetically) so every existing section keeps its bit position in
-    // PanelCollapsedSectionsMask — inserting this earlier in the array would shift every later
-    // section's saved collapse-state bit and silently scramble players' existing settings.
+    // This section stays at its original position to preserve saved collapse-mask bits.
     {
         localeId: "Other",
         items: [
             { icon: icon("LevelingBuilding"), localeId: "BuildingLevelingNotification", countIndex: 24, binding: BuildingLevelingNotificationBinding$, onToggle: OnBuildingLevelingNotificationBindingToggle, optional: true },
+        ],
+    },
+    // Keep new sections after the existing 17 sections to preserve saved collapse-mask bits.
+    {
+        localeId: "Visitor",
+        items: [
+            { icon: icon("Crowded"), localeId: "VisitorCrowdedNotification", countIndex: 63, binding: VisitorCrowdedNotificationBinding$, onToggle: OnVisitorCrowdedNotificationBindingToggle },
+            { icon: icon("NoVisitors"), localeId: "VisitorNoVisitorsNotification", countIndex: 64, binding: VisitorNoVisitorsNotificationBinding$, onToggle: OnVisitorNoVisitorsNotificationBindingToggle },
+        ],
+    },
+    {
+        localeId: "Park",
+        items: [
+            { icon: icon("NoMaintenance"), localeId: "ParkLowMaintenanceNotification", countIndex: 65, binding: ParkLowMaintenanceNotificationBinding$, onToggle: OnParkLowMaintenanceNotificationBindingToggle },
         ],
     },
 ];

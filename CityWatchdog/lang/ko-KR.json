@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "경로 탐색 실패",
   "RouteGateBypassNotification": "게이트 우회 있음",
   "TransportLine": "운송 노선",
-  "TransportLineVehicleNotification": "차량 없음"
+  "TransportLineVehicleNotification": "차량 없음",
+  "Visitor": "방문객",
+  "VisitorCrowdedNotification": "혼잡",
+  "VisitorNoVisitorsNotification": "방문객 없음",
+  "Park": "공원",
+  "ParkLowMaintenanceNotification": "유지 관리 부족"
 }

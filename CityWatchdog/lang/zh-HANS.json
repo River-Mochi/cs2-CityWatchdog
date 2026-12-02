@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "寻路失败",
   "RouteGateBypassNotification": "存在闸门绕行",
   "TransportLine": "运输线路",
-  "TransportLineVehicleNotification": "没有车辆"
+  "TransportLineVehicleNotification": "没有车辆",
+  "Visitor": "游客",
+  "VisitorCrowdedNotification": "拥挤",
+  "VisitorNoVisitorsNotification": "没有游客",
+  "Park": "公园",
+  "ParkLowMaintenanceNotification": "维护不足"
 }

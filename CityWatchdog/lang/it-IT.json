@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "Percorso fallito",
   "RouteGateBypassNotification": "Deviazione cancello attiva",
   "TransportLine": "LINEA TRASPORTO",
-  "TransportLineVehicleNotification": "Nessun veicolo"
+  "TransportLineVehicleNotification": "Nessun veicolo",
+  "Visitor": "VISITATORI",
+  "VisitorCrowdedNotification": "Affollato",
+  "VisitorNoVisitorsNotification": "Nessun visitatore",
+  "Park": "PARCO",
+  "ParkLowMaintenanceNotification": "Manutenzione insufficiente"
 }

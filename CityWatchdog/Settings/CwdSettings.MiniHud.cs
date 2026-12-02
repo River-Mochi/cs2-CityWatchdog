@@ -172,12 +172,16 @@ namespace CityWatchdog
         [SettingsUIHidden]
         public bool MiniHudGlassStyle { get; set; }
 
-        // Two 31-bit masks persist the 62 row favorites without exposing 62 Options toggles.
+        // Existing masks retain the favorite bits for count indices 0–62.
         [SettingsUIHidden]
         public int MiniHudFavoriteMaskLow { get; set; }
 
         [SettingsUIHidden]
         public int MiniHudFavoriteMaskHigh { get; set; }
+
+        // Count indices 63 and above use a separate mask, preserving older saved favorites.
+        [SettingsUIHidden]
+        public int MiniHudFavoriteMaskExtra { get; set; }
 
         [SettingsUIHidden]
         public int MiniHudPositionX { get; set; }
@@ -372,6 +376,7 @@ namespace CityWatchdog
         {
             MiniHudFavoriteMaskLow = kMiniHudRecommendedFavoriteMaskLow;
             MiniHudFavoriteMaskHigh = kMiniHudRecommendedFavoriteMaskHigh;
+            MiniHudFavoriteMaskExtra = 0;
         }
 
         private static void OnMiniHudEnabledChanged(bool value) => GetUISystem()?.UpdateMiniHudEnabledBinding(value);

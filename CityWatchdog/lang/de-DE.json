@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "Wegfindung fehlgeschlagen",
   "RouteGateBypassNotification": "Tor-Umgehung vorhanden",
   "TransportLine": "TRANSPORTLINIE",
-  "TransportLineVehicleNotification": "Keine Fahrzeuge"
+  "TransportLineVehicleNotification": "Keine Fahrzeuge",
+  "Visitor": "BESUCHER",
+  "VisitorCrowdedNotification": "Überfüllt",
+  "VisitorNoVisitorsNotification": "Keine Besucher",
+  "Park": "PARK",
+  "ParkLowMaintenanceNotification": "Geringe Wartung"
 }

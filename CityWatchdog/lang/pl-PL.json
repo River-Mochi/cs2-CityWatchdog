@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "Nie znaleziono trasy",
   "RouteGateBypassNotification": "Objazd bramy aktywny",
   "TransportLine": "LINIA TRANSPORTU",
-  "TransportLineVehicleNotification": "Brak pojazdów"
+  "TransportLineVehicleNotification": "Brak pojazdów",
+  "Visitor": "ODWIEDZAJĄCY",
+  "VisitorCrowdedNotification": "Tłok",
+  "VisitorNoVisitorsNotification": "Brak odwiedzających",
+  "Park": "PARK",
+  "ParkLowMaintenanceNotification": "Niedostateczna konserwacja"
 }

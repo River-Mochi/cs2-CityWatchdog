@@ -94,6 +94,9 @@ namespace CityWatchdog.Systems
         private BoolBinding m_RouteGateBypassNotificationBinding = null!;
 
         private BoolBinding m_TransportLineVehicleNotificationBinding = null!;
+        private BoolBinding m_VisitorCrowdedNotificationBinding = null!;
+        private BoolBinding m_VisitorNoVisitorsNotificationBinding = null!;
+        private BoolBinding m_ParkLowMaintenanceNotificationBinding = null!;
 
         #region OnElectricityNotificationToggle
         private void OnElectricityElectricityNotificationToggle(bool value) {
@@ -462,6 +465,24 @@ namespace CityWatchdog.Systems
         }
         #endregion
 
+        private void OnVisitorCrowdedNotificationToggle(bool value) {
+            m_VisitorCrowdedNotificationBinding.Update(value);
+            CwdSettings.Instance.Notification.VisitorCrowdedNotification = value;
+            m_AlertIconSystem.EnableVisitorCrowdedNotification(value, true);
+        }
+
+        private void OnVisitorNoVisitorsNotificationToggle(bool value) {
+            m_VisitorNoVisitorsNotificationBinding.Update(value);
+            CwdSettings.Instance.Notification.VisitorNoVisitorsNotification = value;
+            m_AlertIconSystem.EnableVisitorNoVisitorsNotification(value, true);
+        }
+
+        private void OnParkLowMaintenanceNotificationToggle(bool value) {
+            m_ParkLowMaintenanceNotificationBinding.Update(value);
+            CwdSettings.Instance.Notification.ParkLowMaintenanceNotification = value;
+            m_AlertIconSystem.EnableParkLowMaintenanceNotification(value, true);
+        }
+
         private void ToggleAllNotificationsFromHotkey()
         {
             bool enabled = !AreAllNotificationSettingsEnabled();
@@ -559,6 +580,9 @@ namespace CityWatchdog.Systems
             m_RoutePathfindNotificationBinding.Update(enabled);
             m_RouteGateBypassNotificationBinding.Update(enabled);
             m_TransportLineVehicleNotificationBinding.Update(enabled);
+            m_VisitorCrowdedNotificationBinding.Update(enabled);
+            m_VisitorNoVisitorsNotificationBinding.Update(enabled);
+            m_ParkLowMaintenanceNotificationBinding.Update(enabled);
         }
 
         // Holding 1 or 2 saves the current checkbox layout into that slot.
@@ -718,6 +742,9 @@ namespace CityWatchdog.Systems
             m_RouteGateBypassNotificationBinding.Update(n.RouteGateBypassNotification);
 
             m_TransportLineVehicleNotificationBinding.Update(n.TransportLineVehicleNotification);
+            m_VisitorCrowdedNotificationBinding.Update(n.VisitorCrowdedNotification);
+            m_VisitorNoVisitorsNotificationBinding.Update(n.VisitorNoVisitorsNotification);
+            m_ParkLowMaintenanceNotificationBinding.Update(n.ParkLowMaintenanceNotification);
         }
 
         private static void TrySavePresetSettings(string tag)
@@ -801,7 +828,10 @@ namespace CityWatchdog.Systems
                    notification.ResourceConnectionFishingPierNotConnectedNotification &&
                    notification.RoutePathfindNotification &&
                    notification.RouteGateBypassNotification &&
-                   notification.TransportLineVehicleNotification;
+                   notification.TransportLineVehicleNotification &&
+                   notification.VisitorCrowdedNotification &&
+                   notification.VisitorNoVisitorsNotification &&
+                   notification.ParkLowMaintenanceNotification;
         }
     }
 }

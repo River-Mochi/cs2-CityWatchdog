@@ -47,9 +47,13 @@ namespace CityWatchdog.Systems
             {
                 CwdSettings.Instance.MiniHudFavoriteMaskLow ^= 1 << index;
             }
-            else
+            else if (index < 63)
             {
                 CwdSettings.Instance.MiniHudFavoriteMaskHigh ^= 1 << (index - 31);
+            }
+            else
+            {
+                CwdSettings.Instance.MiniHudFavoriteMaskExtra ^= 1 << (index - 63);
             }
 
             try
@@ -231,8 +235,10 @@ namespace CityWatchdog.Systems
             {
                 int mask = index < 31
                     ? CwdSettings.Instance.MiniHudFavoriteMaskLow
-                    : CwdSettings.Instance.MiniHudFavoriteMaskHigh;
-                int bit = index < 31 ? index : index - 31;
+                    : index < 63
+                        ? CwdSettings.Instance.MiniHudFavoriteMaskHigh
+                        : CwdSettings.Instance.MiniHudFavoriteMaskExtra;
+                int bit = index < 31 ? index : index < 63 ? index - 31 : index - 63;
                 if ((mask & (1 << bit)) != 0)
                 {
                     favorites.Add(index);

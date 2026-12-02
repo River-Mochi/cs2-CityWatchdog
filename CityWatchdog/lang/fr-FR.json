@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "Trajet introuvable",
   "RouteGateBypassNotification": "Contournement de portail",
   "TransportLine": "LIGNE DE TRANSPORT",
-  "TransportLineVehicleNotification": "Aucun véhicule"
+  "TransportLineVehicleNotification": "Aucun véhicule",
+  "Visitor": "VISITEURS",
+  "VisitorCrowdedNotification": "Surpeuplé",
+  "VisitorNoVisitorsNotification": "Aucun visiteur",
+  "Park": "PARC",
+  "ParkLowMaintenanceNotification": "Entretien insuffisant"
 }

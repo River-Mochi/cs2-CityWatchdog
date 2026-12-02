@@ -125,5 +125,10 @@
   "RoutePathfindNotification": "Rota bulunamadı",
   "RouteGateBypassNotification": "Kapı baypası var",
   "TransportLine": "ULAŞIM HATTI",
-  "TransportLineVehicleNotification": "Araç yok"
+  "TransportLineVehicleNotification": "Araç yok",
+  "Visitor": "ZİYARETÇİLER",
+  "VisitorCrowdedNotification": "Kalabalık",
+  "VisitorNoVisitorsNotification": "Ziyaretçi yok",
+  "Park": "PARK",
+  "ParkLowMaintenanceNotification": "Yetersiz bakım"
 }
