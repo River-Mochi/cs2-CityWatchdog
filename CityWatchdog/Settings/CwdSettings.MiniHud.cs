@@ -72,6 +72,10 @@ namespace CityWatchdog
             (1 << 26) | // Oil pipe not connected
             (1 << 29) | // Pathfinding failed
             (1 << 31);  // No vehicles
+        private const int kMiniHudRecommendedFavoriteMaskExtra =
+            (1 << 0) |  // Crowded (countIndex 63)
+            (1 << 1) |  // No visitors (countIndex 64)
+            (1 << 2);   // Low maintenance (countIndex 65)
 
 
 
@@ -376,7 +380,7 @@ namespace CityWatchdog
         {
             MiniHudFavoriteMaskLow = kMiniHudRecommendedFavoriteMaskLow;
             MiniHudFavoriteMaskHigh = kMiniHudRecommendedFavoriteMaskHigh;
-            MiniHudFavoriteMaskExtra = 0;
+            MiniHudFavoriteMaskExtra = kMiniHudRecommendedFavoriteMaskExtra;
         }
 
         private static void OnMiniHudEnabledChanged(bool value) => GetUISystem()?.UpdateMiniHudEnabledBinding(value);
