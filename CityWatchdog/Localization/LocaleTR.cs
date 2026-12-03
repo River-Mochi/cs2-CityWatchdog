@@ -43,7 +43,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutUsage), "KULLANIM" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kNotifications), "Ana bildirim paneli" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kHotkeyActions), "Ana panel ve görünüm" },
-                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "Menü çubuğu trendleri" },
+                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "Trend bilgilerini göster" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMiniHudGroup), "Mini HUD bildirimleri" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutInfo), "" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutLinks), "" },
@@ -145,7 +145,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyView)), "Nüfus + Para trendleri" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyView)),
-                    "<Açılması önerilir>\n" +
+                    "[ ✓ ] <Açılması önerilir>\n" +
                     "Alt menüde <para ve nüfus oklarının> yanında trend değerlerini gösterir.\n" +
                     "Hafif bir <yalnızca gösterim> özelliğidir.\n" +
                     "Oyunun bilgi görünümünü açma ihtiyacını azaltır."
@@ -171,7 +171,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeCompact"), "Kompakt" },
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeFullData"), "Tam veri" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "Para yazı boyutu" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "Yazı boyutu, para" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)),
                     "Para araç ipucu sayıların <yazı boyutunu> ayarlar.\n" +
                     "Oyun varsayılanı = 100%\n" +
@@ -180,7 +180,7 @@ namespace CityWatchdog
                     "Küçük araç ipuçlarını okumakta zorlanan oyuncular için."
                 },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "Nüfus yazı boyutu" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "Yazı boyutu, nüfus" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)),
                     "Nüfus araç ipucu sayıların <yazı boyutunu> ayarlar.\n" +
                     "Oyun varsayılanı = 100%\n" +
@@ -282,7 +282,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.VersionText)), "Sürüm" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.VersionText)), "Geçerli mod sürümü." },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "Mochi'nin Paradox Mods'u" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "River-Mochi'nin Paradox Mods'u" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.OpenParadox)), "Yazarın Paradox Mods sayfasını açar." },
 
                 // --------------------------------------------------------------------

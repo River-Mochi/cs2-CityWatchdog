@@ -2,7 +2,7 @@
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "開啟警報面板。",
   "TooltipToggle": "顯示/隱藏所有遊戲懸浮提示。\n不包括 City Watchdog 提示。",
-  "TitleBarTooltipPanelOn": "City Watchdog 提示已開啟。\n可在 選項 → City Watchdog → 主頁 中關閉。",
+  "TitleBarTooltipPanelOn": "City Watchdog 提示已開啟。",
   "TitleBarTooltipPanelOff": "City Watchdog 提示已關閉。\n點擊可重新開啟。",
   "PanelCollapseToggle": "展開/收合整個面板。\n重新整理活動排序列。",
   "PanelTitleActiveAlerts": "活動警報",
@@ -126,9 +126,9 @@
   "RouteGateBypassNotification": "存在閘門繞行",
   "TransportLine": "運輸路線",
   "TransportLineVehicleNotification": "沒有車輛",
-  "Visitor": "遊客",
+  "Visitor": "訪客",
   "VisitorCrowdedNotification": "擁擠",
-  "VisitorNoVisitorsNotification": "沒有遊客",
+  "VisitorNoVisitorsNotification": "無訪客",
   "Park": "公園",
   "ParkLowMaintenanceNotification": "維護不足"
 }

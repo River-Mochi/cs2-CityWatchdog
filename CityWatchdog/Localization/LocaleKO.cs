@@ -43,7 +43,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutUsage), "사용법" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kNotifications), "메인 알림 패널" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kHotkeyActions), "메인 패널 및 표시" },
-                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "메뉴 바 추세" },
+                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "추세 정보 표시" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMiniHudGroup), "미니 HUD 알림" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutInfo), "" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutLinks), "" },
@@ -145,7 +145,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyView)), "인구 + 자금 추세" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyView)),
-                    "<켜기 권장>\n" +
+                    "[ ✓ ] <켜기 권장>\n" +
                     "하단 메뉴의 <자금 및 인구 화살표>에 추세 값을 표시합니다.\n" +
                     "가벼운 <표시 전용> 호버 기능입니다.\n" +
                     "게임 정보 보기를 열지 않아도 되어 편합니다."
@@ -171,7 +171,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeCompact"), "간단" },
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeFullData"), "전체 데이터" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "자금 글자 크기" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "글자 크기, 자금" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)),
                     "자금 툴팁 숫자의 <글자 크기>를 조절합니다.\n" +
                     "게임 기본 = 100%\n" +
@@ -180,7 +180,7 @@ namespace CityWatchdog
                     "작은 툴팁이 보기 어려운 플레이어용."
                 },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "인구 글자 크기" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "글자 크기, 인구" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)),
                     "인구 툴팁 숫자의 <글자 크기>를 조절합니다.\n" +
                     "게임 기본 = 100%\n" +
@@ -282,7 +282,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.VersionText)), "버전" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.VersionText)), "현재 모드 버전입니다." },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "Mochi의 Paradox Mods" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "River-Mochi의 Paradox Mods" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.OpenParadox)), "제작자의 Paradox Mods 페이지를 엽니다." },
 
                 // --------------------------------------------------------------------

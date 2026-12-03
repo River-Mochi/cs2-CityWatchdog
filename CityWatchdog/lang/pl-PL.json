@@ -2,7 +2,7 @@
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Otwórz panel alertów.",
   "TooltipToggle": "Pokaż/ukryj WSZYSTKIE podpowiedzi gry.\nNie obejmuje podpowiedzi City Watchdog.",
-  "TitleBarTooltipPanelOn": "Podpowiedzi City Watchdog są WŁĄCZONE.\nWyłącz je w Opcje → City Watchdog → Główne.",
+  "TitleBarTooltipPanelOn": "Podpowiedzi City Watchdog są WŁĄCZONE.",
   "TitleBarTooltipPanelOff": "Podpowiedzi City Watchdog są WYŁĄCZONE.\nKliknij, aby je ponownie włączyć.",
   "PanelCollapseToggle": "Rozwiń/zwiń cały panel.\nOdśwież aktywne wiersze.",
   "PanelTitleActiveAlerts": "AKTYWNE ALERTY",
@@ -130,5 +130,5 @@
   "VisitorCrowdedNotification": "Tłok",
   "VisitorNoVisitorsNotification": "Brak odwiedzających",
   "Park": "PARK",
-  "ParkLowMaintenanceNotification": "Niedostateczna konserwacja"
+  "ParkLowMaintenanceNotification": "Niedostateczne utrzymanie"
 }

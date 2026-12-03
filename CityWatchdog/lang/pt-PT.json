@@ -2,7 +2,7 @@
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Abrir painel de alertas.",
   "TooltipToggle": "Mostrar/ocultar TODAS as ajudas do jogo.\nNão inclui as ajudas do City Watchdog.",
-  "TitleBarTooltipPanelOn": "As ajudas do City Watchdog estão ATIVAS.\nDesativa-as em Opções → City Watchdog → Principal.",
+  "TitleBarTooltipPanelOn": "As ajudas do City Watchdog estão ATIVAS.",
   "TitleBarTooltipPanelOff": "As ajudas do City Watchdog estão DESATIVADAS.\nClica para as voltar a ativar.",
   "PanelCollapseToggle": "Expandir/recolher todo o painel.\nAtualizar linhas Ativas.",
   "PanelTitleActiveAlerts": "ALERTAS ATIVOS",

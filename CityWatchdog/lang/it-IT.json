@@ -2,7 +2,7 @@
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Apri il pannello avvisi.",
   "TooltipToggle": "Mostra/nascondi TUTTI i suggerimenti del gioco.\nNon include i suggerimenti di City Watchdog.",
-  "TitleBarTooltipPanelOn": "I suggerimenti di City Watchdog sono ATTIVI.\nDisattivali in Opzioni → City Watchdog → Principale.",
+  "TitleBarTooltipPanelOn": "I suggerimenti di City Watchdog sono ATTIVI.",
   "TitleBarTooltipPanelOff": "I suggerimenti di City Watchdog sono DISATTIVATI.\nClicca per riattivarli.",
   "PanelCollapseToggle": "Espandi/riduci tutto il pannello.\nAggiorna righe Attive.",
   "PanelTitleActiveAlerts": "AVVISI ATTIVI",

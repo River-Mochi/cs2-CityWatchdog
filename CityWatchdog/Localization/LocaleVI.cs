@@ -43,7 +43,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutUsage), "CÁCH DÙNG" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kNotifications), "Bảng thông báo chính" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kHotkeyActions), "Bảng chính và hiển thị" },
-                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "Xu hướng trên thanh menu" },
+                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "Hiện thông tin xu hướng" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMiniHudGroup), "Thông báo HUD nhỏ" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutInfo), "" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutLinks), "" },
@@ -145,7 +145,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyView)), "Xu hướng Dân số + Tiền" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyView)),
-                    "<Khuyên bật>\n" +
+                    "[ ✓ ] <Khuyên bật>\n" +
                     "Menu dưới: hiện giá trị xu hướng cạnh <mũi tên tiền và dân số>.\n" +
                     "Tính năng nhẹ <chỉ hiển thị> khi rê chuột;\n" +
                     "giúp bạn đỡ phải mở bảng thông tin của game."
@@ -171,7 +171,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeCompact"), "Gọn" },
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeFullData"), "Đầy đủ" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "Cỡ chữ tiền" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "Cỡ chữ, tiền" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)),
                     "Chỉnh <cỡ chữ> số trong tooltip tiền.\n" +
                     "Mặc định game = 100%\n" +
@@ -180,7 +180,7 @@ namespace CityWatchdog
                     "Dành cho người khó đọc tooltip nhỏ."
                 },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "Cỡ chữ dân số" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "Cỡ chữ, dân số" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)),
                     "Chỉnh <cỡ chữ> số dân số.\n" +
                     "Mặc định game = 100%\n" +
@@ -282,7 +282,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.VersionText)), "Phiên bản" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.VersionText)), "Phiên bản mod hiện tại." },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "Paradox Mods của Mochi" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "Paradox Mods của River-Mochi" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.OpenParadox)), "Mở trang Paradox Mods của tác giả." },
 
                 // --------------------------------------------------------------------

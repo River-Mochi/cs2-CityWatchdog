@@ -138,9 +138,8 @@ namespace CityWatchdog
                 .SetInterfaceScaling(value);
         }
 
-        // Can be turned OFF here. The title-bar paw can restore tooltips in-game.
-        [SettingsUISection(kActions, kNotifications)]
-        [SettingsUISetter(typeof(CwdSettings), nameof(OnDisableCwdTooltipsChanged))]
+        // Legacy saved setting. Keep hidden for compatibility; tooltips are restored on load.
+        [SettingsUIHidden]
         public bool DisableCwdTooltips { get; set; }
 
         // --------------------------------------------------------------------
@@ -159,7 +158,7 @@ namespace CityWatchdog
         [SettingsUISection(kHotkeys, kHotkeyActions)]
         public ProxyBinding ToggleRoadNamesKeyboardBinding { get; set; }
 
-        [SettingsUIKeyboardBinding(BindingKeyboard.Backslash, ToggleAllTooltipsAction, shift: true)]
+        [SettingsUIKeyboardBinding(BindingKeyboard.None, ToggleAllTooltipsAction)]
         [SettingsUISection(kHotkeys, kHotkeyActions)]
         public ProxyBinding ToggleAllTooltipsKeyboardBinding { get; set; }
 
@@ -341,13 +340,6 @@ namespace CityWatchdog
 
         private static void OnMainPanelOpacityChanged(int value) =>
             GetUISystem()?.UpdateMainPanelOpacityBinding(value);
-
-        private static void OnDisableCwdTooltipsChanged(bool value)
-        {
-            World.DefaultGameObjectInjectionWorld?
-                .GetExistingSystemManaged<TooltipControlSystem>()?
-                .SetCwdTooltipsDisabled(value);
-        }
 
         private static CityWatchdogUISystem? GetUISystem()
         {

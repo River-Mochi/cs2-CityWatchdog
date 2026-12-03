@@ -43,7 +43,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutUsage), "NUTZUNG" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kNotifications), "Haupt-Benachrichtigungsfenster" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kHotkeyActions), "Hauptfenster und Anzeige" },
-                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "Trends in der Menüleiste" },
+                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "Trendinfos anzeigen" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMiniHudGroup), "Mini-HUD-Warnungen" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutInfo), "" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutLinks), "" },
@@ -145,7 +145,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyView)), "Bevölkerungs- + Geldtrends" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyView)),
-                    "<Empfohlen EIN>\n" +
+                    "[ ✓ ] <Empfohlen EIN>\n" +
                     "Untere Menüleiste: zeigt Trends bei den <Geld- und Bevölkerungspfeilen>.\n" +
                     "Leichte Hover-Anzeige <nur Darstellung>;\n" +
                     "spart Zeit und kann besser laufen als das Infofenster des Spiels."
@@ -171,7 +171,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeCompact"), "Kompakt" },
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeFullData"), "Volle Daten" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "Geld-Schriftgröße" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "Schriftgröße, Geld" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)),
                     "Ändert die <Schriftgröße> der Geld-Tooltip-Zahlen.\n" +
                     "Spielstandard = 100%\n" +
@@ -180,7 +180,7 @@ namespace CityWatchdog
                     "Für Spieler, denen kleine Tooltips schwer lesbar sind."
                 },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "Bevölkerungs-Schriftgröße" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "Schriftgröße, Bevölkerung" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)),
                     "Ändert die <Schriftgröße> der Bevölkerungs-Tooltip-Zahlen.\n" +
                     "Spielstandard = 100%\n" +
@@ -282,7 +282,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.VersionText)), "Version" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.VersionText)), "Aktuelle Mod-Version." },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "Mochis Paradox Mods" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "River-Mochis Paradox Mods" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.OpenParadox)), "Öffnet die Paradox-Mods-Seite des Autors." },
 
                 // --------------------------------------------------------------------

@@ -2,7 +2,7 @@
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Warnmeldungs-Panel öffnen.",
   "TooltipToggle": "ALLE Spiel-Hover-Tooltips anzeigen/ausblenden.\nCity-Watchdog-Tooltips sind nicht enthalten.",
-  "TitleBarTooltipPanelOn": "City-Watchdog-Tooltips sind AN.\nAusschalten unter Optionen → City Watchdog → Hauptseite.",
+  "TitleBarTooltipPanelOn": "City-Watchdog-Tooltips sind AN.",
   "TitleBarTooltipPanelOff": "City-Watchdog-Tooltips sind AUS.\nKlicken, um sie wieder einzuschalten.",
   "PanelCollapseToggle": "Ganzes Panel aus-/einklappen.\nAktive Sortierung neu laden.",
   "PanelTitleActiveAlerts": "AKTIVE WARNUNGEN",
@@ -130,5 +130,5 @@
   "VisitorCrowdedNotification": "Überfüllt",
   "VisitorNoVisitorsNotification": "Keine Besucher",
   "Park": "PARK",
-  "ParkLowMaintenanceNotification": "Geringe Wartung"
+  "ParkLowMaintenanceNotification": "Mangelnde Pflege"
 }

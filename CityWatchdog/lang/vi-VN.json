@@ -2,7 +2,7 @@
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Mở bảng cảnh báo.",
   "TooltipToggle": "Hiện/ẩn TẤT CẢ gợi ý của game.\nKhông gồm gợi ý City Watchdog.",
-  "TitleBarTooltipPanelOn": "Gợi ý City Watchdog đang BẬT.\nTắt tại Tùy chọn → City Watchdog → Chính.",
+  "TitleBarTooltipPanelOn": "Gợi ý City Watchdog đang BẬT.",
   "TitleBarTooltipPanelOff": "Gợi ý City Watchdog đang TẮT.\nBấm để bật lại.",
   "PanelCollapseToggle": "Mở/thu toàn bộ bảng.\nLàm mới hàng Đang hoạt động.",
   "PanelTitleActiveAlerts": "CẢNH BÁO ĐANG CÓ",
@@ -126,9 +126,9 @@
   "RouteGateBypassNotification": "Có đường vòng cổng",
   "TransportLine": "TUYẾN VẬN TẢI",
   "TransportLineVehicleNotification": "Không có xe",
-  "Visitor": "KHÁCH THAM QUAN",
+  "Visitor": "KHÁCH",
   "VisitorCrowdedNotification": "Đông đúc",
-  "VisitorNoVisitorsNotification": "Không có khách tham quan",
+  "VisitorNoVisitorsNotification": "Không có khách",
   "Park": "CÔNG VIÊN",
   "ParkLowMaintenanceNotification": "Bảo trì kém"
 }

@@ -43,7 +43,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutUsage), "使い方" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kNotifications), "メイン通知パネル" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kHotkeyActions), "メインパネルと表示" },
-                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "メニューバーのトレンド" },
+                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "トレンド情報を表示" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMiniHudGroup), "ミニ HUD 通知" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutInfo), "" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutLinks), "" },
@@ -145,7 +145,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyView)), "人口＋資金トレンド" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyView)),
-                    "<有効推奨>\n" +
+                    "[ ✓ ] <有効推奨>\n" +
                     "下部メニューの<資金と人口の矢印>にトレンド値を表示します。\n" +
                     "軽い<表示だけ>のホバー機能です。\n" +
                     "ゲームの情報ビューを開く手間を減らせます。"
@@ -171,7 +171,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeCompact"), "コンパクト" },
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeFullData"), "全データ" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "資金フォントサイズ" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "文字サイズ（資金）" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)),
                     "資金ツールチップ数値の<文字サイズ>を調整します。\n" +
                     "ゲーム標準 = 100%\n" +
@@ -180,7 +180,7 @@ namespace CityWatchdog
                     "小さいツールチップが見づらい方向け。"
                 },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "人口フォントサイズ" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "文字サイズ（人口）" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)),
                     "人口ツールチップ数値の<文字サイズ>を調整します。\n" +
                     "ゲーム標準 = 100%\n" +
@@ -282,7 +282,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.VersionText)), "バージョン" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.VersionText)), "現在のMODバージョンです。" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "Mochi の Paradox Mods" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "River-Mochi の Paradox Mods" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.OpenParadox)), "作者の Paradox Mods ページを開きます。" },
 
                 // --------------------------------------------------------------------

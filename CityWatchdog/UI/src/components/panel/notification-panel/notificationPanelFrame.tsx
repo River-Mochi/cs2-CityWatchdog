@@ -102,7 +102,7 @@ export const DraggablePanelFrame = ({
     )
     : localize(
       "TitleBarTooltipPanelOn",
-      "City Watchdog tooltips are ON.\nTurn them off in Options → City Watchdog → Main.",
+      "City Watchdog tooltips are ON.",
     );
 
   const scaleTooltip = interfaceScaleEnabled
@@ -129,7 +129,7 @@ export const DraggablePanelFrame = ({
         header={
           <div className={styles.header}>
             <div className={styles.headerTitleArea}>
-              {/* Paw restores CWD tooltips. Options turns them off. */}
+              {/* Paw retains the legacy tooltip restore action. */}
               <CwdTooltip tooltip={titleBarTooltip} alwaysVisible>
                 <div
                   className={`${styles.headerModIconButton} ${cwdTooltipsDisabled ? styles.headerModIconOff : ""}`}

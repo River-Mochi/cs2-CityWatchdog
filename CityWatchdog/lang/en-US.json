@@ -2,7 +2,7 @@
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Open Notification alert panel.",
   "TooltipToggle": "Show/hide ALL game hover tooltips.\nDoes not include City Watchdog tooltips.",
-  "TitleBarTooltipPanelOn": "City Watchdog tooltips are ON.\nTurn them off in Options → City Watchdog → Main.",
+  "TitleBarTooltipPanelOn": "City Watchdog tooltips are ON.",
   "TitleBarTooltipPanelOff": "City Watchdog tooltips are OFF.\nClick to turn them back on.",
   "PanelCollapseToggle": "Expand/collapse whole panel.\nRefresh Sort-Active rows.",
   "PanelTitleActiveAlerts": "ACTIVE ALERTS",

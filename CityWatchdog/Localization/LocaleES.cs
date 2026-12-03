@@ -43,7 +43,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutUsage), "USO" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kNotifications), "Panel principal de notificaciones" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kHotkeyActions), "Panel principal y pantalla" },
-                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "Tendencias en la barra" },
+                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "Mostrar tendencias" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMiniHudGroup), "Avisos Mini HUD" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutInfo), "" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutLinks), "" },
@@ -145,7 +145,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyView)), "Tendencias de Población + Dinero" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyView)),
-                    "<Recomendado ACTIVAR>\n" +
+                    "[ ✓ ] <Recomendado ACTIVAR>\n" +
                     "Barra inferior: muestra tendencias junto a las <flechas de dinero y población>.\n" +
                     "Es una función ligera <solo visual> al pasar el ratón;\n" +
                     "ahorra tiempo y puede rendir mejor que abrir la vista de información del juego."
@@ -171,7 +171,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeCompact"), "Compacto" },
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeFullData"), "Datos completos" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "Tamaño de fuente de dinero" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "Tamaño de letra, dinero" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)),
                     "Ajusta el <tamaño de fuente> de los números de la ayuda de dinero.\n" +
                     "Predeterminado del juego = 100%\n" +
@@ -180,7 +180,7 @@ namespace CityWatchdog
                     "Para jugadores a los que les cuesta leer ayudas pequeñas."
                 },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "Tamaño de fuente de población" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "Tamaño de letra, población" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)),
                     "Ajusta el <tamaño de fuente> de los números de población.\n" +
                     "Predeterminado del juego = 100%\n" +
@@ -282,7 +282,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.VersionText)), "Versión" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.VersionText)), "Versión actual del mod." },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "Paradox Mods de Mochi" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "Paradox Mods de River-Mochi" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.OpenParadox)), "Abre la página de Paradox Mods del autor." },
 
                 // --------------------------------------------------------------------

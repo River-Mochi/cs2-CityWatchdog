@@ -43,7 +43,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutUsage), "วิธีใช้" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kNotifications), "แผงแจ้งเตือนหลัก" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kHotkeyActions), "แผงหลักและการแสดงผล" },
-                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "แนวโน้มบนแถบเมนู" },
+                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "แสดงข้อมูลแนวโน้ม" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMiniHudGroup), "การแจ้งเตือน มินิ HUD" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutInfo), "" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutLinks), "" },
@@ -145,7 +145,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyView)), "แนวโน้มประชากร + เงิน" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyView)),
-                    "<แนะนำให้เปิด>\n" +
+                    "[ ✓ ] <แนะนำให้เปิด>\n" +
                     "เมนูด้านล่าง: แสดงค่าแนวโน้มข้าง <ลูกศรเงินและประชากร>\n" +
                     "เป็นฟีเจอร์เบาๆ <แสดงผลเท่านั้น> เมื่อเอาเมาส์ชี้\n" +
                     "ช่วยลดการเปิดหน้าข้อมูลของเกม"
@@ -171,7 +171,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeCompact"), "กะทัดรัด" },
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeFullData"), "ข้อมูลทั้งหมด" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "ขนาดตัวอักษรเงิน" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "ขนาดตัวอักษร (เงิน)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)),
                     "ปรับ <ขนาดตัวอักษร> ของตัวเลขในทูลทิปเงิน\n" +
                     "ค่าปกติเกม = 100%\n" +
@@ -180,7 +180,7 @@ namespace CityWatchdog
                     "เหมาะสำหรับคนที่อ่านทูลทิปเล็กๆ ยาก"
                 },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "ขนาดตัวอักษรประชากร" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "ขนาดตัวอักษร (ประชากร)" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)),
                     "ปรับ <ขนาดตัวอักษร> ของตัวเลขประชากร\n" +
                     "ค่าปกติเกม = 100%\n" +
@@ -282,7 +282,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.VersionText)), "เวอร์ชัน" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.VersionText)), "เวอร์ชันปัจจุบันของม็อด" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "Paradox Mods ของ Mochi" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "Paradox Mods ของ River-Mochi" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.OpenParadox)), "เปิดหน้า Paradox Mods ของผู้สร้าง" },
 
                 // --------------------------------------------------------------------

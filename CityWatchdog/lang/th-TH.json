@@ -2,7 +2,7 @@
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "เปิดแผงแจ้งเตือน",
   "TooltipToggle": "แสดง/ซ่อนทูลทิปของเกมทั้งหมด\nไม่รวมทูลทิป City Watchdog",
-  "TitleBarTooltipPanelOn": "ทูลทิป City Watchdog เปิดอยู่\nปิดได้ที่ ตัวเลือก → City Watchdog → หลัก",
+  "TitleBarTooltipPanelOn": "ทูลทิป City Watchdog เปิดอยู่",
   "TitleBarTooltipPanelOff": "ทูลทิป City Watchdog ปิดอยู่\nคลิกเพื่อเปิดกลับ",
   "PanelCollapseToggle": "ขยาย/ยุบทั้งแผง\nรีเฟรชแถวการแจ้งเตือนที่มีอยู่",
   "PanelTitleActiveAlerts": "แจ้งเตือนที่มีอยู่",
@@ -130,5 +130,5 @@
   "VisitorCrowdedNotification": "แออัด",
   "VisitorNoVisitorsNotification": "ไม่มีผู้เยี่ยมชม",
   "Park": "สวนสาธารณะ",
-  "ParkLowMaintenanceNotification": "การบำรุงรักษาต่ำ"
+  "ParkLowMaintenanceNotification": "การบำรุงรักษาไม่เพียงพอ"
 }

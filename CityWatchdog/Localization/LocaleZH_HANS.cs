@@ -43,7 +43,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutUsage), "使用说明" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kNotifications), "主通知面板" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kHotkeyActions), "主面板与显示" },
-                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "菜单栏趋势" },
+                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "显示趋势信息" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMiniHudGroup), "迷你 HUD 通知" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutInfo), "" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutLinks), "" },
@@ -145,7 +145,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyView)), "人口 + 金钱趋势" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyView)),
-                    "<建议开启>\n" +
+                    "[ ✓ ] <建议开启>\n" +
                     "底部菜单：在<金钱和人口箭头>旁显示趋势值。\n" +
                     "这是轻量的<仅显示>悬停功能；\n" +
                     "可减少打开游戏信息视图的次数。"
@@ -171,7 +171,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeCompact"), "紧凑" },
                 { m_Settings.GetOptionLocaleID("MoneyTooltipModeFullData"), "完整数据" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "金钱字体大小" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)), "字体大小（金钱）" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MoneyTooltipFontScale)),
                     "调整金钱提示数字的<字体大小>。\n" +
                     "游戏默认 = 100%\n" +
@@ -180,7 +180,7 @@ namespace CityWatchdog
                     "适合觉得小提示难读的玩家。"
                 },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "人口字体大小" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)), "字体大小（人口）" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PopulationTooltipFontScale)),
                     "调整人口提示数字的<字体大小>。\n" +
                     "游戏默认 = 100%\n" +
@@ -282,7 +282,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.VersionText)), "版本" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.VersionText)), "当前模组版本。" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "Mochi 的 Paradox Mods" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.OpenParadox)), "River-Mochi 的 Paradox Mods" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.OpenParadox)), "打开作者的 Paradox Mods 页面。" },
 
                 // --------------------------------------------------------------------

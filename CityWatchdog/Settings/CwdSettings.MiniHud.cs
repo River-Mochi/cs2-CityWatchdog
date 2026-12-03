@@ -331,6 +331,9 @@ namespace CityWatchdog
 
         public void NormalizeLoadedSettings()
         {
+            // Restore tooltips for players who disabled them in older versions.
+            DisableCwdTooltips = false;
+
             if (MiniHudPanelStyle != kMiniHudPanelStyleDark && MiniHudPanelStyle != kMiniHudPanelStyleGlass)
             {
                 MiniHudPanelStyle = kMiniHudPanelStyleDark;

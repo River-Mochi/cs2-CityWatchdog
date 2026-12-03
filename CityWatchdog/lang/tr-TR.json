@@ -2,7 +2,7 @@
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Uyarı panelini aç.",
   "TooltipToggle": "Oyundaki TÜM ipuçlarını göster/gizle.\nCity Watchdog ipuçlarını etkilemez.",
-  "TitleBarTooltipPanelOn": "City Watchdog ipuçları AÇIK.\nSeçenekler → City Watchdog → Ana bölümünden kapatabilirsin.",
+  "TitleBarTooltipPanelOn": "City Watchdog ipuçları AÇIK.",
   "TitleBarTooltipPanelOff": "City Watchdog ipuçları KAPALI.\nTekrar açmak için tıkla.",
   "PanelCollapseToggle": "Tüm paneli aç/kapat.\nAktif satırları yenile.",
   "PanelTitleActiveAlerts": "AKTİF UYARILAR",

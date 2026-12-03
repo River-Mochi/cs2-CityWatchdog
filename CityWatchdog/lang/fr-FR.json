@@ -2,7 +2,7 @@
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Ouvrir le panneau d’alertes.",
   "TooltipToggle": "Afficher/masquer TOUTES les infobulles du jeu.\nN’inclut pas les infobulles City Watchdog.",
-  "TitleBarTooltipPanelOn": "Les infobulles City Watchdog sont ACTIVÉES.\nDésactive-les dans Options → City Watchdog → Principal.",
+  "TitleBarTooltipPanelOn": "Les infobulles City Watchdog sont ACTIVÉES.",
   "TitleBarTooltipPanelOff": "Les infobulles City Watchdog sont DÉSACTIVÉES.\nClique pour les réactiver.",
   "PanelCollapseToggle": "Développer/réduire tout le panneau.\nActualiser les lignes Actives.",
   "PanelTitleActiveAlerts": "ALERTES ACTIVES",
@@ -127,7 +127,7 @@
   "TransportLine": "LIGNE DE TRANSPORT",
   "TransportLineVehicleNotification": "Aucun véhicule",
   "Visitor": "VISITEURS",
-  "VisitorCrowdedNotification": "Surpeuplé",
+  "VisitorCrowdedNotification": "Bondé",
   "VisitorNoVisitorsNotification": "Aucun visiteur",
   "Park": "PARC",
   "ParkLowMaintenanceNotification": "Entretien insuffisant"

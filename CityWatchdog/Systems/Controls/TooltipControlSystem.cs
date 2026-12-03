@@ -37,7 +37,7 @@ namespace CityWatchdog.Systems
                 false,
                 OnDisableAllTooltipsToggle);
 
-            // CWD tooltips follow the saved Options toggle.
+            // Legacy CWD tooltip binding; loaded settings restore tooltips.
             m_DisableCwdTooltipsBinding = AddBoolBindingAndTriggerBinding(
                 nameof(CwdSettings.DisableCwdTooltips),
                 CwdSettings.Instance?.DisableCwdTooltips ?? false,
@@ -78,7 +78,7 @@ namespace CityWatchdog.Systems
         {
             m_DisableCwdTooltipsBinding.Update(value);
 
-            // Title-bar paw restores CWD tooltips and keeps Options in sync.
+            // Keep the legacy restore action compatible with the UI.
             CwdSettings? setting = CwdSettings.Instance;
             if (setting == null || setting.DisableCwdTooltips == value)
             {
@@ -98,11 +98,6 @@ namespace CityWatchdog.Systems
                     () => $"Could not save CWD tooltip setting: {ex.GetType().Name}: {ex.Message}",
                     ex);
             }
-        }
-
-        internal void SetCwdTooltipsDisabled(bool value)
-        {
-            m_DisableCwdTooltipsBinding.Update(value);
         }
 
         private void ApplyToGame(bool value)
