@@ -4,7 +4,7 @@
 import { useValue } from "cs2/api";
 import { getModule } from "cs2/modding";
 import { Button, FormattedParagraphs, Panel, Tooltip } from "cs2/ui";
-import type { ReactElement, ReactNode } from "react";
+import { useEffect, type ReactElement, type ReactNode } from "react";
 import {
   disableCwdTooltips$,
   interfaceScaleEnabled$,
@@ -15,6 +15,7 @@ import {
 import { VanillaComponentResolver } from "../../../utils/vanilla";
 import { playSelectSound } from "../../../utils/uiSound";
 import ScalePanelsPath from "../../../../images/ScalePanels.svg";
+import ScalePanelsOutlinePath from "../../../../images/ScalePanelsOutline.svg";
 import TitleBarIconPath from "../../../../images/NotificationIcon_TitleBar.svg";
 import styles from "./notificationPanel.module.scss";
 import type { Localize } from "./notificationData";
@@ -70,6 +71,8 @@ export const DraggablePanelFrame = ({
   panelTitle,
   panelCollapsed,
   allSectionsExpanded,
+  layoutKey,
+  onTitleClick,
   onPanelCollapsedToggle,
   onCloseClick,
   children,
@@ -79,6 +82,8 @@ export const DraggablePanelFrame = ({
   panelTitle: string;
   panelCollapsed: boolean;
   allSectionsExpanded: boolean;
+  layoutKey: string;
+  onTitleClick: () => void;
   onPanelCollapsedToggle: () => void;
   onCloseClick: () => void;
   children: ReactNode;
@@ -93,7 +98,12 @@ export const DraggablePanelFrame = ({
     panelDragging,
     panelElementRef,
     handlePanelDragStart,
+    scheduleClamp,
   } = usePanelDrag(savedOffset);
+
+  useEffect(() => {
+    scheduleClamp();
+  }, [layoutKey, interfaceScaleEnabled, scheduleClamp]);
 
   const titleBarTooltip = cwdTooltipsDisabled
     ? localize(
@@ -102,7 +112,7 @@ export const DraggablePanelFrame = ({
     )
     : localize(
       "TitleBarTooltipPanelOn",
-      "- Drag the title bar to move the panel.\n- Cycle the sort icon for active alerts only.\n- More features in Options.",
+      "- Click the title or sort icon to cycle views.\n- Drag the title or bottom grip to move.\n- More features in Options.",
     );
 
   const scaleTooltip = interfaceScaleEnabled
@@ -116,7 +126,25 @@ export const DraggablePanelFrame = ({
     );
 
   const panelCollapseTooltip = localize("PanelCollapseToggle", "Expand/collapse whole panel.");
-  const dragTitleTooltip = localize("DragTitleBar", "Drag title bar.");
+  const dragTitleTooltip = localize("DragTitleBar", "Click to cycle views. Drag to move panel.");
+  const dragGripTooltip = localize("DragPanelGrip", "Drag to move panel.");
+  const cycleTitle = () => {
+    playSelectSound();
+    onTitleClick();
+  };
+  const scaleIcon = interfaceScaleEnabled ? scalePanelsSrc : ScalePanelsOutlinePath;
+
+  const grip = (
+    <div
+      className={`${styles.dragGrip} ${panelDragging ? styles.dragGripActive : ""}`}
+      onMouseDown={handlePanelDragStart}
+      aria-label={dragGripTooltip}
+    >
+      <svg className={styles.dragGripIcon} viewBox="3 8 14 8" aria-hidden="true" focusable="false">
+        <path d="M3 15V13H5V15H3 M3 11V9H5V11H3 M7 15V13H9V15H7 M7 11V9H9V11H7 M11 15V13H13V15H11 M11 11V9H13V11H11 M15 15V13H17V15H15 M15 11V9H17V11H15Z" />
+      </svg>
+    </div>
+  );
 
   return (
     <div
@@ -159,7 +187,7 @@ export const DraggablePanelFrame = ({
                     OnToggleInterfaceScale(!interfaceScaleEnabled);
                   }}
                 >
-                  <img src={scalePanelsSrc} className={styles.headerScaleIcon} />
+                  <img key={scaleIcon} src={scaleIcon} className={styles.headerScaleIcon} />
                 </div>
               </CwdTooltip>
 
@@ -175,7 +203,16 @@ export const DraggablePanelFrame = ({
                 <CwdTooltip tooltip={dragTitleTooltip}>
                   <div
                     className={styles.headerModName}
-                    onMouseDown={handlePanelDragStart}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={dragTitleTooltip}
+                    onMouseDown={(event) => handlePanelDragStart(event, cycleTitle)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        cycleTitle();
+                      }
+                    }}
                   >
                     {panelTitle}
                   </div>
@@ -213,6 +250,9 @@ export const DraggablePanelFrame = ({
         }
       >
         {children}
+        {!panelCollapsed && (panelDragging ? grip : (
+          <CwdTooltip tooltip={dragGripTooltip}>{grip}</CwdTooltip>
+        ))}
       </Panel>
     </div>
   );

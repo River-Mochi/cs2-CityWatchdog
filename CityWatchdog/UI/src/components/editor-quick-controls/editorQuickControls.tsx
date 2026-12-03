@@ -27,6 +27,7 @@ import styles from "./editorQuickControls.module.scss";
 import RoadNameOnPath from "../../../images/icon-RoadName-max.svg";
 import RoadArrowIconPath from "../../../images/icon-RoadArrows-max.svg";
 import ScalePanelsPath from "../../../images/ScalePanels.svg";
+import ScalePanelsOutlinePath from "../../../images/ScalePanelsOutline.svg";
 
 const infoIconSrc = "Media/Game/Icons/AdvisorInfoViewWhite.svg";
 
@@ -122,7 +123,7 @@ export const EditorQuickControls = () => {
             <PanelButton
               tone={interfaceScaleEnabled ? "active" : "default"}
               ariaPressed={interfaceScaleEnabled}
-              iconSrc={ScalePanelsPath}
+              iconSrc={interfaceScaleEnabled ? ScalePanelsPath : ScalePanelsOutlinePath}
               iconAlt="Bigger Game UI"
               iconClassName={styles.darkIcon}
               onClick={() => OnToggleInterfaceScale(!interfaceScaleEnabled)}
