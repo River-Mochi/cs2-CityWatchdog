@@ -98,8 +98,8 @@ export const NotificationRow = memo(({
   };
 
   const rowTooltip = [
-    localize("NotificationCheckboxTooltip", "[x] Checkbox: show/hide this alert icon over buildings."),
-    localize("MiniHudFavoriteTooltip", "Blue Star: add/remove from Mini HUD favorites."),
+    localize("NotificationCheckboxTooltip", "☑ Checkbox: show/hide this alert icon over buildings."),
+    localize("MiniHudFavoriteTooltip", "★ Blue Star: add/remove from Mini HUD favorites."),
   ].join("\n");
 
   return (

@@ -13,7 +13,7 @@ interface FavoriteButtonProps {
 
 export const FavoriteButton = ({ favorite, onToggle }: FavoriteButtonProps) => {
     const text = useText();
-    const favoriteTooltip = text("MiniHudFavoriteTooltip", "Blue Star: add/remove from Mini HUD favorites.");
+    const favoriteTooltip = text("MiniHudFavoriteTooltip", "★ Blue Star: add/remove from Mini HUD favorites.");
     const stateClass = favorite ? styles.favoriteButtonActive : styles.favoriteButtonInactive;
 
     return (
