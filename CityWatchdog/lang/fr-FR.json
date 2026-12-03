@@ -23,7 +23,7 @@
   "RoadArrowToggleOff": "Afficher/masquer les flèches de sens unique.\nEffet : masque aussi les noms de routes.",
   "MiniHudDragHandle": "Faire glisser les points.",
   "MiniHudFavoriteTooltip": "★ Étoile bleue : ajouter/retirer des favoris du mini-HUD.",
-  "NotificationCheckboxTooltip": "☑ Case : afficher/masquer cette icône d’alerte au-dessus des bâtiments.",
+  "NotificationCheckboxTooltip": "[ ✓ ] Afficher/masquer les icônes d’alerte au-dessus des bâtiments.",
   "ToggleAll": "TOUT BASCULER",
   "ShowIcons": "Afficher",
   "HideIcons": "Masquer",

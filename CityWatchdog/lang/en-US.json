@@ -23,7 +23,7 @@
   "RoadArrowToggleOff": "Show/hide One-way arrows on roads.\nSide effect - also hides road names.",
   "MiniHudDragHandle": "Drag the dots.",
   "MiniHudFavoriteTooltip": "★ Blue Star: add/remove from Mini HUD favorites.",
-  "NotificationCheckboxTooltip": "☑ Checkbox: show/hide this alert icon over buildings.",
+  "NotificationCheckboxTooltip": "[ ✓ ] Show/hide alert icons over buildings.",
   "ToggleAll": "TOGGLE ALL",
   "ShowIcons": "Show All",
   "HideIcons": "Hide All",

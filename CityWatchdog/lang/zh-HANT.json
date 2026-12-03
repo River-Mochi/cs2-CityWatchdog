@@ -23,7 +23,7 @@
   "RoadArrowToggleOff": "顯示/隱藏單向箭頭。\n副作用：也會隱藏道路名稱。",
   "MiniHudDragHandle": "拖曳圓點。",
   "MiniHudFavoriteTooltip": "★ 藍星：加入/移出迷你 HUD 收藏清單。",
-  "NotificationCheckboxTooltip": "☑ 核取方塊：顯示/隱藏建築上方的此類警報圖示。",
+  "NotificationCheckboxTooltip": "[ ✓ ] 顯示/隱藏建築上方的警報圖示。",
   "ToggleAll": "全部切換",
   "ShowIcons": "顯示",
   "HideIcons": "隱藏",

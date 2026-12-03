@@ -23,7 +23,7 @@
   "RoadArrowToggleOff": "Mostrar/ocultar flechas de sentido único.\nEfecto: también oculta nombres de calles.",
   "MiniHudDragHandle": "Arrastra los puntos.",
   "MiniHudFavoriteTooltip": "★ Estrella azul: añadir/quitar de favoritos del mini-HUD.",
-  "NotificationCheckboxTooltip": "☑ Casilla: mostrar/ocultar este icono de alerta sobre edificios.",
+  "NotificationCheckboxTooltip": "[ ✓ ] Mostrar/ocultar iconos de alerta sobre edificios.",
   "ToggleAll": "ALTERNAR TODO",
   "ShowIcons": "Mostrar",
   "HideIcons": "Ocultar",

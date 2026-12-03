@@ -23,7 +23,7 @@
   "RoadArrowToggleOff": "Tek yön oklarını göster/gizle.\nEtki: yol adlarını da gizler.",
   "MiniHudDragHandle": "Noktaları sürükle.",
   "MiniHudFavoriteTooltip": "★ Mavi yıldız: Mini HUD favorilerine ekle/çıkar.",
-  "NotificationCheckboxTooltip": "☑ Onay kutusu: binaların üzerindeki bu uyarı simgesini göster/gizle.",
+  "NotificationCheckboxTooltip": "[ ✓ ] Binaların üzerindeki uyarı simgelerini göster/gizle.",
   "ToggleAll": "TÜMÜNÜ DEĞİŞTİR",
   "ShowIcons": "Göster",
   "HideIcons": "Gizle",

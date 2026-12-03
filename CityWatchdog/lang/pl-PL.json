@@ -23,7 +23,7 @@
   "RoadArrowToggleOff": "Pokaż/ukryj strzałki jednokierunkowe.\nEfekt: ukrywa też nazwy dróg.",
   "MiniHudDragHandle": "Przeciągnij kropki.",
   "MiniHudFavoriteTooltip": "★ Niebieska gwiazdka: dodaj/usuń z ulubionych mini HUD.",
-  "NotificationCheckboxTooltip": "☑ Pole wyboru: pokaż/ukryj tę ikonę alertu nad budynkami.",
+  "NotificationCheckboxTooltip": "[ ✓ ] Pokaż/ukryj ikony alertów nad budynkami.",
   "ToggleAll": "PRZEŁĄCZ WSZYSTKO",
   "ShowIcons": "Pokaż",
   "HideIcons": "Ukryj",

@@ -8,7 +8,6 @@ import { Checkbox } from "../../checkbox/checkbox";
 import { FavoriteButton } from "../../favorites/favoriteButton";
 import { formatPanelNotificationCount } from "../../shared/formatNotificationCount";
 import { gameTitleKeys, notificationCountIndexes, type Localize, type NotificationItem } from "../notification-panel/notificationData";
-import { CwdTooltip } from "../notification-panel/notificationPanelFrame";
 import styles from "./notificationRow.module.scss";
 
 interface NotificationRowProps {
@@ -97,43 +96,40 @@ export const NotificationRow = memo(({
     OnClearActivePreset();
   };
 
-  const rowTooltip = [
-    localize("NotificationCheckboxTooltip", "☑ Checkbox: show/hide this alert icon over buildings."),
-    localize("MiniHudFavoriteTooltip", "★ Blue Star: add/remove from Mini HUD favorites."),
-  ].join("\n");
+  const checkboxTooltip = localize("NotificationCheckboxTooltip", "[ ✓ ] Show/hide alert icons over buildings.");
+  const favoriteTooltip = localize("MiniHudFavoriteTooltip", "★ Blue Star: add/remove from Mini HUD favorites.");
 
   return (
-    <CwdTooltip tooltip={rowTooltip}>
-      <div className={rowClassName}>
-        {/* Jump area: icon + label + count. Clicking anywhere here jumps to the alert on the map. */}
-        <div
-          className={jumpAreaClassName}
-          role={canJumpToAlert ? "button" : undefined}
-          tabIndex={canJumpToAlert ? 0 : undefined}
-          aria-disabled={canJumpToAlert ? undefined : true}
-          onClick={canJumpToAlert ? onJumpClick : undefined}
-          onKeyDown={canJumpToAlert ? onJumpKeyDown : undefined}
-        >
-          <div className={iconLabelClassName}>
-            <img src={item.icon} className={styles.icon} alt="" />
-            <span className={styles.label}>{label}</span>
-          </div>
-          {/* MAIN panel count badge. The Mini HUD has its own count in miniHud.tsx. */}
-          <span className={countClassName}>
-            {formatPanelNotificationCount(count)}
-          </span>
+    <div className={rowClassName}>
+      {/* Jump area: icon + label + count. Clicking anywhere here jumps to the alert on the map. */}
+      <div
+        className={jumpAreaClassName}
+        role={canJumpToAlert ? "button" : undefined}
+        tabIndex={canJumpToAlert ? 0 : undefined}
+        aria-disabled={canJumpToAlert ? undefined : true}
+        onClick={canJumpToAlert ? onJumpClick : undefined}
+        onKeyDown={canJumpToAlert ? onJumpKeyDown : undefined}
+      >
+        <div className={iconLabelClassName}>
+          <img src={item.icon} className={styles.icon} alt="" />
+          <span className={styles.label}>{label}</span>
         </div>
-
-        {/* Controls: Mini HUD favorite marker + notification toggle checkbox. Never jump. */}
-        <div className={styles.rowControls}>
-          <FavoriteButton
-            favorite={favorite}
-            onToggle={onFavoriteToggle}
-          />
-          <Checkbox isChecked={isChecked} onValueToggle={onNotificationToggle} />
-        </div>
+        {/* MAIN panel count badge. The Mini HUD has its own count in miniHud.tsx. */}
+        <span className={countClassName}>
+          {formatPanelNotificationCount(count)}
+        </span>
       </div>
-    </CwdTooltip>
+
+      {/* Controls: Mini HUD favorite marker + notification toggle checkbox. Never jump. */}
+      <div className={styles.rowControls}>
+        <FavoriteButton
+          favorite={favorite}
+          onToggle={onFavoriteToggle}
+          tooltip={favoriteTooltip}
+        />
+        <Checkbox isChecked={isChecked} onValueToggle={onNotificationToggle} tooltip={checkboxTooltip} />
+      </div>
+    </div>
   );
 }, (prev, next) =>
   prev.item === next.item &&

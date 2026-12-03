@@ -23,7 +23,7 @@
   "RoadArrowToggleOff": "แสดง/ซ่อนลูกศรทางเดียว\nผลข้างเคียง: ซ่อนชื่อถนนด้วย",
   "MiniHudDragHandle": "ลากจุด",
   "MiniHudFavoriteTooltip": "★ ดาวสีฟ้า: เพิ่ม/นำออกจากรายการโปรดของ Mini HUD",
-  "NotificationCheckboxTooltip": "☑ ช่องติ๊ก: แสดง/ซ่อนไอคอนแจ้งเตือนนี้เหนืออาคาร",
+  "NotificationCheckboxTooltip": "[ ✓ ] แสดง/ซ่อนไอคอนแจ้งเตือนเหนืออาคาร",
   "ToggleAll": "สลับทั้งหมด",
   "ShowIcons": "แสดง",
   "HideIcons": "ซ่อน",

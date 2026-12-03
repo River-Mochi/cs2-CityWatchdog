@@ -23,7 +23,7 @@
   "RoadArrowToggleOff": "Mostrar/ocultar setas de sentido único.\nEfeito: também oculta os nomes das ruas.",
   "MiniHudDragHandle": "Arrasta os pontos.",
   "MiniHudFavoriteTooltip": "★ Estrela azul: adicionar/remover dos favoritos do mini HUD.",
-  "NotificationCheckboxTooltip": "☑ Caixa de seleção: mostrar/ocultar este ícone de alerta sobre edifícios.",
+  "NotificationCheckboxTooltip": "[ ✓ ] Mostrar/ocultar ícones de alerta sobre edifícios.",
   "ToggleAll": "ALTERNAR TUDO",
   "ShowIcons": "Mostrar",
   "HideIcons": "Ocultar",

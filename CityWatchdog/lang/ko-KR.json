@@ -23,7 +23,7 @@
   "RoadArrowToggleOff": "일방통행 화살표 표시/숨김.\n효과: 도로 이름도 숨김.",
   "MiniHudDragHandle": "점을 드래그.",
   "MiniHudFavoriteTooltip": "★ 파란 별: 미니 HUD 즐겨찾기 추가/해제.",
-  "NotificationCheckboxTooltip": "☑ 체크박스: 건물 위의 경고 아이콘 표시/숨기기.",
+  "NotificationCheckboxTooltip": "[ ✓ ] 건물 위의 경고 아이콘 표시/숨기기.",
   "ToggleAll": "전체 전환",
   "ShowIcons": "표시",
   "HideIcons": "숨기기",
