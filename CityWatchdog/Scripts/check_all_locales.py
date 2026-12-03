@@ -7,11 +7,12 @@
 # ================= </copyright> ======================
 
 # File: src/Scripts/check_all_locales.py
-# Version: 0.2.0
+# Version: 0.3.0
 # Purpose:
 #   Run both localization checkers:
 #   - check_locales.py   for C# Locale*.cs files
 #   - check_lang_json.py for JSON lang/*.json files
+#     (skipped when the project ships no JSON lang folder)
 #
 # Works fine from Git Bash because it is just Python running Python.
 
@@ -19,6 +20,40 @@ import argparse
 import subprocess
 import sys
 from pathlib import Path
+
+
+SKIP_DIRS = {
+    ".git", ".vs", ".idea", "bin", "obj", "node_modules", "build",
+}
+
+
+def _repo_root(script_dir: Path) -> Path:
+    """Nearest ancestor that looks like the repository root."""
+    for candidate in [script_dir, *script_dir.parents]:
+        if (candidate / ".git").exists():
+            return candidate
+    return script_dir.parent
+
+
+def has_json_lang_dir(script_dir: Path, baseline: str = "en-US.json") -> bool:
+    """Whether this project ships JSON translations at all.
+
+    Mods in this family come in two shapes: some keep translations in JSON
+    under lang/, others only in C# Locale*.cs files. Without this check the
+    JSON checker reports a hard failure on the C#-only mods, which hides the
+    result of the C# check that did run.
+    """
+    repo_root = _repo_root(script_dir)
+
+    for candidate in (repo_root / "src" / "lang", repo_root / "lang"):
+        if (candidate / baseline).is_file():
+            return True
+
+    for path in repo_root.rglob(baseline):
+        if not any(part in SKIP_DIRS for part in path.parts):
+            return True
+
+    return False
 
 
 def run_check(label: str, script_path: Path, extra_args: list[str]) -> int:
@@ -69,7 +104,15 @@ def main() -> int:
         json_args.append("--fix-bom")
 
     rc_locales = run_check("C# locale check", locales_script, locale_args)
-    rc_json = run_check("JSON lang check", json_script, json_args)
+    if has_json_lang_dir(script_dir):
+        rc_json = run_check("JSON lang check", json_script, json_args)
+    else:
+        print()
+        print("=" * 60)
+        print("JSON lang check")
+        print("=" * 60)
+        print("SKIPPED: this project has no JSON lang folder (C# locales only).")
+        rc_json = 0
 
     overall_rc = max(rc_locales, rc_json)
 
