@@ -20,7 +20,7 @@
   left: 0;
   overflow: visible;
   width: 380rem;
-  max-height: 890rem;
+  max-height: 620rem;
   // Lets custom wrapper colors show through instead of stacking extra vanilla fills.
   // follows same idea as ZoneTools: make Panel shell transparent,
   // then style real vanilla header/content wrappers below.
@@ -105,14 +105,10 @@
 @include mainPanelOpacity(95, 0.95);
 @include mainPanelOpacity(100, 1);
 
-// Applied ONLY when every section is expanded (tallest content state, one that
-// needs the scrollbar). Categories only collapsed view and any
-// partial-expanded state keep original 890rem ceiling untouched.
-// A partial row at the cutoff edge is same as any scrollable list.
-// exact row where it lands varies by how many notifications are enabled so it
-// rarely lands on a clean boundary regardless of this number.
+// Keep the same compact ceiling when all sections are expanded.
+// Shorter lists still size to their content; longer lists scroll.
 .panelAllExpanded {
-    max-height: 658rem;
+    max-height: 620rem;
 }
 
 .header {
