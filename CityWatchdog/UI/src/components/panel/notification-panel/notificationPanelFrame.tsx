@@ -102,7 +102,7 @@ export const DraggablePanelFrame = ({
     )
     : localize(
       "TitleBarTooltipPanelOn",
-      "City Watchdog tooltips are ON.",
+      "- Drag the title bar to move the panel.\n- Cycle the sort icon for active alerts only.\n- More features in Options.",
     );
 
   const scaleTooltip = interfaceScaleEnabled
