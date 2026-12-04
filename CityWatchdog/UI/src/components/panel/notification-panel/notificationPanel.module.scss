@@ -223,8 +223,8 @@
 
 .headerModIcon,
 .headerModIconHover {
-    width: 24rem;
-    height: 24rem;
+    width: 21rem;
+    height: 21rem;
     margin-right: 0;
     pointer-events: none;
 }
@@ -297,10 +297,11 @@
     justify-content: center;
     flex-grow: 0;
     flex-shrink: 0;
-    flex-basis: 23rem;
-    width: 23rem;
-    height: 23rem;
+    flex-basis: 20rem;
+    width: 20rem;
+    height: 19rem;
     box-sizing: border-box;
+    overflow: visible;
     border-top-style: solid;
     border-right-style: solid;
     border-bottom-style: solid;
@@ -345,8 +346,10 @@
 }
 
 .headerScaleIcon {
-    width: 21rem;
-    height: 21rem;
+    // The 32-unit SVGs contain transparent outer padding; size the artwork
+    // independently of the tighter border so the visible glyph fills it.
+    width: 23rem;
+    height: 23rem;
     flex-shrink: 0;
     display: block;
     pointer-events: none;
