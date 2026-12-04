@@ -346,15 +346,15 @@
 }
 
 .headerScaleIcon {
-    // The 32-unit SVGs contain transparent outer padding; size the artwork
-    // independently of the tighter border so the visible glyph fills it.
-    width: 23rem;
-    height: 23rem;
-    flex-shrink: 0;
-    display: block;
-    pointer-events: none;
-    // Both outline and filled SVGs are black; tint white for the dark panel.
-    filter: brightness(0) invert(1) opacity(0.85);
+  width: 23rem;
+  height: 23rem;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+  filter: brightness(0) invert(1) opacity(0.85);
+  // visible artwork in the SVG is slightly right-heavy,
+  // so center it visually rather than geometrically.
+  transform: translateX(-1.4rem);
 }
 
 // Crisp, full-white icon when scaling is ON.
