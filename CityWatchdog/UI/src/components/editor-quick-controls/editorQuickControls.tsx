@@ -3,6 +3,7 @@
 
 import { useValue } from "cs2/api";
 import { Tooltip } from "cs2/ui";
+import { playSelectSound } from "../../utils/uiSound";
 import { type ReactElement, type ReactNode } from "react";
 import {
   disableAllTooltips$,
@@ -14,6 +15,7 @@ import {
   interfaceScaleEnabled$,
   mainPanelOpacity$,
   OnDisableAllTooltipsToggle,
+  OnEditorQuickControlsEnabledChanged,
   OnEditorQuickControlsPositionChanged,
   OnHideRoadNamesToggle,
   OnShowRoadArrowsToggle,
@@ -85,17 +87,31 @@ export const EditorQuickControls = () => {
       data-asl-marker-tooltip-block="true"
     >
       <div className={`${styles.panel} ${getPanelOpacityClass(mainPanelOpacity)}`}>
-        <QuickTooltip
-          disabled={panelDragging}
-          tooltip="Drag the title bar."
-        >
-          <div
-            className={`${styles.title} ${panelDragging ? styles.titleDragging : ""}`}
-            onMouseDown={handlePanelDragStart}
+        <div className={styles.titleBar}>
+          <QuickTooltip
+            disabled={panelDragging}
+            tooltip="Drag the title bar."
           >
-            City Watchdog Editor
-          </div>
-        </QuickTooltip>
+            <div
+              className={`${styles.title} ${panelDragging ? styles.titleDragging : ""}`}
+              onMouseDown={handlePanelDragStart}
+            >
+              City Watchdog Editor
+            </div>
+          </QuickTooltip>
+          <button
+            type="button"
+            className={styles.closeButton}
+            aria-label="Close"
+            onMouseDown={(event) => event.stopPropagation()}
+            onClick={() => {
+              playSelectSound();
+              OnEditorQuickControlsEnabledChanged(false);
+            }}
+          >
+            <img src="Media/Glyphs/Close.svg" className={styles.closeIcon} alt="" />
+          </button>
+        </div>
 
         <div
           className={styles.controls}

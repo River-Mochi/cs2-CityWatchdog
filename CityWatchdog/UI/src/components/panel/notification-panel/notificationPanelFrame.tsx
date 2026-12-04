@@ -16,7 +16,8 @@ import { VanillaComponentResolver } from "../../../utils/vanilla";
 import { playSelectSound } from "../../../utils/uiSound";
 import ScalePanelsPath from "../../../../images/ScalePanels.svg";
 import ScalePanelsOutlinePath from "../../../../images/ScalePanelsOutline.svg";
-import TitleBarIconPath from "../../../../images/NotificationIcon_TitleBar.svg";
+import TitleBarIconPath from "../../../../images/PawOutline01.svg";
+import TitleBarHoverIconPath from "../../../../images/PawOutline01Hover.svg";
 import styles from "./notificationPanel.module.scss";
 import type { Localize } from "./notificationData";
 import { usePanelDrag } from "./usePanelDrag";
@@ -160,7 +161,7 @@ export const DraggablePanelFrame = ({
               {/* Paw retains the legacy tooltip restore action. */}
               <CwdTooltip tooltip={titleBarTooltip} alwaysVisible>
                 <div
-                  className={`${styles.headerModIconButton} ${cwdTooltipsDisabled ? styles.headerModIconOff : ""}`}
+                  className={`${styles.headerModIconButton} ${cwdTooltipsDisabled ? styles.headerModIconOff : styles.headerModIconReady}`}
                   role="button"
                   aria-pressed={cwdTooltipsDisabled}
                   onClick={() => {
@@ -172,7 +173,10 @@ export const DraggablePanelFrame = ({
                     OnDisableCwdTooltipsToggle(false);
                   }}
                 >
-                  <img src={modIconSrc} className={styles.headerModIcon} />
+                  <img src={modIconSrc} className={styles.headerModIcon} alt="" />
+                  {!cwdTooltipsDisabled && (
+                    <img src={TitleBarHoverIconPath} className={styles.headerModIconHover} alt="" />
+                  )}
                 </div>
               </CwdTooltip>
 

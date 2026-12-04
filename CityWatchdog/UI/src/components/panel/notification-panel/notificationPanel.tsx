@@ -182,7 +182,9 @@ const NotificationPanelContent = () => {
   const panelTitle =
     sortMode === SORT_ACTIVE
       ? localize("PanelTitleActiveAlerts", "ACTIVE ALERTS")
-      : "CITY WATCHDOG";
+      : sortMode === SORT_ASCENDING
+        ? "CITY WATCHDOG ↑"
+        : "CITY WATCHDOG ↓";
 
   const orderedSections = useMemo(
     () => [...sections].sort((a, b) => {
