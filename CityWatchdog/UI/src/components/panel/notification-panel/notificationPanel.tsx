@@ -3,6 +3,7 @@
 
 import { useValue } from "cs2/api";
 import { game } from "cs2/bindings";
+import { Scrollable } from "cs2/ui";
 import { useLocalization } from "cs2/l10n";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
@@ -181,7 +182,9 @@ const NotificationPanelContent = () => {
   const panelTitle =
     sortMode === SORT_ACTIVE
       ? localize("PanelTitleActiveAlerts", "ACTIVE ALERTS")
-      : "CITY WATCHDOG";
+      : sortMode === SORT_ASCENDING
+        ? "CITY WATCHDOG ↑"
+        : "CITY WATCHDOG ↓";
 
   const orderedSections = useMemo(
     () => [...sections].sort((a, b) => {
@@ -259,6 +262,11 @@ const NotificationPanelContent = () => {
       panelTitle={panelTitle}
       panelCollapsed={panelCollapsed}
       allSectionsExpanded={allSectionsExpanded}
+      layoutKey={`${sortMode}:${panelCollapsed}:${collapsedSectionsMask(expandedSections)}:${activeRows.length}`}
+      onTitleClick={() => {
+        if (panelCollapsed) setPanelCollapsed(false);
+        cycleSortMode();
+      }}
       onPanelCollapsedToggle={onPanelCollapsedToggle}
       onCloseClick={() => { OnControlPanelBindingToggle(false); }}
     >
@@ -277,50 +285,59 @@ const NotificationPanelContent = () => {
         onToggleAllSections={onToggleAllSections}
       />
 
-      {/* Active = flat frozen list; grouped modes keep sections. */}
-      {!panelCollapsed && sortMode === SORT_ACTIVE && (
-        activeRows.length === 0
-          ? (
-            <div
-              style={{
-                paddingTop: "12rem",
-                paddingBottom: "12rem",
-                textAlign: "center",
-                opacity: 0.6,
-              }}
-            >
-              {localize("NoActiveAlerts", "No active notifications.")}
-            </div>
-          )
-          : activeRows.map(({ item, arrayIndex }) => (
-            <NotificationRow
-              key={item.localeId}
-              item={item}
-              isChecked={allValues[arrayIndex] ?? false}
-              count={notificationCounts[item.countIndex] ?? 0}
-              favorite={favoriteIndexes.has(item.countIndex)}
-              onFavoriteToggle={() => OnToggleMiniHudFavorite(item.countIndex)}
-              localize={localize}
-            />
-          ))
-      )}
+      {!panelCollapsed && (
+        <Scrollable
+          key={sortMode}
+          vertical
+          horizontal={false}
+          trackVisibility="scrollable"
+          className={`${styles.notificationScroll} ${sortMode === SORT_ACTIVE ? styles.notificationScrollActive : ""}`}
+        >
+          {/* Active = flat frozen list; grouped modes keep sections. */}
+          {sortMode === SORT_ACTIVE && (
+            activeRows.length === 0
+              ? (
+                <div
+                  style={{
+                    paddingTop: "12rem",
+                    paddingBottom: "12rem",
+                    textAlign: "center",
+                    opacity: 0.6,
+                  }}
+                >
+                  {localize("NoActiveAlerts", "No active notifications.")}
+                </div>
+              )
+              : activeRows.map(({ item, arrayIndex }) => (
+                <NotificationRow
+                  key={item.localeId}
+                  item={item}
+                  isChecked={allValues[arrayIndex] ?? false}
+                  count={notificationCounts[item.countIndex] ?? 0}
+                  favorite={favoriteIndexes.has(item.countIndex)}
+                  onFavoriteToggle={() => OnToggleMiniHudFavorite(item.countIndex)}
+                  localize={localize}
+                />
+              ))
+          )}
 
-      {!panelCollapsed &&
-        sortMode !== SORT_ACTIVE &&
-        orderedSections.map((section, index) => (
-          <NotificationSectionView
-            key={section.localeId}
-            section={section}
-            expanded={expandedSections[section.localeId] === true}
-            localize={localize}
-            notificationCounts={notificationCounts}
-            favoriteIndexes={favoriteIndexes}
-            showDivider={index > 0}
-            onExpandedChange={(expanded) => {
-              onSectionExpandedChange(section, expanded);
-            }}
-          />
-        ))}
+          {sortMode !== SORT_ACTIVE &&
+            orderedSections.map((section, index) => (
+              <NotificationSectionView
+                key={section.localeId}
+                section={section}
+                expanded={expandedSections[section.localeId] === true}
+                localize={localize}
+                notificationCounts={notificationCounts}
+                favoriteIndexes={favoriteIndexes}
+                showDivider={index > 0}
+                onExpandedChange={(expanded) => {
+                  onSectionExpandedChange(section, expanded);
+                }}
+              />
+            ))}
+        </Scrollable>
+      )}
     </DraggablePanelFrame>
   );
 };

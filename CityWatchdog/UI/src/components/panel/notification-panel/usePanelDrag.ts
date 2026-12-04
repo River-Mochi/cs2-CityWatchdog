@@ -31,7 +31,7 @@ export const usePanelDrag = (
     const [panelOffset, setPanelOffset] = useState<PanelOffset>(sessionPanelOffset);
     const [panelDragging, setPanelDragging] = useState(false);
     const panelElementRef = useRef<HTMLDivElement | null>(null);
-    const dragStateRef = useRef<DragState | null>(null);
+    const dragCleanupRef = useRef<(() => void) | null>(null);
     const pendingOffsetRef = useRef(panelOffset);
     const animationFrameRef = useRef<number | null>(null);
     const clampFrameRef = useRef<number | null>(null);
@@ -108,38 +108,59 @@ export const usePanelDrag = (
         };
     }, [scheduleClamp]);
 
-    useEffect(() => {
-        if (!panelDragging) {
+    // Register immediately on mouse-down so even a very fast click is observed.
+    // The threshold distinguishes a title click from moving the panel.
+    const handlePanelDragStart = useCallback((
+        event: ReactMouseEvent<HTMLDivElement>,
+        onTap?: () => void,
+    ) => {
+        if (event.button !== 0) {
+            return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+
+        const rect = panelElementRef.current?.getBoundingClientRect();
+        if (rect === undefined) {
             return;
         }
 
-        const onMouseMove = (event: MouseEvent) => {
-            const dragState = dragStateRef.current;
-            if (dragState === null) {
-                return;
+        dragCleanupRef.current?.();
+        const targetRect = event.currentTarget.getBoundingClientRect();
+        const origin = pendingOffsetRef.current;
+        const dragState: DragState = {
+            pointerX: event.clientX,
+            pointerY: event.clientY,
+            originX: origin.x,
+            originY: origin.y,
+            originLeft: rect.left,
+            originTop: rect.top,
+            originWidth: rect.width,
+            originHeight: rect.height,
+        };
+        let moved = false;
+
+        const updateDrag = (mouse: MouseEvent) => {
+            const deltaX = mouse.clientX - dragState.pointerX;
+            const deltaY = mouse.clientY - dragState.pointerY;
+            if (!moved) {
+                if (deltaX * deltaX + deltaY * deltaY < 25) {
+                    return;
+                }
+                moved = true;
+                setPanelDragging(true);
             }
 
-            const deltaX = event.clientX - dragState.pointerX;
-            const deltaY = event.clientY - dragState.pointerY;
             let nextX = dragState.originX + deltaX;
             let nextY = dragState.originY + deltaY;
             const nextLeft = dragState.originLeft + deltaX;
             const nextTop = dragState.originTop + deltaY;
             const nextRight = nextLeft + dragState.originWidth;
             const nextBottom = nextTop + dragState.originHeight;
-
-            if (nextLeft < 0) {
-                nextX -= nextLeft;
-            }
-            if (nextTop < 0) {
-                nextY -= nextTop;
-            }
-            if (nextRight > window.innerWidth) {
-                nextX -= nextRight - window.innerWidth;
-            }
-            if (nextBottom > window.innerHeight) {
-                nextY -= nextBottom - window.innerHeight;
-            }
+            if (nextLeft < 0) nextX -= nextLeft;
+            if (nextTop < 0) nextY -= nextTop;
+            if (nextRight > window.innerWidth) nextX -= nextRight - window.innerWidth;
+            if (nextBottom > window.innerHeight) nextY -= nextBottom - window.innerHeight;
 
             pendingOffsetRef.current = { x: nextX, y: nextY };
             if (animationFrameRef.current === null) {
@@ -150,32 +171,46 @@ export const usePanelDrag = (
             }
         };
 
-        const onMouseUp = () => {
+        const cleanup = () => {
+            window.removeEventListener("mousemove", updateDrag);
+            window.removeEventListener("mouseup", onMouseUp);
+            window.removeEventListener("blur", onBlur);
             if (animationFrameRef.current !== null) {
                 window.cancelAnimationFrame(animationFrameRef.current);
                 animationFrameRef.current = null;
             }
-
-            dragStateRef.current = null;
-            setPanelDragging(false);
-            applyPanelOffset(pendingOffsetRef.current);
-            // Persist the final position so the panel returns here after a game restart.
-            onPositionChanged(pendingOffsetRef.current.x, pendingOffsetRef.current.y);
+            dragCleanupRef.current = null;
         };
 
-        window.addEventListener("mousemove", onMouseMove);
+        const finish = (tap: boolean) => {
+            cleanup();
+            if (moved) {
+                setPanelDragging(false);
+                applyPanelOffset(pendingOffsetRef.current);
+                onPositionChanged(pendingOffsetRef.current.x, pendingOffsetRef.current.y);
+            } else if (tap) {
+                onTap?.();
+            }
+        };
+
+        const onMouseUp = (mouse: MouseEvent) => {
+            if (mouse.button !== 0) return;
+            updateDrag(mouse);
+            const inside = mouse.clientX >= targetRect.left && mouse.clientX <= targetRect.right
+                && mouse.clientY >= targetRect.top && mouse.clientY <= targetRect.bottom;
+            finish(inside);
+        };
+
+        const onBlur = () => finish(false);
+
+        dragCleanupRef.current = cleanup;
+        window.addEventListener("mousemove", updateDrag);
         window.addEventListener("mouseup", onMouseUp);
-
-        return () => {
-            window.removeEventListener("mousemove", onMouseMove);
-            window.removeEventListener("mouseup", onMouseUp);
-        };
-    }, [applyPanelOffset, onPositionChanged, panelDragging]);
+        window.addEventListener("blur", onBlur);
+    }, [applyPanelOffset, onPositionChanged]);
 
     useEffect(() => () => {
-        if (animationFrameRef.current !== null) {
-            window.cancelAnimationFrame(animationFrameRef.current);
-        }
+        dragCleanupRef.current?.();
         if (clampFrameRef.current !== null) {
             window.cancelAnimationFrame(clampFrameRef.current);
         }
@@ -184,33 +219,11 @@ export const usePanelDrag = (
         }
     }, []);
 
-    const handlePanelDragStart = useCallback((event: ReactMouseEvent<HTMLDivElement>) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        const rect = panelElementRef.current?.getBoundingClientRect();
-        if (rect === undefined) {
-            return;
-        }
-
-        pendingOffsetRef.current = panelOffset;
-        dragStateRef.current = {
-            pointerX: event.clientX,
-            pointerY: event.clientY,
-            originX: panelOffset.x,
-            originY: panelOffset.y,
-            originLeft: rect.left,
-            originTop: rect.top,
-            originWidth: rect.width,
-            originHeight: rect.height,
-        };
-        setPanelDragging(true);
-    }, [panelOffset]);
-
     return {
         panelOffset,
         panelDragging,
         panelElementRef,
         handlePanelDragStart,
+        scheduleClamp,
     };
 };

@@ -34,8 +34,14 @@
   // vanilla Panel header wrapper.
   // Higher alpha = darker/less see-through. Lower alpha = lighter/more see-through.
   > div[class*="header_"] {
-    min-height: 24rem !important;
-    height: auto !important;
+    // Override vanilla header sizing, not just its minimum.
+    height: 28rem !important;
+    min-height: 28rem !important;
+    max-height: 28rem !important;
+    flex-basis: 28rem !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
     overflow: visible !important;
@@ -112,10 +118,15 @@
 }
 
 .header {
+  // The vanilla header retains a vertical inset even with its compact outer height.
+  // Move the whole custom row together so every control stays aligned and clickable.
+  position: relative;
+  top: -6rem;
   width: 100%;
   min-width: 0;
-  min-height: 24rem;
-  height: auto;
+  height: 28rem;
+  min-height: 0;
+  flex-shrink: 0;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -182,7 +193,7 @@
     transition-timing-function: ease-out, ease-out, ease-out, ease-out;
 
     &:hover {
-        background-color: rgba(232, 247, 255, 0.18);
+        background-color: rgba(84, 215, 255, 0.08);
     }
 }
 
@@ -210,11 +221,24 @@
     }
 }
 
-.headerModIcon {
-    width: 30rem;
-    // With the button's 1rem borders, this fits inside the 24rem header row.
-    height: 22rem;
+.headerModIcon,
+.headerModIconHover {
+    width: 21rem;
+    height: 21rem;
     margin-right: 0;
+    pointer-events: none;
+}
+
+.headerModIconHover {
+    display: none;
+}
+
+.headerModIconReady:hover .headerModIcon {
+    display: none;
+}
+
+.headerModIconReady:hover .headerModIconHover {
+    display: block;
 }
 
 
@@ -234,7 +258,7 @@
     font-weight: 600;
     line-height: 1.15;
     letter-spacing: 1.8rem;
-    cursor: grab;
+    cursor: pointer;
     user-select: none;
 }
 
@@ -254,6 +278,7 @@
     flex-basis: 24rem;
     width: 24rem;
     height: 24rem;
+    min-height: 0;
     margin-left: 5rem;
 }
 
@@ -272,13 +297,32 @@
     justify-content: center;
     flex-grow: 0;
     flex-shrink: 0;
-    flex-basis: 24rem;
-    width: 24rem;
-    height: 24rem;
-    // Far-left placement: paw's own margin-right handles the gap on the left; add a little
-    // separation from the title on the right.
-    margin-left: 0;
-    margin-right: 6rem;
+    flex-basis: 20rem;
+    width: 20rem;
+    height: 20rem;
+    position: relative;
+    box-sizing: border-box;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    overflow: visible;
+    border-top-style: solid;
+    border-right-style: solid;
+    border-bottom-style: solid;
+    border-left-style: solid;
+    border-top-width: 1rem;
+    border-right-width: 1rem;
+    border-bottom-width: 1rem;
+    border-left-width: 1rem;
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    // Shift the entire toggle right slightly toward the Road Names button below.
+    // Keep total spacing unchanged so the title does not shift.
+    margin-left: 2rem;
+    margin-right: 4rem;
     border-top-left-radius: 4rem;
     border-top-right-radius: 4rem;
     border-bottom-left-radius: 4rem;
@@ -293,34 +337,49 @@
     }
 }
 
-// Highlighted when UI scaling is ON. Same blue hue as the Road-Arrows/Night "on" state, but a
-// lower idle alpha on purpose: UI-scale is usually left ON permanently, so a calmer fill is less
-// distracting. It still brightens to the shared cyan on hover.
+// Selected state matches the preset buttons: cyan ring, no heavy blue fill.
 .headerScaleButtonActive {
-    background-color: rgba(30, 131, 170, 0.42);
-    // No glow — the flat blue fill alone marks the active state; the halo read as too bright.
-    box-shadow: none;
+    border-top-color: rgba(84, 215, 255, 0.95);
+    border-right-color: rgba(84, 215, 255, 0.95);
+    border-bottom-color: rgba(84, 215, 255, 0.95);
+    border-left-color: rgba(84, 215, 255, 0.95);
+    background-color: transparent;
 
     &:hover {
-        background-color: rgba(84, 215, 255, 0.5);
+        background-color: rgba(84, 215, 255, 0.14);
     }
 }
 
 .headerScaleIcon {
-    // The SVG has wide built-in margins. Scale its artwork without enlarging the 24rem button
-    // or making the title bar taller.
-    width: 22rem;
-    height: 22rem;
+    // Both SVG viewBoxes are centered on their visible artwork.
+    // The 20rem button has an 18rem interior after its 1rem borders.
+    // Place a 17rem image at the center of that interior, independent of flex sizing.
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: 17rem;
+    height: 17rem;
     display: block;
     pointer-events: none;
-    transform: scale(1.25);
-    // Icon strokes are black; invert to white to match the other header glyphs.
     filter: brightness(0) invert(1) opacity(0.85);
+    transform-origin: center center;
+    transition-property: transform;
+    transition-duration: 90ms;
+    transition-timing-function: ease-out;
 }
 
-// Crisp, full-white icon when scaling is ON.
+.headerScaleButton:hover .headerScaleIcon {
+    transform: scale(1.08);
+}
+
+// Only the OFF artwork grows on hover; keep the ON artwork inside its cyan ring.
+.headerScaleButtonActive:hover .headerScaleIcon {
+    transform: none;
+}
+
+// Slightly soften the filled white icon when scaling is ON; the cyan ring marks the state.
 .headerScaleButtonActive .headerScaleIcon {
-    filter: brightness(0) invert(1) opacity(1);
+    filter: brightness(0) invert(1) opacity(0.85);
 }
 
 // Keep the close X subdued until hovered.
@@ -434,4 +493,51 @@
         width: 1rem;
         height: 1rem;
     }
+}
+
+// Only the notification list scrolls; the toolbar and footer remain visible.
+.notificationScroll {
+    max-height: 510rem;
+    min-height: 0;
+    width: 100%;
+    flex-grow: 0;
+    flex-shrink: 1;
+    flex-basis: auto;
+}
+
+// 8 rows at 36rem (24rem icon + 8rem padding + 4rem spacing).
+.notificationScrollActive {
+    max-height: 288rem;
+}
+
+.dragGrip {
+    width: 100%;
+    height: 18rem;
+    flex-grow: 0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12rem;
+    box-sizing: border-box;
+    cursor: grab;
+    user-select: none;
+}
+
+.dragGripIcon {
+    width: 24rem;
+    height: 12rem;
+    fill: #b5c7d0;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.dragGrip:hover .dragGripIcon,
+.dragGripActive .dragGripIcon {
+    fill: #54d7ff;
+    opacity: 1;
+}
+
+.dragGripActive {
+    cursor: grabbing;
 }
