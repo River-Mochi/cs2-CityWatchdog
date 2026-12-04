@@ -29,7 +29,7 @@ import { allItems } from "../panel/notification-panel/notificationData";
 import { useText } from "../shared/localization";
 import { formatMiniNotificationCount } from "../shared/formatNotificationCount";
 import styles from "./miniHud.module.scss";
-import EmptyIconPath from "../../../images/NotificationIcon_TitleBar.svg";
+import EmptyIconPath from "../../../images/PawOutline01.svg";
 
 const MODE_FAVORITES = 1;
 const ORIENTATION_VERTICAL = 1;
