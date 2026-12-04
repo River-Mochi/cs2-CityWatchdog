@@ -377,9 +377,9 @@
     transform: none;
 }
 
-// Crisp, full-white icon when scaling is ON.
+// Slightly soften the filled white icon when scaling is ON; the cyan ring marks the state.
 .headerScaleButtonActive .headerScaleIcon {
-    filter: brightness(0) invert(1) opacity(1);
+    filter: brightness(0) invert(1) opacity(0.85);
 }
 
 // Keep the close X subdued until hovered.
