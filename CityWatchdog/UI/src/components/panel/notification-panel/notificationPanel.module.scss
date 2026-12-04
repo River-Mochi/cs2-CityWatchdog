@@ -299,8 +299,13 @@
     flex-shrink: 0;
     flex-basis: 20rem;
     width: 20rem;
-    height: 19rem;
+    height: 20rem;
+    position: relative;
     box-sizing: border-box;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
     overflow: visible;
     border-top-style: solid;
     border-right-style: solid;
@@ -314,10 +319,10 @@
     border-right-color: transparent;
     border-bottom-color: transparent;
     border-left-color: transparent;
-    // Far-left placement: paw's own margin-right handles the gap on the left; add a little
-    // separation from the title on the right.
-    margin-left: 0;
-    margin-right: 6rem;
+    // Shift the entire toggle right slightly toward the Road Names button below.
+    // Keep total spacing unchanged so the title does not shift.
+    margin-left: 2rem;
+    margin-right: 4rem;
     border-top-left-radius: 4rem;
     border-top-right-radius: 4rem;
     border-bottom-left-radius: 4rem;
@@ -346,15 +351,30 @@
 }
 
 .headerScaleIcon {
-  width: 23rem;
-  height: 23rem;
-  display: block;
-  flex-shrink: 0;
-  pointer-events: none;
-  filter: brightness(0) invert(1) opacity(0.85);
-  // visible artwork in the SVG is slightly right-heavy,
-  // so center it visually rather than geometrically.
-  transform: translateX(-1.4rem);
+    // Both SVG viewBoxes are centered on their visible artwork.
+    // The 20rem button has an 18rem interior after its 1rem borders.
+    // Place a 17rem image at the center of that interior, independent of flex sizing.
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: 17rem;
+    height: 17rem;
+    display: block;
+    pointer-events: none;
+    filter: brightness(0) invert(1) opacity(0.85);
+    transform-origin: center center;
+    transition-property: transform;
+    transition-duration: 90ms;
+    transition-timing-function: ease-out;
+}
+
+.headerScaleButton:hover .headerScaleIcon {
+    transform: scale(1.08);
+}
+
+// Only the OFF artwork grows on hover; keep the ON artwork inside its cyan ring.
+.headerScaleButtonActive:hover .headerScaleIcon {
+    transform: none;
 }
 
 // Crisp, full-white icon when scaling is ON.
