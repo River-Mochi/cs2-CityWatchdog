@@ -118,6 +118,10 @@
 }
 
 .header {
+  // The vanilla header retains a vertical inset even with its compact outer height.
+  // Move the whole custom row together so every control stays aligned and clickable.
+  position: relative;
+  top: -6rem;
   width: 100%;
   min-width: 0;
   height: 28rem;
@@ -293,8 +297,8 @@
     justify-content: center;
     flex-grow: 0;
     flex-shrink: 0;
-    flex-basis: 24rem;
-    width: 24rem;
+    flex-basis: 26rem;
+    width: 26rem;
     height: 26rem;
     box-sizing: border-box;
     border-top-style: solid;
@@ -341,8 +345,9 @@
 }
 
 .headerScaleIcon {
-    width: 24rem;
-    height: 24rem;
+    width: 22rem;
+    height: 22rem;
+    flex-shrink: 0;
     display: block;
     pointer-events: none;
     // Both outline and filled SVGs are black; tint white for the dark panel.
