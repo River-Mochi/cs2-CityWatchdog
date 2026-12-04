@@ -8,7 +8,13 @@
      stroke-linecap="round"
      stroke-linejoin="round">
   <path d="M27 43 C16 43 12 49 12 58 C12 66 17 70 24 73 C32 76 32 86 42 87 C55 89 60 79 60 64 C60 50 53 43 42 43 Z"/>
-  <circle cx="46" cy="19" r="8.5" fill="#EC4899" stroke="#EC4899"/>
-  <circle cx="72" cy="34" r="8.5" fill="#FACC15" stroke="#FACC15"/>
-  <circle cx="80" cy="63" r="8.5" fill="#38BDF8" stroke="#38BDF8"/>
+  <ellipse cx="46" cy="19" rx="7.5" ry="10.5"
+           transform="rotate(12 46 19)"
+           fill="#EC4899" stroke="#EC4899"/>
+  <ellipse cx="72" cy="34" rx="7.5" ry="10.5"
+           transform="rotate(38 72 34)"
+           fill="#FACC15" stroke="#FACC15"/>
+  <ellipse cx="80" cy="63" rx="7.5" ry="10.5"
+           transform="rotate(70 80 63)"
+           fill="#38BDF8" stroke="#38BDF8"/>
 </svg>
