@@ -160,8 +160,6 @@ export const NotificationPanelToolbar = ({
               onClick={() => { OnShowRoadArrowsToggle(!roadArrowsShown); }}
             />
           </CwdTooltip>
-
-
         </div>
 
         <div className={styles.toolbarButtons}>

@@ -63,7 +63,7 @@ namespace CityWatchdog.Systems
 
         protected override void OnGamePreload(Purpose purpose, GameMode mode)
         {
-            if (purpose == Purpose.NewGame || purpose == Purpose.LoadGame)
+            if (mode != GameMode.Game || purpose == Purpose.NewGame || purpose == Purpose.LoadGame)
             {
                 RestoreMarkers();
                 m_MarkerPrefabs.Clear();
@@ -164,13 +164,9 @@ namespace CityWatchdog.Systems
                     }
 
                     m_MarkerPrefabs.Add(entity);
-                    if (m_AuditPending && m_PrefabSystem.TryGetPrefab(entity, out NotificationIconPrefab prefab))
+                    if (m_AuditPending)
                     {
-                        string texture = prefab.m_Icon != null
-                            ? $"{prefab.m_Icon.name} ({prefab.m_Icon.width}x{prefab.m_Icon.height})"
-                            : "(none)";
-                        string thumbnail = $"thumbnail://ThumbnailCamera/NotificationIconPrefab/{Uri.EscapeDataString(prefab.name)}?width=32&height=32";
-                        LogUtils.Info($"[CWD] District marker audit: AreaType={type} | Prefab={prefab.name} | Texture={texture} | Image={ImageSystem.GetIcon(prefab)} | Enabled={EntityManager.IsComponentEnabled<NotificationIconDisplayData>(entity)} | Thumbnail={thumbnail}");
+                        AuditMarkerPrefab(entity, type);
                     }
                 }
 
@@ -188,6 +184,30 @@ namespace CityWatchdog.Systems
             catch (Exception ex)
             {
                 LogUtils.WarnOnce("district-marker-discovery", () => $"District marker discovery failed: {ex.Message}", ex);
+            }
+        }
+
+        // Diagnostics must never interrupt discovery or prevent the actual display toggle.
+        private void AuditMarkerPrefab(Entity entity, AreaType type)
+        {
+            try
+            {
+                if (!m_PrefabSystem.TryGetPrefab(entity, out NotificationIconPrefab prefab))
+                {
+                    LogUtils.Info($"[CWD] District marker audit: AreaType={type} | Entity={entity} | Prefab unavailable.");
+                    return;
+                }
+
+                string texture = prefab.m_Icon != null
+                    ? $"{prefab.m_Icon.name} ({prefab.m_Icon.width}x{prefab.m_Icon.height})"
+                    : "(none)";
+                string thumbnail = $"thumbnail://ThumbnailCamera/NotificationIconPrefab/{Uri.EscapeDataString(prefab.name)}?width=32&height=32";
+                LogUtils.Info($"[CWD] District marker audit: AreaType={type} | Prefab={prefab.name} | Texture={texture} | Enabled={EntityManager.IsComponentEnabled<NotificationIconDisplayData>(entity)} | Thumbnail={thumbnail}");
+                LogUtils.Info($"[CWD] District marker audit: ImageSystem path={ImageSystem.GetIcon(prefab)}");
+            }
+            catch (Exception ex)
+            {
+                LogUtils.WarnOnce("district-marker-audit", () => $"District marker audit failed: {ex.Message}", ex);
             }
         }
 
