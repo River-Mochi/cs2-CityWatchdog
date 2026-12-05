@@ -170,6 +170,9 @@ namespace CityWatchdog
         public bool HideDistrictNames { get; set; }
 
         [SettingsUIHidden]
+        public bool HideDistrictMarkers { get; set; }
+
+        [SettingsUIHidden]
         public bool ShowRoadArrows { get; set; }
 
         // Last position of the draggable main panel.
@@ -311,6 +314,7 @@ namespace CityWatchdog
             DisableCwdTooltips = false;
             HideRoadNames = false;
             HideDistrictNames = false;
+            HideDistrictMarkers = false;
             ShowRoadArrows = false;
 
             PanelButtonsOnlyStart = false;

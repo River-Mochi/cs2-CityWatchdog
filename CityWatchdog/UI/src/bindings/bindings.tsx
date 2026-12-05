@@ -15,6 +15,7 @@ export const disableAllTooltips$ = bindValue<boolean>(mod.id, "DisableAllTooltip
 export const disableCwdTooltips$ = bindValue<boolean>(mod.id, "DisableCwdTooltips", false);
 export const hideRoadNames$ = bindValue<boolean>(mod.id, "HideRoadNames", false);
 export const hideDistrictNames$ = bindValue<boolean>(mod.id, "HideDistrictNames", false);
+export const hideDistrictMarkers$ = bindValue<boolean>(mod.id, "HideDistrictMarkers", false);
 export const showRoadArrows$ = bindValue<boolean>(mod.id, "ShowRoadArrows", false);
 export const notificationCounts$ = bindValue<number[]>(mod.id, "NotificationCounts", []);
 
@@ -132,6 +133,7 @@ export const OnDisableAllTooltipsToggle = (disable: boolean) => trigger(mod.id, 
 export const OnDisableCwdTooltipsToggle = (disable: boolean) => trigger(mod.id, "DisableCwdTooltips", disable);
 export const OnHideRoadNamesToggle = (hide: boolean) => trigger(mod.id, "HideRoadNames", hide);
 export const OnHideDistrictNamesToggle = (hide: boolean) => trigger(mod.id, "HideDistrictNames", hide);
+export const OnHideDistrictMarkersToggle = (hide: boolean) => trigger(mod.id, "HideDistrictMarkers", hide);
 export const OnShowRoadArrowsToggle = (show: boolean) => trigger(mod.id, "ShowRoadArrows", show);
 export const OnToggleMiniHudFavorite = (index: number) => trigger(mod.id, "ToggleMiniHudFavorite", index);
 export const OnMiniHudNotificationClicked = (index: number) => trigger(mod.id, "MiniHudNotificationClicked", index);

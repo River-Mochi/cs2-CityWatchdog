@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // File: Systems/DistrictNameControlSystem.cs
-// Purpose: Hides district names only.
+// Purpose: Suppresses ordinary and leisure district label meshes without changing vanilla settings.
 
 namespace CityWatchdog.Systems
 {
@@ -21,7 +21,9 @@ namespace CityWatchdog.Systems
     {
         private AreaBufferSystem? m_CachedAreaBufferSystem;
         private FieldInfo? m_HasNameMeshField;
-        private object? m_DistrictAreaTypeData;
+        private readonly AreaType[] m_NameTypes = { AreaType.District, AreaType.OverlayDistrict };
+        private readonly object?[] m_NameAreaData = new object?[2];
+        private bool m_NamesSuppressed;
         private bool m_ReflectionReady;
         private bool m_ReflectionFailed;
         private BoolBinding m_HideDistrictNamesBinding = null!;
@@ -41,10 +43,7 @@ namespace CityWatchdog.Systems
         // Restore vanilla's ready flag on unload so disabling CWD cannot leave names hidden.
         protected override void OnDestroy()
         {
-            if (m_CurrentlyHiding)
-            {
-                SetHasNameMesh(true);
-            }
+            RestoreNameMeshes();
 
             base.OnDestroy();
         }
@@ -103,7 +102,7 @@ namespace CityWatchdog.Systems
             m_CurrentlyHiding = hide;
             if (!m_CurrentlyHiding)
             {
-                SetHasNameMesh(true);
+                RestoreNameMeshes();
             }
         }
 
@@ -111,10 +110,14 @@ namespace CityWatchdog.Systems
         {
             try
             {
-                // AreaBufferSystem prepared this mesh earlier in the frame. Read first, then
-                // clear only District ready flag so vanilla skips the label draw.
-                m_CachedAreaBufferSystem?.GetNameMesh(AreaType.District, out _, out _);
-                SetHasNameMesh(false);
+                // Finish vanilla's pending label mesh updates before suppressing either draw.
+                // AreaType.OverlayDistrict is LeisureDistrict in game 1.7.0.
+                m_NamesSuppressed = true;
+                for (int i = 0; i < m_NameTypes.Length; i++)
+                {
+                    m_CachedAreaBufferSystem?.GetNameMesh(m_NameTypes[i], out _, out _);
+                    SetHasNameMesh(i, false);
+                }
             }
             catch (Exception ex)
             {
@@ -167,29 +170,29 @@ namespace CityWatchdog.Systems
                     return;
                 }
 
-                int districtIndex = (int)AreaType.District;
-                if (arrayField.GetValue(m_CachedAreaBufferSystem) is not Array array || districtIndex < 0 || districtIndex >= array.Length)
+                if (arrayField.GetValue(m_CachedAreaBufferSystem) is not Array array)
                 {
-                    LogUtils.WarnOnce(
-                        "district-name-reflect",
-                        () => "m_AreaTypeData does not contain a District entry; district-name toggle disabled.");
                     m_ReflectionFailed = true;
+                    LogUtils.WarnOnce("district-name-reflect", () => "AreaTypeData array unavailable.");
                     return;
                 }
 
-                m_DistrictAreaTypeData = array.GetValue(districtIndex);
-                if (m_DistrictAreaTypeData == null)
+                for (int i = 0; i < m_NameTypes.Length; i++)
                 {
-                    LogUtils.WarnOnce(
-                        "district-name-reflect",
-                        () => "The District AreaTypeData entry is null; district-name toggle disabled.");
-                    m_ReflectionFailed = true;
-                    return;
+                    int index = (int)m_NameTypes[i];
+                    if (index < 0 || index >= array.Length || array.GetValue(index) == null)
+                    {
+                        m_ReflectionFailed = true;
+                        LogUtils.WarnOnce("district-name-reflect", () => "District label mesh entry unavailable.");
+                        return;
+                    }
+
+                    m_NameAreaData[i] = array.GetValue(index);
                 }
 
                 m_ReflectionReady = true;
 #if DEBUG
-                LogUtils.Debug(() => $"District reflection OK: AreaTypeData found, District index={districtIndex}, m_HasNameMesh bool field found.");
+                LogUtils.Debug("District reflection OK: District and OverlayDistrict label meshes found.");
 #endif
             }
             catch (Exception ex)
@@ -202,16 +205,51 @@ namespace CityWatchdog.Systems
             }
         }
 
-        private void SetHasNameMesh(bool value)
+        // Restore the ready flag from the actual vanilla mesh, not an unconditional true.
+        // Vanilla already baked its per-type name visibility and scale into that mesh.
+        private void RestoreNameMeshes()
         {
-            if (m_DistrictAreaTypeData == null || m_HasNameMeshField == null)
+            if (!m_NamesSuppressed || m_CachedAreaBufferSystem == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < m_NameTypes.Length; i++)
+            {
+                try
+                {
+                    m_CachedAreaBufferSystem.GetNameMesh(m_NameTypes[i], out var mesh, out int subMeshCount);
+                    bool hasNames = false;
+                    if (mesh != null)
+                    {
+                        int count = Math.Min(subMeshCount, mesh.subMeshCount);
+                        for (int j = 0; j < count; j++)
+                        {
+                            hasNames |= mesh.GetSubMesh(j).vertexCount > 0;
+                        }
+                    }
+
+                    SetHasNameMesh(i, hasNames);
+                }
+                catch (Exception ex)
+                {
+                    LogUtils.WarnOnce("district-name-restore", () => $"District label restore failed: {ex.Message}", ex);
+                }
+            }
+
+            m_NamesSuppressed = false;
+        }
+
+        private void SetHasNameMesh(int index, bool value)
+        {
+            if (m_NameAreaData[index] == null || m_HasNameMeshField == null)
             {
                 return;
             }
 
             try
             {
-                m_HasNameMeshField.SetValue(m_DistrictAreaTypeData, value);
+                m_HasNameMeshField.SetValue(m_NameAreaData[index], value);
             }
             catch (Exception ex)
             {
