@@ -45,15 +45,15 @@
     padding-top: 0 !important;
     padding-bottom: 0 !important;
     overflow: visible !important;
-    background-color: rgba(36, 54, 66, 0.72) !important;
+    background-color: rgba(20, 29, 39, 0.80) !important;
     background-image: none !important;
     transition-property: background-color;
     transition-duration: 120ms;
     transition-timing-function: ease-out;
   }
-    // Header hover: lighter gray and a little more transparent.
+    // Header hover: slightly lighter color, same opacity.
     > div[class*="header_"]:hover {
-      background-color: rgba(76, 98, 112, 0.46) !important;
+      background-color: rgba(38, 51, 62, 0.80) !important;
     }
 
   // vanilla Panel content wrapper.
@@ -80,13 +80,18 @@
 // Match the Mini HUD opacity control with explicit compiled classes. avoids applying CSS
 // opacity to the whole panel, which would also fade the text, icons, counters, and controls.
 @mixin mainPanelOpacity($name, $alpha) {
+    $headerAlpha: $alpha;
+    @if $headerAlpha < 0.70 {
+        $headerAlpha: 0.70;
+    }
+
     .panel.opacity#{$name} {
         > div[class*="header_"] {
-            background-color: rgba(36, 54, 66, $alpha) !important;
+            background-color: rgba(20, 29, 39, $headerAlpha) !important;
         }
 
         > div[class*="header_"]:hover {
-            background-color: rgba(76, 98, 112, $alpha * 0.65) !important;
+            background-color: rgba(38, 51, 62, $headerAlpha) !important;
         }
 
         > div[class*="content_"] {
@@ -260,6 +265,30 @@
     letter-spacing: 1.8rem;
     cursor: pointer;
     user-select: none;
+}
+
+.headerTitleText {
+    min-width: 0;
+    flex-shrink: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+
+.headerSortIcon {
+    width: 21rem;
+    height: 21rem;
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin-left: 4rem;
+    display: block;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.headerModName:hover .headerSortIcon {
+    opacity: 1;
 }
 
 .headerModName:hover {
@@ -451,12 +480,12 @@
     margin-left: 8rem;
 }
 
-// Left side: keep Info + Road-Name + District-Name + Road-Arrow toggles tight.
+// Left side: Info, adjacent district controls, then road controls.
 .toolbarLeft > * + * {
     margin-left: 2rem;
 }
 
-// Right side: Sort, Count/Expand, and SHOW ICONS stay almost touching to preserve toolbar room.
+// Right side: Count/Expand, presets and SHOW ICONS stay tight for longer translations.
 .toolbarButtons > * + * {
     margin-left: 2rem;
 }

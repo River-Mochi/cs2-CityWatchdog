@@ -182,9 +182,7 @@ const NotificationPanelContent = () => {
   const panelTitle =
     sortMode === SORT_ACTIVE
       ? localize("PanelTitleActiveAlerts", "ACTIVE ALERTS")
-      : sortMode === SORT_ASCENDING
-        ? "CITY WATCHDOG ↑"
-        : "CITY WATCHDOG ↓";
+      : "CITY WATCHDOG";
 
   const orderedSections = useMemo(
     () => [...sections].sort((a, b) => {
@@ -207,25 +205,6 @@ const NotificationPanelContent = () => {
     }
 
     applyExpandedSections(createExpandedSections(!allSectionsExpanded));
-  };
-
-  // Collapsed Sort opens the current view instead of cycling it unseen.
-  const onSortButtonClick = () => {
-    if (!panelCollapsed) {
-      cycleSortMode();
-      return;
-    }
-
-    setPanelCollapsed(false);
-
-    if (sortMode === SORT_ACTIVE) {
-      if (notificationCounts.length > 0) {
-        setActiveSnapshot(notificationCounts.slice());
-      }
-      return;
-    }
-
-    applyExpandedSections(createExpandedSections(true));
   };
 
   const onSectionExpandedChange = (
@@ -260,6 +239,8 @@ const NotificationPanelContent = () => {
       }}
       localize={localize}
       panelTitle={panelTitle}
+      sortIconSrc={sortIconSrc}
+      sortTooltip={sortTooltip}
       panelCollapsed={panelCollapsed}
       allSectionsExpanded={allSectionsExpanded}
       layoutKey={`${sortMode}:${panelCollapsed}:${collapsedSectionsMask(expandedSections)}:${activeRows.length}`}
@@ -272,15 +253,12 @@ const NotificationPanelContent = () => {
     >
       <NotificationPanelToolbar
         localize={localize}
-        sortIconSrc={sortIconSrc}
-        sortTooltip={sortTooltip}
         activeSort={sortMode === SORT_ACTIVE}
         allSectionsExpanded={allSectionsExpanded}
         selectedTotalCount={selectedTotalCount}
         totalNotificationCount={totalNotificationCount}
         toggleAllTone={toggleAllTone}
         allSelected={allSelected}
-        onSortButtonClick={onSortButtonClick}
         onExitToGroupedView={exitToGroupedView}
         onToggleAllSections={onToggleAllSections}
       />
