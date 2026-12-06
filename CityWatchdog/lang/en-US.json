@@ -22,7 +22,7 @@
   "DistrictNameToggleOn": "Hide City and Park District names.",
   "DistrictNameToggleOff": "Restore vanilla City and Park District names.",
   "DistrictMarkerToggleOn": "Hide both District and Park Markers.",
-  "DistrictMarkerToggleOff": "Restore vanilla City and Park District markers.",
+  "DistrictMarkerToggleOff": "Restore City and Park District markers.",
   "RoadArrowToggleOff": "Show/hide One-way arrows on roads.\nSide effect - also hides road names.",
   "MiniHudDragHandle": "Drag the dots.",
   "MiniHudFavoriteTooltip": "★ Blue Star: add/remove from Mini HUD favorites.",

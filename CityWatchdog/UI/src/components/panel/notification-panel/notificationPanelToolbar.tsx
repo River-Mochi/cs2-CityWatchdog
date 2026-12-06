@@ -94,7 +94,7 @@ export const NotificationPanelToolbar = ({
     : localize("DistrictNameToggleOn", "Hide City and Park District names.");
 
   const districtMarkerTooltip = districtMarkersHidden
-    ? localize("DistrictMarkerToggleOff", "Restore vanilla City and Park District markers.")
+    ? localize("DistrictMarkerToggleOff", "Restore City and Park District markers.")
     : localize("DistrictMarkerToggleOn", "Hide both District and Park Markers.");
 
   const savedPresetTooltip = localize(
