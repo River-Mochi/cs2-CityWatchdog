@@ -19,7 +19,7 @@ import {
   OnSavePreset,
   OnShowRoadArrowsToggle,
 } from "../../../bindings/bindings";
-import DistrictMarkerFallbackPath from "../../../../images/DistrictMarkerFallback.svg";
+import DistrictMarkerPath from "../../../../images/District-marker.svg";
 import RoadArrowIconPath from "../../../../images/icon-RoadArrows-max.svg";
 import RoadNameOnPath from "../../../../images/icon-RoadName-max.svg";
 import SortActivePath from "../../../../images/sort-active.svg";
@@ -123,7 +123,7 @@ export const NotificationPanelToolbar = ({
             <PanelButton
               tone={districtMarkersHidden ? "active" : "default"}
               ariaPressed={districtMarkersHidden}
-              iconSrc={DistrictMarkerFallbackPath}
+              iconSrc={DistrictMarkerPath}
               iconKind="map"
               onClick={() => { OnHideDistrictMarkersToggle(!districtMarkersHidden); }}
             />
