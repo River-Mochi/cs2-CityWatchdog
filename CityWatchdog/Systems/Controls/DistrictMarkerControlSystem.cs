@@ -20,14 +20,14 @@ namespace CityWatchdog.Systems
     using Game.Areas;
     using Game.Notifications;
     using Game.Prefabs;
-    using Game.UI;
+    using UnityEngine;
     using Unity.Collections;
     using Unity.Entities;
 
     public partial class DistrictMarkerControlSystem : UISystemBaseExtension
     {
-        // Temporary feature-branch diagnostic; remove before publishing.
-        private const bool kAuditMarkerPrefabs = true;
+        private const string kMarkerImagePath = "/citywatchdog-district-marker";
+        private const string kMarkerImageUrl = "live://citywatchdog/citywatchdog-district-marker";
 
         private readonly List<Entity> m_MarkerPrefabs = new();
         private readonly HashSet<Entity> m_DisabledByCwd = new();
@@ -38,7 +38,8 @@ namespace CityWatchdog.Systems
         private ValueBinding<string> m_DistrictMarkerImageBinding = null!;
         private bool m_CityReady;
         private bool m_HideApplied;
-        private bool m_AuditPending;
+        private Colossal.UI.UserImagesManager? m_UserImagesManager;
+        private Texture2D? m_MarkerTexture;
         private bool m_DiscoveryPending;
 
         protected override void OnCreate()
@@ -73,8 +74,7 @@ namespace CityWatchdog.Systems
                 m_CityReady = false;
                 m_HideApplied = false;
                 m_DiscoveryPending = false;
-                m_AuditPending = false;
-                m_DistrictMarkerImageBinding.Update(string.Empty);
+                ReleaseMarkerArtwork();
             }
 
             base.OnGamePreload(purpose, mode);
@@ -94,7 +94,6 @@ namespace CityWatchdog.Systems
             m_CityReady = true;
             m_HideApplied = false;
             m_DiscoveryPending = true;
-            m_AuditPending = kAuditMarkerPrefabs;
         }
 
         protected override void OnUpdate()
@@ -168,16 +167,10 @@ namespace CityWatchdog.Systems
                     }
 
                     m_MarkerPrefabs.Add(entity);
-                    if (m_AuditPending || type == AreaType.District)
+                    if (type == AreaType.District)
                     {
-                        InspectMarkerArtwork(entity, type);
+                        RegisterMarkerArtwork(entity);
                     }
-                }
-
-                if (m_AuditPending)
-                {
-                    LogUtils.Info($"[CWD] District marker audit: matched {m_MarkerPrefabs.Count} prefab(s).");
-                    m_AuditPending = false;
                 }
 
                 if (m_MarkerPrefabs.Count == 0)
@@ -191,40 +184,64 @@ namespace CityWatchdog.Systems
             }
         }
 
-        // Artwork lookup and diagnostics must never interrupt the actual display toggle.
-        private void InspectMarkerArtwork(Entity entity, AreaType type)
+        // Borrow the game texture; Cohtml owns only its image registration.
+        private void RegisterMarkerArtwork(Entity entity)
         {
             try
             {
-                if (!m_PrefabSystem.TryGetPrefab(entity, out NotificationIconPrefab prefab))
+                if (!m_PrefabSystem.TryGetPrefab(entity, out NotificationIconPrefab prefab) ||
+                    prefab.m_Icon == null || Colossal.UI.UIManager.instance == null)
                 {
-                    if (m_AuditPending)
-                    {
-                        LogUtils.Info($"[CWD] District marker audit: AreaType={type} | Entity={entity} | Prefab unavailable.");
-                    }
                     return;
                 }
 
-                // Use the game's URL generator, including any prefab asset hash.
-                string thumbnail = ImageSystem.GetThumbnail(prefab) ?? string.Empty;
-                if (type == AreaType.District)
+                Colossal.UI.UserImagesManager? manager = Colossal.UI.UIManager.defaultUISystem?.userImagesManager;
+                if (manager == null)
                 {
-                    m_DistrictMarkerImageBinding.Update(thumbnail == "Media/Placeholder.svg" ? string.Empty : thumbnail);
+                    return;
                 }
 
-                if (m_AuditPending)
+                if (m_UserImagesManager != manager)
                 {
-                    string texture = prefab.m_Icon != null
-                        ? $"{prefab.m_Icon.name} ({prefab.m_Icon.width}x{prefab.m_Icon.height})"
-                        : "(none)";
-                    LogUtils.Info($"[CWD] District marker audit: AreaType={type} | Prefab={prefab.name} | Texture={texture} | Enabled={EntityManager.IsComponentEnabled<NotificationIconDisplayData>(entity)} | Thumbnail={thumbnail}");
-                    LogUtils.Info($"[CWD] District marker audit: Prefab URL={prefab.thumbnailUrl} | ImageSystem icon={ImageSystem.GetIcon(prefab)}");
+                    ReleaseMarkerArtwork();
+                    m_UserImagesManager = manager;
+                    manager.AllocateUserImageData += AllocateMarkerImage;
                 }
+
+                m_MarkerTexture = prefab.m_Icon;
+                m_DistrictMarkerImageBinding.Update(kMarkerImageUrl);
             }
             catch (Exception ex)
             {
-                LogUtils.WarnOnce("district-marker-audit", () => $"District marker audit failed: {ex.Message}", ex);
+                LogUtils.WarnOnce("district-marker-artwork", () => $"District marker artwork unavailable: {ex.Message}", ex);
             }
+        }
+
+        private cohtml.Net.ResourceResponse.UserImageData? AllocateMarkerImage(string name, int width, int height)
+        {
+            if (!string.Equals(name, kMarkerImagePath, StringComparison.Ordinal) ||
+                m_MarkerTexture == null || m_UserImagesManager == null)
+            {
+                return null;
+            }
+
+            return m_UserImagesManager.GetUserImageData(
+                m_MarkerTexture,
+                Colossal.UI.UserImagesManager.ResourceType.Unmanaged,
+                isDynamic: false);
+        }
+
+        private void ReleaseMarkerArtwork()
+        {
+            m_DistrictMarkerImageBinding.Update(string.Empty);
+            if (m_UserImagesManager != null)
+            {
+                m_UserImagesManager.AllocateUserImageData -= AllocateMarkerImage;
+                m_UserImagesManager = null;
+            }
+
+            // Never destroy or forcibly unregister a game-owned texture.
+            m_MarkerTexture = null;
         }
 
         private void ApplyVisibility(bool hide)
@@ -311,6 +328,7 @@ namespace CityWatchdog.Systems
         protected override void OnDestroy()
         {
             RestoreMarkers();
+            ReleaseMarkerArtwork();
             base.OnDestroy();
         }
     }

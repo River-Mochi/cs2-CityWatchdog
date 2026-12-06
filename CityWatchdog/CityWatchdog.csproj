@@ -70,6 +70,9 @@
         <Reference Include="Colossal.UI">
             <Private>false</Private>
         </Reference>
+        <Reference Include="cohtml.Net">
+            <Private>false</Private>
+        </Reference>
         <Reference Include="Colossal.UI.Binding">
             <Private>false</Private>
         </Reference>
