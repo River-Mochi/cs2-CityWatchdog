@@ -14,6 +14,7 @@ namespace CityWatchdog.Systems
     using System;
     using System.Collections.Generic;
     using Colossal.Serialization.Entities;
+    using Colossal.UI.Binding;
     using CS2Shared.RiverMochi;
     using Game;
     using Game.Areas;
@@ -34,6 +35,7 @@ namespace CityWatchdog.Systems
         private PrefabSystem m_PrefabSystem = null!;
         private IconClusterSystem m_IconClusterSystem = null!;
         private BoolBinding m_HideMarkersBinding = null!;
+        private ValueBinding<string> m_DistrictMarkerImageBinding = null!;
         private bool m_CityReady;
         private bool m_HideApplied;
         private bool m_AuditPending;
@@ -59,6 +61,7 @@ namespace CityWatchdog.Systems
                 nameof(CwdSettings.HideDistrictMarkers),
                 CwdSettings.Instance?.HideDistrictMarkers ?? false,
                 OnHideMarkersToggle);
+            m_DistrictMarkerImageBinding = AddValueBinding("DistrictMarkerImage", string.Empty);
         }
 
         protected override void OnGamePreload(Purpose purpose, GameMode mode)
@@ -71,6 +74,7 @@ namespace CityWatchdog.Systems
                 m_HideApplied = false;
                 m_DiscoveryPending = false;
                 m_AuditPending = false;
+                m_DistrictMarkerImageBinding.Update(string.Empty);
             }
 
             base.OnGamePreload(purpose, mode);
@@ -164,9 +168,9 @@ namespace CityWatchdog.Systems
                     }
 
                     m_MarkerPrefabs.Add(entity);
-                    if (m_AuditPending)
+                    if (m_AuditPending || type == AreaType.District)
                     {
-                        AuditMarkerPrefab(entity, type);
+                        InspectMarkerArtwork(entity, type);
                     }
                 }
 
@@ -187,23 +191,35 @@ namespace CityWatchdog.Systems
             }
         }
 
-        // Diagnostics must never interrupt discovery or prevent the actual display toggle.
-        private void AuditMarkerPrefab(Entity entity, AreaType type)
+        // Artwork lookup and diagnostics must never interrupt the actual display toggle.
+        private void InspectMarkerArtwork(Entity entity, AreaType type)
         {
             try
             {
                 if (!m_PrefabSystem.TryGetPrefab(entity, out NotificationIconPrefab prefab))
                 {
-                    LogUtils.Info($"[CWD] District marker audit: AreaType={type} | Entity={entity} | Prefab unavailable.");
+                    if (m_AuditPending)
+                    {
+                        LogUtils.Info($"[CWD] District marker audit: AreaType={type} | Entity={entity} | Prefab unavailable.");
+                    }
                     return;
                 }
 
-                string texture = prefab.m_Icon != null
-                    ? $"{prefab.m_Icon.name} ({prefab.m_Icon.width}x{prefab.m_Icon.height})"
-                    : "(none)";
-                string thumbnail = $"thumbnail://ThumbnailCamera/NotificationIconPrefab/{Uri.EscapeDataString(prefab.name)}?width=32&height=32";
-                LogUtils.Info($"[CWD] District marker audit: AreaType={type} | Prefab={prefab.name} | Texture={texture} | Enabled={EntityManager.IsComponentEnabled<NotificationIconDisplayData>(entity)} | Thumbnail={thumbnail}");
-                LogUtils.Info($"[CWD] District marker audit: ImageSystem path={ImageSystem.GetIcon(prefab)}");
+                // Use the game's URL generator, including any prefab asset hash.
+                string thumbnail = ImageSystem.GetThumbnail(prefab) ?? string.Empty;
+                if (type == AreaType.District)
+                {
+                    m_DistrictMarkerImageBinding.Update(thumbnail == "Media/Placeholder.svg" ? string.Empty : thumbnail);
+                }
+
+                if (m_AuditPending)
+                {
+                    string texture = prefab.m_Icon != null
+                        ? $"{prefab.m_Icon.name} ({prefab.m_Icon.width}x{prefab.m_Icon.height})"
+                        : "(none)";
+                    LogUtils.Info($"[CWD] District marker audit: AreaType={type} | Prefab={prefab.name} | Texture={texture} | Enabled={EntityManager.IsComponentEnabled<NotificationIconDisplayData>(entity)} | Thumbnail={thumbnail}");
+                    LogUtils.Info($"[CWD] District marker audit: Prefab URL={prefab.thumbnailUrl} | ImageSystem icon={ImageSystem.GetIcon(prefab)}");
+                }
             }
             catch (Exception ex)
             {

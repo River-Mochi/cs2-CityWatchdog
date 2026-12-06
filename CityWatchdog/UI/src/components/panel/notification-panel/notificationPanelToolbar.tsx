@@ -7,6 +7,7 @@ import {
   disableAllTooltips$,
   hideDistrictNames$,
   hideDistrictMarkers$,
+  districtMarkerImage$,
   hideRoadNames$,
   preset1Saved$,
   preset2Saved$,
@@ -35,7 +36,6 @@ import { allIconSources, setAllNotifications, type Localize } from "./notificati
 const infoIconSrc = "Media/Game/Icons/AdvisorInfoViewWhite.svg";
 const roadNameOnSrc = RoadNameOnPath;
 const districtIconSrc = "Media/Game/Icons/Districts.svg";
-const districtMarkerIconSrc = "thumbnail://ThumbnailCamera/NotificationIconPrefab/City%20District?width=32&height=32";
 const roadArrowIconSrc = RoadArrowIconPath;
 
 const preloadedIconSources = [
@@ -70,6 +70,7 @@ export const NotificationPanelToolbar = ({
   const roadNamesHidden = useValue(hideRoadNames$);
   const districtNamesHidden = useValue(hideDistrictNames$);
   const districtMarkersHidden = useValue(hideDistrictMarkers$);
+  const districtMarkerIconSrc = useValue(districtMarkerImage$) || DistrictMarkerFallbackPath;
   const roadArrowsShown = useValue(showRoadArrows$);
   const preset1Saved = useValue(preset1Saved$);
   const preset2Saved = useValue(preset2Saved$);
