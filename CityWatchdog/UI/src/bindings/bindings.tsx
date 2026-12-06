@@ -16,7 +16,6 @@ export const disableCwdTooltips$ = bindValue<boolean>(mod.id, "DisableCwdTooltip
 export const hideRoadNames$ = bindValue<boolean>(mod.id, "HideRoadNames", false);
 export const hideDistrictNames$ = bindValue<boolean>(mod.id, "HideDistrictNames", false);
 export const hideDistrictMarkers$ = bindValue<boolean>(mod.id, "HideDistrictMarkers", false);
-export const districtMarkerImage$ = bindValue<string>(mod.id, "DistrictMarkerImage", "");
 export const showRoadArrows$ = bindValue<boolean>(mod.id, "ShowRoadArrows", false);
 export const notificationCounts$ = bindValue<number[]>(mod.id, "NotificationCounts", []);
 

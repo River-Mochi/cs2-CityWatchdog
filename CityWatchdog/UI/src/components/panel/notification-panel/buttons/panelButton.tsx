@@ -2,7 +2,7 @@
 // Purpose: Notification-panel toolbar buttons with Cohtml-safe hover behavior.
 
 import { Button } from "cs2/ui";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { VanillaComponentResolver } from "../../../../utils/vanilla";
 import styles from "./panelButton.module.scss";
 
@@ -15,7 +15,6 @@ interface PanelButtonProps {
     tone?: PanelButtonTone;
     iconKind?: PanelButtonIconKind;
     iconSrc?: string;
-    fallbackIconSrc?: string;
     iconAlt?: string;
     iconClassName?: string;
     ariaPressed?: boolean;
@@ -78,23 +77,17 @@ export const PanelButton = ({
     tone = "default",
     iconKind = "default",
     iconSrc,
-    fallbackIconSrc,
     iconAlt = "",
     iconClassName,
     ariaPressed,
     onClick,
     children,
 }: PanelButtonProps) => {
-    // Keep the same button size if a runtime thumbnail cannot load.
-    const [failedSource, setFailedSource] = useState<string | undefined>(undefined);
-    const displayedSource = fallbackIconSrc && failedSource === iconSrc ? fallbackIconSrc : iconSrc;
-    // Key by source to avoid Cohtml reusing a blank image node.
-    const icon = displayedSource !== undefined
+    const icon = iconSrc !== undefined
         ? (
             <img
-                key={displayedSource}
-                src={displayedSource}
-                onError={fallbackIconSrc && displayedSource !== fallbackIconSrc ? () => setFailedSource(iconSrc) : undefined}
+                key={iconSrc}
+                src={iconSrc}
                 className={classNames(styles.icon, iconKindClass(iconKind), iconClassName)}
                 alt={iconAlt}
             />

@@ -7,7 +7,6 @@ import {
   disableAllTooltips$,
   hideDistrictNames$,
   hideDistrictMarkers$,
-  districtMarkerImage$,
   hideRoadNames$,
   preset1Saved$,
   preset2Saved$,
@@ -70,7 +69,6 @@ export const NotificationPanelToolbar = ({
   const roadNamesHidden = useValue(hideRoadNames$);
   const districtNamesHidden = useValue(hideDistrictNames$);
   const districtMarkersHidden = useValue(hideDistrictMarkers$);
-  const districtMarkerIconSrc = useValue(districtMarkerImage$) || DistrictMarkerFallbackPath;
   const roadArrowsShown = useValue(showRoadArrows$);
   const preset1Saved = useValue(preset1Saved$);
   const preset2Saved = useValue(preset2Saved$);
@@ -125,8 +123,7 @@ export const NotificationPanelToolbar = ({
             <PanelButton
               tone={districtMarkersHidden ? "active" : "default"}
               ariaPressed={districtMarkersHidden}
-              iconSrc={districtMarkerIconSrc}
-              fallbackIconSrc={DistrictMarkerFallbackPath}
+              iconSrc={DistrictMarkerFallbackPath}
               iconKind="map"
               onClick={() => { OnHideDistrictMarkersToggle(!districtMarkersHidden); }}
             />
