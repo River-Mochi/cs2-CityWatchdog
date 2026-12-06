@@ -21,7 +21,7 @@
   "RoadNameToggleOff": "Show/Hide road names.\nHotkey: \\",
   "DistrictNameToggleOn": "Hide City and Park District names.",
   "DistrictNameToggleOff": "Restore vanilla City and Park District names.",
-  "DistrictMarkerToggleOn": "Hide City and Park District markers.",
+  "DistrictMarkerToggleOn": "Hide both District and Park Markers.",
   "DistrictMarkerToggleOff": "Restore vanilla City and Park District markers.",
   "RoadArrowToggleOff": "Show/hide One-way arrows on roads.\nSide effect - also hides road names.",
   "MiniHudDragHandle": "Drag the dots.",
