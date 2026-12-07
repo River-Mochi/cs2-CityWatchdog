@@ -83,8 +83,6 @@ export const PanelButton = ({
     onClick,
     children,
 }: PanelButtonProps) => {
-    // Coherent Gameface can leave a reused image node blank after its src changes. Keying by source
-    // makes React mount a fresh node when a stateful button (currently Sort) switches icons.
     const icon = iconSrc !== undefined
         ? (
             <img

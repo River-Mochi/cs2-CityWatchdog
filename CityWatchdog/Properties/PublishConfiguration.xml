@@ -18,9 +18,11 @@ Clean up notification clutter and keep your city easier to read while you build.
 * **Video** of mod use: [https://www.youtube.com/watch?v=IoAuewDJDt4&amp;t=1s](https://www.youtube.com/watch?v=IoAuewDJDt4&amp;t=1s). More features added since this video.
 * **Mini HUD** — track the notification problems you care about and click an icon to instantly jump to problem locations.
 * **Show All / Hide All** — instantly show or hide all city notification icons.
-* **Active Issues** — click the Sort button in the top row until you see Active Issues.
-* **Road controls** — show/hide road names, district names, and road arrows.
-* **\[i\] button** — instantly show/hide vanilla mouse-over tooltips.
+
+* **Active Alerts** — click the panel title or sort icon to cycle between A–Z, Z–A, and active alerts only.
+* **District controls** — independently show/hide City and Park District names and markers.
+* **Road controls** — show/hide road names and one-way road arrows.
+* **[i] button** — instantly show/hide vanilla mouse-over tooltips.
 * **Bigger UI** — quick access to the game's interface scaling without launching Developer Mode.
 * **Extra city info** — shows Money Trends and added population stats.
 
@@ -64,9 +66,8 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 <!--Thumbnail-->
 <Thumbnail Value="Properties/Thumbnail-dog-city01.jpg" />
 <!--Screenshot, can be set multiple times-->
-<Screenshot Value="Properties/10-image-Before.jpg" />
-<Screenshot Value="Properties/11-image-After.jpg" />
-<Screenshot Value="Properties/image12-Notifications1.jpg" />
+<Screenshot Value="Properties/10-image-Clutter01.jpg" />
+<Screenshot Value="Properties/11-image-Clean01.jpg" />
 <Screenshot Value="Properties/image15-Mini-HUD.jpg" />
 <Screenshot Value="Properties/image20-MinimalPanel.jpg" />
 <Screenshot Value="Properties/image35-Money.jpg" />
@@ -76,7 +77,7 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/city-watchdog.1924169/" />
 <!--Version of the mod-->
-<ModVersion Value="1.4.0" />
+<ModVersion Value="1.5.0" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
@@ -84,11 +85,11 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
 - Updated for game patch 1.7.0
-- Added new Park and Visitor notifications.
-- New Paw start icon.
-- Added tooltips to explain the blue stars and [x] checkboxes.
-- Improved panel layout, sorting, dragging, and tooltips.
-- Main panel is now 30% shorter; scroll bar handles long lists.
+- Added District + Park District name and separate marker icon toggles to show/hide globally.
+- District vanilla setting respected. If marker is off in vanilla panel, the CWD button will not show the marker.
+- Sorting 3 states is now click on the panel Title name itself.
+- UI: improved layout and header contrast.
+- Updated translations.
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />

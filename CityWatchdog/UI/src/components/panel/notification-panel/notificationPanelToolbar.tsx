@@ -6,18 +6,20 @@ import {
   activePreset$,
   disableAllTooltips$,
   hideDistrictNames$,
+  hideDistrictMarkers$,
   hideRoadNames$,
   preset1Saved$,
   preset2Saved$,
   showRoadArrows$,
   OnDisableAllTooltipsToggle,
   OnHideDistrictNamesToggle,
+  OnHideDistrictMarkersToggle,
   OnHideRoadNamesToggle,
   OnLoadPreset,
   OnSavePreset,
   OnShowRoadArrowsToggle,
 } from "../../../bindings/bindings";
-import DistrictIconPath from "../../../../images/Districts-max.svg";
+import DistrictMarkerPath from "../../../../images/District-marker.svg";
 import RoadArrowIconPath from "../../../../images/icon-RoadArrows-max.svg";
 import RoadNameOnPath from "../../../../images/icon-RoadName-max.svg";
 import SortActivePath from "../../../../images/sort-active.svg";
@@ -32,7 +34,7 @@ import { allIconSources, setAllNotifications, type Localize } from "./notificati
 
 const infoIconSrc = "Media/Game/Icons/AdvisorInfoViewWhite.svg";
 const roadNameOnSrc = RoadNameOnPath;
-const districtIconSrc = DistrictIconPath;
+const districtIconSrc = "Media/Game/Icons/Districts.svg";
 const roadArrowIconSrc = RoadArrowIconPath;
 
 const preloadedIconSources = [
@@ -44,34 +46,29 @@ const preloadedIconSources = [
 
 export const NotificationPanelToolbar = ({
   localize,
-  sortIconSrc,
-  sortTooltip,
   activeSort,
   allSectionsExpanded,
   selectedTotalCount,
   totalNotificationCount,
   toggleAllTone,
   allSelected,
-  onSortButtonClick,
   onExitToGroupedView,
   onToggleAllSections,
 }: {
   localize: Localize;
-  sortIconSrc: string;
-  sortTooltip: string;
   activeSort: boolean;
   allSectionsExpanded: boolean;
   selectedTotalCount: number;
   totalNotificationCount: number;
   toggleAllTone: PanelButtonTone;
   allSelected: boolean;
-  onSortButtonClick: () => void;
   onExitToGroupedView: () => void;
   onToggleAllSections: () => void;
 }) => {
   const allTooltipsDisabled = useValue(disableAllTooltips$);
   const roadNamesHidden = useValue(hideRoadNames$);
   const districtNamesHidden = useValue(hideDistrictNames$);
+  const districtMarkersHidden = useValue(hideDistrictMarkers$);
   const roadArrowsShown = useValue(showRoadArrows$);
   const preset1Saved = useValue(preset1Saved$);
   const preset2Saved = useValue(preset2Saved$);
@@ -92,8 +89,12 @@ export const NotificationPanelToolbar = ({
   );
 
   const districtNameTooltip = districtNamesHidden
-    ? localize("DistrictNameToggleOff", "Click to show district names.")
-    : localize("DistrictNameToggleOn", "Click to hide district names.");
+    ? localize("DistrictNameToggleOff", "Restore vanilla City and Park District names.")
+    : localize("DistrictNameToggleOn", "Hide City and Park District names.");
+
+  const districtMarkerTooltip = districtMarkersHidden
+    ? localize("DistrictMarkerToggleOff", "Restore City and Park District markers.")
+    : localize("DistrictMarkerToggleOn", "Hide both District and Park Markers.");
 
   const savedPresetTooltip = localize(
     "PresetLoadHint",
@@ -118,6 +119,26 @@ export const NotificationPanelToolbar = ({
             />
           </CwdTooltip>
 
+          <CwdTooltip tooltip={districtMarkerTooltip}>
+            <PanelButton
+              tone={districtMarkersHidden ? "active" : "default"}
+              ariaPressed={districtMarkersHidden}
+              iconSrc={DistrictMarkerPath}
+              iconKind="map"
+              onClick={() => { OnHideDistrictMarkersToggle(!districtMarkersHidden); }}
+            />
+          </CwdTooltip>
+
+          <CwdTooltip tooltip={districtNameTooltip}>
+            <PanelButton
+              tone={districtNamesHidden ? "active" : "default"}
+              ariaPressed={districtNamesHidden}
+              iconSrc={districtIconSrc}
+              iconKind="map"
+              onClick={() => { OnHideDistrictNamesToggle(!districtNamesHidden); }}
+            />
+          </CwdTooltip>
+
           <CwdTooltip tooltip={roadNameTooltip}>
             <PanelButton
               tone={roadNamesHidden ? "active" : "default"}
@@ -137,28 +158,9 @@ export const NotificationPanelToolbar = ({
               onClick={() => { OnShowRoadArrowsToggle(!roadArrowsShown); }}
             />
           </CwdTooltip>
-
-          <CwdTooltip tooltip={districtNameTooltip}>
-            <PanelButton
-              tone={districtNamesHidden ? "active" : "default"}
-              ariaPressed={districtNamesHidden}
-              iconSrc={districtIconSrc}
-              iconKind="map"
-              onClick={() => { OnHideDistrictNamesToggle(!districtNamesHidden); }}
-            />
-          </CwdTooltip>
         </div>
 
         <div className={styles.toolbarButtons}>
-          <CwdTooltip tooltip={sortTooltip}>
-            <PanelButton
-              kind="sort"
-              iconSrc={sortIconSrc}
-              iconKind="sort"
-              onClick={onSortButtonClick}
-            />
-          </CwdTooltip>
-
           <CwdTooltip
             tooltip={
               activeSort

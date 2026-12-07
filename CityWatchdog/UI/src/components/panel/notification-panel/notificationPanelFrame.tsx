@@ -70,6 +70,8 @@ export const DraggablePanelFrame = ({
   savedOffset,
   localize,
   panelTitle,
+  sortIconSrc,
+  sortTooltip,
   panelCollapsed,
   allSectionsExpanded,
   layoutKey,
@@ -81,6 +83,8 @@ export const DraggablePanelFrame = ({
   savedOffset: { x: number; y: number };
   localize: Localize;
   panelTitle: string;
+  sortIconSrc: string;
+  sortTooltip: string;
   panelCollapsed: boolean;
   allSectionsExpanded: boolean;
   layoutKey: string;
@@ -127,7 +131,7 @@ export const DraggablePanelFrame = ({
     );
 
   const panelCollapseTooltip = localize("PanelCollapseToggle", "Expand/collapse whole panel.");
-  const dragTitleTooltip = localize("DragTitleBar", "Click to cycle views. Drag to move panel.");
+  const dragTitleTooltip = `${sortTooltip}\n${localize("DragTitleBar", "Click to cycle views. Drag to move panel.")}`;
   const dragGripTooltip = localize("DragPanelGrip", "Drag to move panel.");
   const cycleTitle = () => {
     playSelectSound();
@@ -201,7 +205,8 @@ export const DraggablePanelFrame = ({
                   className={`${styles.headerModName} ${styles.headerModNameDragging}`}
                   onMouseDown={handlePanelDragStart}
                 >
-                  {panelTitle}
+                  <span className={styles.headerTitleText}>{panelTitle}</span>
+                  <img key={sortIconSrc} src={sortIconSrc} className={styles.headerSortIcon} alt="" />
                 </div>
               ) : (
                 <CwdTooltip tooltip={dragTitleTooltip}>
@@ -218,7 +223,8 @@ export const DraggablePanelFrame = ({
                       }
                     }}
                   >
-                    {panelTitle}
+                    <span className={styles.headerTitleText}>{panelTitle}</span>
+                    <img key={sortIconSrc} src={sortIconSrc} className={styles.headerSortIcon} alt="" />
                   </div>
                 </CwdTooltip>
               )}
