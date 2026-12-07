@@ -1,32 +1,34 @@
-# <copyright file="add_mit_headers.py" company="River-Mochi">
+# <copyright file="add_gpl_headers.py" company="River-Mochi">
 # Copyright (c) 2026 River-Mochi. All rights reserved.
 # Licensed under the MIT License. You may not use this file except in compliance with this License.
-# See LICENSE file in the project root for full license information.
+# See LICENSE-MIT file in the project root for full license information.
 # This notice and the MIT License notice must be kept with
 # all copies or substantial portions of this code.
 # ================= </copyright> ======================
 
-# version 0.5.1
+# version 0.5.2
 """
-Add standard River-Mochi MIT file headers to source files.
+Add River-Mochi GPL-3.0-or-later headers to CWD C# source files.
+Shared C# utilities in Utils/ and Python/PowerShell scripts retain MIT headers.
+Do not replace third-party copyright notices.
 
 Dry run by default. Run commands from the repo root:
 
   # 1. Preview only. Use this first.
-  py -3 Scripts/add_mit_headers.py
+  py -3 CityWatchdog/Scripts/add_gpl_headers.py
 
   # 2. Add headers to files that do not already have one.
-  py -3 Scripts/add_mit_headers.py --apply
+  py -3 CityWatchdog/Scripts/add_gpl_headers.py --apply
 
   # 3. Replace old headers with this exact current River-Mochi header.
   #    Use this when you intentionally want every supported source file updated.
-  py -3 Scripts/add_mit_headers.py --apply --replace-existing
+  py -3 CityWatchdog/Scripts/add_gpl_headers.py --apply --replace-existing
 
   # 4. CI/check mode. Fails if any supported file still needs a header.
-  py -3 Scripts/add_mit_headers.py --check
+  py -3 CityWatchdog/Scripts/add_gpl_headers.py --check
 
   # 5. Strict CI/check mode. Also fails if an old header needs replacement.
-  py -3 Scripts/add_mit_headers.py --check --replace-existing
+  py -3 CityWatchdog/Scripts/add_gpl_headers.py --check --replace-existing
 
 Supported source files:
   .cs
@@ -268,11 +270,23 @@ def make_header(path: Path, year: int) -> str:
     """Create the exact header for this source file."""
     prefix = get_comment_prefix(path)
 
+    if path.suffix.lower() == ".cs" and path.parent.name.lower() != "utils":
+        return (
+            f'{prefix} <copyright file="{path.name}" company="River-Mochi">\n'
+            f"{prefix} Copyright (c) {year} River-Mochi. All rights reserved.\n"
+            f"{prefix} Licensed under the GNU General Public License v3.0 or later,\n"
+            f"{prefix} with the Cities: Skylines II Linking Exception.\n"
+            f"{prefix} See LICENSE and LICENSE-EXCEPTION in the project root.\n"
+            f"{prefix} This notice MUST be kept with copies or substantial portions of this code.\n"
+            f"{prefix} ================= </copyright> ======================\n"
+            "\n"
+        )
+
     return (
         f'{prefix} <copyright file="{path.name}" company="River-Mochi">\n'
         f"{prefix} Copyright (c) {year} River-Mochi. All rights reserved.\n"
         f"{prefix} Licensed under the MIT License. You may not use this file except in compliance with this License.\n"
-        f"{prefix} See LICENSE file in the project root for full license information.\n"
+        f"{prefix} See LICENSE-MIT file in the project root for full license information.\n"
         f"{prefix} This notice and the MIT License notice must be kept with\n"
         f"{prefix} all copies or substantial portions of this code.\n"
         f"{prefix} ================= </copyright> ======================\n"
@@ -304,6 +318,24 @@ def process_file(path: Path, year: int, replace_existing: bool) -> FileResult:
     header_added = False
 
     if replace_existing:
+        header_range = find_existing_header_range(text, prefix)
+        if header_range is not None:
+            start, end = header_range
+            header = "\n".join(text.split("\n")[start:end])
+            # Only rewrite our own known XML-style header; leave other notices intact.
+            expected = make_header(path, year).strip()
+            old_mit = (
+                f'{prefix} <copyright file="{path.name}" company="River-Mochi">\n'
+                f"{prefix} Copyright (c) {year} River-Mochi. All rights reserved.\n"
+                f"{prefix} Licensed under the MIT License. You may not use this file except in compliance with this License.\n"
+                f"{prefix} See LICENSE file in the project root for full license information.\n"
+                f"{prefix} This notice and the MIT License notice must be kept with\n"
+                f"{prefix} all copies or substantial portions of this code.\n"
+                f"{prefix} ================= </copyright> ======================"
+            )
+            shared_mit = old_mit.replace("See LICENSE file", "See LICENSE-MIT file")
+            if header.strip() not in (expected, old_mit, shared_mit):
+                raise ValueError(f"Unrecognized copyright header: {path}; review manually.")
         text, header_replaced = remove_existing_header(text, prefix)
 
         if not header_replaced:
@@ -492,11 +524,15 @@ def main() -> int:
 
         stats.supported_files += 1
 
-        result = process_file(
-            path=path,
-            year=args.year,
-            replace_existing=args.replace_existing,
-        )
+        try:
+            result = process_file(
+                path=path,
+                year=args.year,
+                replace_existing=args.replace_existing,
+            )
+        except ValueError as ex:
+            print(f"ERROR: {ex}", file=sys.stderr)
+            return 2
 
         if result.utf8_error:
             stats.utf8_errors += 1

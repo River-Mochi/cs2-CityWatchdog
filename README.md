@@ -71,6 +71,14 @@ The full notification panel stays city-only. In Editor mode, your same **Open/Cl
 - **1-way Arrows** — show/hide directions without opening a road tool
 - **All Game Tooltips** — hide/show hover tooltips
 
+## License and credits
+
+City Watchdog's original source code is licensed under **GPL-3.0-or-later with the Cities: Skylines II Linking Exception**. See [LICENSE](LICENSE) and [LICENSE-EXCEPTION](LICENSE-EXCEPTION).
+
+Shared utilities and reusable scripts retain their MIT license; see [LICENSE-MIT](LICENSE-MIT). Third-party materials, game/toolchain declarations and artwork retain their applicable terms. Previously released MIT versions remain under their original license.
+
+Notices inspired by the original City Controller by Mbyron26. See the [Paradox Mods page](https://mods.paradoxplaza.com/mods/144908/Windows) for full credits.
+
 ## Future plans
 
 - Optional Day/Night title-bar integration with the separate **Day-Night No Flash** mod (planned; not part of this release).

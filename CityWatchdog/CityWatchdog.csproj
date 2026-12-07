@@ -137,6 +137,18 @@
         <Copy SourceFiles="@(SvgFiles)" DestinationFiles="@(SvgFiles->'$(DeployDir)\images\%(RecursiveDir)%(Filename)%(Extension)')" />
     </Target>
 
+    <!-- Include license texts in build/publish output and local mod deployment. -->
+    <ItemGroup>
+        <None Include="..\LICENSE;..\LICENSE-EXCEPTION;..\LICENSE-MIT">
+            <Link>%(Filename)%(Extension)</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </None>
+    </ItemGroup>
+    <Target Name="CopyLicenseFiles" AfterTargets="DeployWIP" Condition="'$(DeployDir)' != ''">
+        <Copy SourceFiles="$(MSBuildProjectDirectory)\..\LICENSE;$(MSBuildProjectDirectory)\..\LICENSE-EXCEPTION;$(MSBuildProjectDirectory)\..\LICENSE-MIT" DestinationFolder="$(DeployDir)" SkipUnchangedFiles="true" />
+    </Target>
+
     <!-- Embed translations for runtime loading and copy them for local inspection. -->
     <ItemGroup>
         <EmbeddedResource Include="lang\*.json" />
