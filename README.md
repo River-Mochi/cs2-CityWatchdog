@@ -2,7 +2,7 @@
 
 City Watchdog helps you **hide visual noise, watch active city problems, and jump to trouble spots fast**.
 
-It can hide/show vanilla alert icons, road labels, district labels, 1-way road arrows, game hover tooltips, and more. It also adds a small Mini HUD with live alert counts so you can keep building without keeping the full panel open.
+It can hide/show vanilla alert icons, road names, City and Park District names and markers, one-way road arrows, game hover tooltips, and more. It also adds a small Mini HUD with live alert counts so you can keep building without keeping the full panel open.
 
 ## Key things it does
 
@@ -10,15 +10,23 @@ It can hide/show vanilla alert icons, road labels, district labels, 1-way road a
 |-----------------|-------------------|
 | **Main alert panel** | Show/hide alert icons by category, by row, or all at once |
 | **Toggle All** | 1-click or hotkey to hide/show normal notification icons |
-| **Active-only sort** | Quickly list only alerts with count above 0, so you can see real problems without scrolling |
+| **Panel sorting** | Click the panel title or sort icon to cycle through A–Z, Z–A, and Active Alerts |
+| **Compact panel** | Scroll through long lists with the toolbar kept accessible; drag the title or bottom grip to move the panel |
 | **Blue star favorites** | Mark alert rows with a blue star so they can appear in the Mini HUD |
 | **Mini HUD** | A small draggable alert counter bar using Top Active or Favorites mode |
 | **Jump to problem** | Click active counts or Mini HUD icons to jump to matching buildings/problems |
-| **Road + district labels** | Hide/show road names, district names, or 1-way arrows while building |
-| **Tooltip control** | Hide/show game hover tooltips, plus optional City Watchdog panel tooltips |
+| **District controls** | Independently hide/show City and Park District names and markers globally |
+| **Road controls** | Hide/show road names and one-way road arrows while building |
+| **Tooltip control** | Use the [i] button to hide/show vanilla hover tooltips; City Watchdog tooltips remain available |
 | **Bigger Game UI** | Quickly toggle the game's Interface Scaling option when you want bigger panels and text |
 | **Bottom-bar info** | Extra money and population details on hover, without opening Info Views |
-| FUTURE coming soon **Optional Day / Night** | CWD title-bar instant Day/Night flip button appears when the separate **Day-Night No Flash** mod is installed (link TBD) |
+
+## District visibility
+
+- Use the separate district name and marker buttons to hide both City and Park District labels or markers globally.
+- A blue button means that City Watchdog is hiding that type of display. Click again to restore the vanilla display preferences.
+- Vanilla district settings are respected: if vanilla is set to Name Only, City Watchdog cannot force its marker to appear. The same applies to names in Marker Only mode.
+- District visibility preferences are remembered between game sessions and are independent of alert icon presets and Show All / Hide All.
 
 ## Mini HUD Quick Start
 
@@ -34,7 +42,11 @@ The Quick Start button sets the Mini HUD to:
 
 ## Good to know
 
+- Open the main panel using the top-left Paw icon.
+- Active Alerts lists alerts that had a nonzero count when entering the view; counts continue to update.
+- Presets 1 and 2 save alert checkbox layouts. Blue-star Mini HUD favorites are separate.
 - City Watchdog hides or shows icons. It does **not** fix the underlying city problem.
+- Safe to remove; no Harmony patches.
 - The optional **Leveling Building** row is a positive status icon, not a normal problem alert.
 - Toggle All skips optional rows like Leveling Building, so they stay manual.
 - Mini HUD and active counts are for finding problems faster, not changing city simulation.
@@ -46,7 +58,7 @@ Default hotkeys:
 - **Shift + N** — open/close the main panel
 - **N** — toggle normal alert icons on/off
 - **\\** — hide/show road names
-- **Shift + \\** — hide/show game hover tooltips
+- **Unassigned by default** — hide/show game hover tooltips (also available via the [i] button)
 
 Any Hotkey can be changed in the game Options menu.
 
@@ -58,6 +70,10 @@ The full notification panel stays city-only. In Editor mode, your same **Open/Cl
 - **Road Names** — hide/show map road labels
 - **1-way Arrows** — show/hide directions without opening a road tool
 - **All Game Tooltips** — hide/show hover tooltips
+
+## Future plans
+
+- Optional Day/Night title-bar integration with the separate **Day-Night No Flash** mod (planned; not part of this release).
 
 ## Supported Languages
 English, French, Spanish, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Portuguese (Portugal), Simplified Chinese, Traditional Chinese, Thai, Vietnamese, Turkish.
