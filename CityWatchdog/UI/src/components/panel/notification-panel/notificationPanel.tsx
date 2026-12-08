@@ -24,7 +24,7 @@ import { useText } from "../../shared/localization";
 import { NotificationRow } from "../notification-row/notificationRow";
 import SortActivePath from "../../../../images/sort-active.svg";
 import SortArrowDownPath from "../../../../images/sort-arrow-down.svg";
-import SortArrowUpPath from "../../../../images/sort-arrow-up.svg";
+import SortArrowUpPath from "../../../../images/sort-arrow-za.svg";
 import styles from "./notificationPanel.module.scss";
 import {
   allItems,

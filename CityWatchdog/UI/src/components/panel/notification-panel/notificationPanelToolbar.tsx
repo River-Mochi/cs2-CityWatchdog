@@ -24,7 +24,7 @@ import RoadArrowIconPath from "../../../../images/icon-RoadArrows-max.svg";
 import RoadNameOnPath from "../../../../images/icon-RoadName-max.svg";
 import SortActivePath from "../../../../images/sort-active.svg";
 import SortArrowDownPath from "../../../../images/sort-arrow-down.svg";
-import SortArrowUpPath from "../../../../images/sort-arrow-up.svg";
+import SortArrowUpPath from "../../../../images/sort-arrow-za.svg";
 import { PanelButton, PanelButtonText, type PanelButtonTone } from "./buttons/panelButton";
 import { PresetSlot } from "./buttons/presetButtons";
 import presetStyles from "./buttons/presetButtons.module.scss";
