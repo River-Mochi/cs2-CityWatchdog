@@ -108,23 +108,29 @@ namespace CityWatchdog.Systems
 
         private void SuppressDistrictNameMesh()
         {
-            try
+            // Finish vanilla's pending label mesh updates before suppressing each draw.
+            // AreaType.OverlayDistrict is LeisureDistrict in game 1.7.0.
+            m_NamesSuppressed = true;
+            for (int i = 0; i < m_NameTypes.Length; i++)
             {
-                // Finish vanilla's pending label mesh updates before suppressing either draw.
-                // AreaType.OverlayDistrict is LeisureDistrict in game 1.7.0.
-                m_NamesSuppressed = true;
-                for (int i = 0; i < m_NameTypes.Length; i++)
+                if (m_NameAreaData[i] == null)
                 {
-                    m_CachedAreaBufferSystem?.GetNameMesh(m_NameTypes[i], out _, out _);
+                    continue;
+                }
+
+                AreaType type = m_NameTypes[i];
+                try
+                {
+                    m_CachedAreaBufferSystem?.GetNameMesh(type, out _, out _);
                     SetHasNameMesh(i, false);
                 }
-            }
-            catch (Exception ex)
-            {
-                LogUtils.WarnOnce(
-                    "district-name-render-filter",
-                    () => $"District-name rendering filter failed: {ex.GetType().Name}: {ex.Message}",
-                    ex);
+                catch (Exception ex)
+                {
+                    LogUtils.WarnOnce(
+                        $"district-name-render-filter-{type}",
+                        () => $"District-name rendering filter failed for {type}: {ex.GetType().Name}: {ex.Message}",
+                        ex);
+                }
             }
         }
 
@@ -177,22 +183,32 @@ namespace CityWatchdog.Systems
                     return;
                 }
 
+                // A missing area type must not disable the other district type.
+                int availableCount = 0;
                 for (int i = 0; i < m_NameTypes.Length; i++)
                 {
-                    int index = (int)m_NameTypes[i];
-                    if (index < 0 || index >= array.Length || array.GetValue(index) == null)
+                    AreaType type = m_NameTypes[i];
+                    int index = (int)type;
+                    object? areaData = index >= 0 && index < array.Length ? array.GetValue(index) : null;
+                    if (areaData == null || !areaTypeDataType.IsInstanceOfType(areaData))
                     {
-                        m_ReflectionFailed = true;
-                        LogUtils.WarnOnce("district-name-reflect", () => "District label mesh entry unavailable.");
-                        return;
+                        LogUtils.WarnOnce(
+                            $"district-name-reflect-{type}",
+                            () => $"District label mesh entry unavailable for {type}; skipping this area type.");
+                        continue;
                     }
 
-                    m_NameAreaData[i] = array.GetValue(index);
+                    m_NameAreaData[i] = areaData;
+                    availableCount++;
                 }
 
-                m_ReflectionReady = true;
+                m_ReflectionReady = availableCount > 0;
+                m_ReflectionFailed = !m_ReflectionReady;
 #if DEBUG
-                LogUtils.Debug("District reflection OK: District and OverlayDistrict label meshes found.");
+                if (m_ReflectionReady)
+                {
+                    LogUtils.Debug($"District reflection OK: {availableCount}/{m_NameTypes.Length} district label mesh entries found.");
+                }
 #endif
             }
             catch (Exception ex)
@@ -216,9 +232,15 @@ namespace CityWatchdog.Systems
 
             for (int i = 0; i < m_NameTypes.Length; i++)
             {
+                if (m_NameAreaData[i] == null)
+                {
+                    continue;
+                }
+
+                AreaType type = m_NameTypes[i];
                 try
                 {
-                    m_CachedAreaBufferSystem.GetNameMesh(m_NameTypes[i], out var mesh, out int subMeshCount);
+                    m_CachedAreaBufferSystem.GetNameMesh(type, out var mesh, out int subMeshCount);
                     bool hasNames = false;
                     if (mesh != null)
                     {
@@ -233,7 +255,7 @@ namespace CityWatchdog.Systems
                 }
                 catch (Exception ex)
                 {
-                    LogUtils.WarnOnce("district-name-restore", () => $"District label restore failed: {ex.Message}", ex);
+                    LogUtils.WarnOnce($"district-name-restore-{type}", () => $"District label restore failed for {type}: {ex.Message}", ex);
                 }
             }
 
