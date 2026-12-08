@@ -23,8 +23,8 @@ import {
 import { useText } from "../../shared/localization";
 import { NotificationRow } from "../notification-row/notificationRow";
 import SortActivePath from "../../../../images/sort-active.svg";
-import SortArrowDownPath from "../../../../images/sort-arrow-down.svg";
-import SortArrowUpPath from "../../../../images/sort-arrow-za.svg";
+import SortArrowAZPath from "../../../../images/sort-arrow-az.svg";
+import SortArrowZAPath from "../../../../images/sort-arrow-za.svg";
 import styles from "./notificationPanel.module.scss";
 import {
   allItems,
@@ -159,9 +159,9 @@ const NotificationPanelContent = () => {
 
   const sortIconSrc =
     sortMode === SORT_ASCENDING
-      ? SortArrowUpPath
+      ? SortArrowAZPath
       : sortMode === SORT_DESCENDING
-        ? SortArrowDownPath
+        ? SortArrowZAPath
         : SortActivePath;
 
   const localize: Localize = useCallback((localeId, fallback, raw = false) => {
