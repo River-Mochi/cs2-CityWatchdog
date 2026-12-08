@@ -85,8 +85,9 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 <Dependency Id="" DisplayName="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Minor internal, improved handling for better compatibility with or without DLC.
-- Updated images.
+- Improved sorting icons for clarity.
+- Improved internal district name visibility controls.
+- Updated preview images.
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
