@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "Pfoten-Icon oben links oder Shift+N öffnet das Hauptfenster.\n" +
                     "Fenster an der Titelleiste ziehen. Mit dem Pfeil ein-/ausklappen.\n" +
                     "<Warnmeldungen>\n" +
-                    "Mit Icons anzeigen Warnungen ein-/ausblenden. Preset 1/2: klicken zum Laden; 1 Sekunde halten zum Speichern.\n" +
+                    "Mit Alle anzeigen die Symbole über Gebäuden ein-/ausblenden.\n" +
+                    "Presets [1] [2] speichern nur die Auswahl der [x]. Klicken zum Laden; 1 Sekunde halten zum Speichern.\n" +
+                    "Blaue Sterne fürs Mini HUD gehören nicht zu den Presets.\n" +
                     "<Trends>\n" +
                     "Bevölkerungs- und Geldtrends plus Extra-Infos in den Tooltips der unteren Leiste.\n" +
                     "<Editor>\n" +
@@ -75,7 +77,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)), "Benachrichtigungs-Icons umschalten" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)),
-                    "<Tastenkürzel> wie der <[ICONS ANZEIGEN]>-Button im Spiel.\n" +
+                    "<Tastenkürzel> wie der <[ALLE ANZEIGEN]>-Button im Spiel.\n" +
                     "Zeigt oder versteckt sofort alle Problem-Icons.\n" +
                     "**Nur STADTMODUS.**"
                 },
@@ -99,7 +101,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "City-Watchdog-Tooltips deaktivieren" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.DisableCwdTooltips)),
                     "Blendet die meisten Tooltips im City-Watchdog-Hauptfenster aus.\n" +
-                    "Hier wieder einschalten oder das Pfoten-Icon in der Titelleiste klicken.\n" +
+                    "<Diese Option möglichst ausgeschaltet lassen>.\n" +
                     "Betrifft nur City Watchdog. Praktisch, wenn du ein aufgeräumteres Fenster ohne viele Tooltips möchtest."
                 },
 
@@ -201,7 +203,7 @@ namespace CityWatchdog
                     "Eine mögliche Nutzung:\n" +
                     "1. Alle normalen Benachrichtigungs-Icons im Hauptfenster deaktivieren.\n" +
                     "2. Mini HUD aktivieren und nur 5 oder 10 Favoriten anzeigen.\n" +
-                    "3. Im Hauptfenster die gewünschten **Blauen Sterne** markieren.\n" +
+                    "3. Im Hauptfenster beliebig viele Warnungen mit **Blauen Sternen** markieren.\n" +
                     "4. Mini HUD zeigt die 5 oder 10 höchsten aktuellen Werte aus dieser Favoritenliste.\n" +
                     ""
                 },
