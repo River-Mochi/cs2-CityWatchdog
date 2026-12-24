@@ -155,8 +155,6 @@ namespace CityWatchdog
                 updateSystem.UpdateAt<EditorQuickControlsUISystem>(SystemUpdatePhase.UIUpdate);
                 updateSystem.UpdateAt<TooltipControlSystem>(SystemUpdatePhase.UIUpdate);
                 updateSystem.UpdateAt<RoadNameControlSystem>(SystemUpdatePhase.UIUpdate);
-                // Create the save-data holder before the first city load.
-                World.DefaultGameObjectInjectionWorld.GetOrCreateSystemManaged<DistrictVisibilityCityState>();
                 updateSystem.UpdateAt<DistrictNameControlSystem>(SystemUpdatePhase.UIUpdate);
                 updateSystem.UpdateAt<DistrictMarkerControlSystem>(SystemUpdatePhase.UIUpdate);
                 updateSystem.UpdateAt<RoadArrowControlSystem>(SystemUpdatePhase.UIUpdate);
@@ -180,7 +178,7 @@ namespace CityWatchdog
                     .GetExistingSystemManaged<DistrictNameControlSystem>();
                 if (visibility != null)
                 {
-                    visibility.Enabled = false;
+                    visibility.StopVisibility();
                 }
 
                 DistrictMarkerControlSystem? markers = World.DefaultGameObjectInjectionWorld?

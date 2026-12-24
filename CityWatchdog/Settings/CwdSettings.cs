@@ -167,7 +167,7 @@ namespace CityWatchdog
         public bool HideRoadNames { get; set; }
 
         // Keep the public bool properties for HC's existing reflection bridge.
-        // They mirror the active city, not preferences to reapply on city load.
+        // They mirror the active city; separate hidden preferences are restored once on load.
         private bool m_HideDistrictNames;
         private bool m_HideDistrictMarkers;
 
@@ -210,6 +210,14 @@ namespace CityWatchdog
                     .GetExistingSystemManaged<DistrictNameControlSystem>()?
                     .SetVisibility(names, hide) ?? false);
         }
+
+        // Global local preferences, not city save data. -1 means no saved choice;
+        // bit 0 hides names, bit 1 hides markers. Separate type values preserve mixed states.
+        [SettingsUIHidden]
+        public int CityDistrictVisibilityPreference { get; set; } = -1;
+
+        [SettingsUIHidden]
+        public int ParkDistrictVisibilityPreference { get; set; } = -1;
 
         [SettingsUIHidden]
         public bool ShowRoadArrows { get; set; }
@@ -354,6 +362,8 @@ namespace CityWatchdog
             HideRoadNames = false;
             HideDistrictNames = false;
             HideDistrictMarkers = false;
+            CityDistrictVisibilityPreference = -1;
+            ParkDistrictVisibilityPreference = -1;
             ShowRoadArrows = false;
 
             PanelButtonsOnlyStart = false;
