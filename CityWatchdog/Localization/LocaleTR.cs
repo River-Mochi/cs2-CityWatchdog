@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "Sol üstteki pati simgesine tıkla veya Shift+N ile ana paneli aç.\n" +
                     "Paneli başlık çubuğundan sürükle. Okla daralt veya genişlet.\n" +
                     "<Bildirimler>\n" +
-                    "Simgeleri Göster ile uyarıları gizle/göster. Önayar 1/2: yüklemek için tıkla; kaydetmek için 1 saniye basılı tut.\n" +
+                    "Tümünü Göster ile binaların üzerindeki simgeleri göster/gizle.\n" +
+                    "Önayarlar [1] [2], [x] onay kutularını ve Mini HUD mavi yıldızlarını kaydeder. Yüklemek için tıkla, kaydetmek için 1 saniye basılı tut.\n" +
+                    "Eski önayarlar yeniden kaydedilene kadar mavi yıldızları değiştirmez.\n" +
                     "<Trendler>\n" +
                     "Nüfus + Para trendlerini ve alt menü araç ipuçlarındaki ekstra bilgileri aç.\n" +
                     "<Editör>\n" +

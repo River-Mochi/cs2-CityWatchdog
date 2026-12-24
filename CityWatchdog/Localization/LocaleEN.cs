@@ -62,8 +62,8 @@ namespace CityWatchdog
                     "Drag the panel by the title bar. Use the arrow button to collapse or expand the panel.\n" +
                     "<Notification alerts>\n" +
                     "Use Show All to hide or show all Icons over buildings.\n" +
-                    "Optional Presets [1] [2] only save your current [x] checkbox selection: click to load; hold 1 sec to save a new set of selected rows you want to show or hide.\n" +
-                    "Blue Stars are for the Mini HUD favorites and not part of Presets [1] or [2].\n" +
+                    "Presets [1] [2] save your notification [x] checkboxes and Mini HUD Blue Stars. Click to load; hold 1 sec to save.\n" +
+                    "Older presets keep your Blue Stars unchanged until you re-save them.\n" +
                     "<Show Trends>\n" +
                     "Enable Population + Money trends and extra hover details on the bottom menu tooltips.\n" +
                     "<Editor mode>\n" +

@@ -56,6 +56,8 @@ namespace CityWatchdog.Systems
                 CwdSettings.Instance.MiniHudFavoriteMaskExtra ^= 1 << (index - 63);
             }
 
+            UpdateMiniHudFavoritesBinding();
+
             try
             {
                 CwdSettings.Instance.ApplyAndSave();
@@ -67,8 +69,6 @@ namespace CityWatchdog.Systems
                     () => $"Failed to save mini HUD favorites: {ex.GetType().Name}: {ex.Message}",
                     ex);
             }
-
-            m_MiniHudFavoritesBinding.Update(GetMiniHudFavoriteIndexes());
         }
 
         private void SaveMiniHudPosition(string payload)
@@ -283,7 +283,15 @@ namespace CityWatchdog.Systems
 
         public void UpdateMiniHudPanelOpacityBinding(int value) => m_MiniHudPanelOpacityBinding?.Update(value);
 
-        public void UpdateMiniHudFavoritesBinding() => m_MiniHudFavoritesBinding?.Update(GetMiniHudFavoriteIndexes());
+        public void UpdateMiniHudFavoritesBinding()
+        {
+            if (CwdSettings.Instance.ClearActivePresetIfFavoritesChanged())
+            {
+                m_ActivePresetBinding?.Update(0);
+            }
+
+            m_MiniHudFavoritesBinding?.Update(GetMiniHudFavoriteIndexes());
+        }
 
         private void UpdateMiniHudPositionBinding(int x, int y, int orientation)
         {

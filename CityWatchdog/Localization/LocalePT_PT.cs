@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "Usa o ícone da pata no canto superior esquerdo ou Shift+N para abrir o painel principal.\n" +
                     "Arrasta o painel pela barra de título. Usa a seta para recolher ou expandir.\n" +
                     "<Alertas>\n" +
-                    "Usa Mostrar ícones para ocultar ou mostrar alertas. Predefinições 1 e 2: clique para carregar; mantém 1 segundo para guardar.\n" +
+                    "Usa Mostrar tudo para mostrar ou ocultar os ícones acima dos edifícios.\n" +
+                    "Predefinições [1] [2]: guardam as caixas [x] e as estrelas azuis do Mini HUD. Clica para carregar; mantém premido 1 segundo para guardar.\n" +
+                    "As predefinições antigas não alteram as estrelas azuis até as guardares novamente.\n" +
                     "<Tendências>\n" +
                     "Ativa tendências de População + Dinheiro e dados extra nas dicas do menu inferior.\n" +
                     "<Editor>\n" +

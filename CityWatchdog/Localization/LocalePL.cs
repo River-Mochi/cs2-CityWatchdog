@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "Kliknij ikonę łapy w lewym górnym rogu albo użyj Shift+N, aby otworzyć główny panel.\n" +
                     "Przeciągaj panel za pasek tytułu. Strzałką zwiń lub rozwiń.\n" +
                     "<Powiadomienia>\n" +
-                    "Użyj Pokaż ikony, aby ukrywać/pokazywać alerty. Presety 1 i 2: kliknij, aby wczytać; przytrzymaj 1 sekundę, aby zapisać.\n" +
+                    "Użyj Pokaż wszystko, aby pokazać lub ukryć ikony nad budynkami.\n" +
+                    "Presety [1] [2] zapisują pola [x] i niebieskie gwiazdki mini HUD. Kliknij, aby wczytać; przytrzymaj 1 sekundę, aby zapisać.\n" +
+                    "Starsze presety nie zmieniają gwiazdek, dopóki nie zapiszesz ich ponownie.\n" +
                     "<Trendy>\n" +
                     "Włącz trendy Ludność + Pieniądze i dodatkowe dane w tooltipach dolnego menu.\n" +
                     "<Edytor>\n" +

@@ -62,8 +62,8 @@ namespace CityWatchdog
                     "Fais glisser le panneau par la barre de titre. Utilise la flèche pour le réduire ou l’agrandir.\n" +
                     "<Alertes>\n" +
                     "Utilise Tout afficher pour afficher/masquer les icônes au-dessus des bâtiments.\n" +
-                    "Préréglages [1] [2] : seules les cases [x] sont enregistrées. Clique pour charger ; maintiens 1 seconde pour enregistrer.\n" +
-                    "Les étoiles bleues du Mini HUD ne font pas partie des préréglages.\n" +
+                    "Préréglages [1] [2] : enregistrent les cases [x] et les étoiles bleues du Mini HUD. Clique pour charger ; maintiens 1 seconde pour enregistrer.\n" +
+                    "Les anciens préréglages ne changent pas les étoiles bleues tant que tu ne les enregistres pas à nouveau.\n" +
                     "<Tendances>\n" +
                     "Active les tendances Population + Argent et les infos supplémentaires dans les infobulles du menu bas.\n" +
                     "<Éditeur>\n" +

@@ -62,8 +62,8 @@ namespace CityWatchdog
                     "Trascina il pannello dalla barra del titolo. Usa la freccia per chiuderlo o aprirlo.\n" +
                     "<Avvisi>\n" +
                     "Usa Mostra tutto per mostrare o nascondere le icone sopra gli edifici.\n" +
-                    "Preset [1] [2]: salvano solo le caselle [x]. Clicca per caricare; tieni premuto 1 secondo per salvare.\n" +
-                    "Le Stelle blu del Mini HUD non fanno parte dei preset.\n" +
+                    "Preset [1] [2]: salvano le caselle [x] e le stelle blu del Mini HUD. Clicca per caricare; tieni premuto 1 secondo per salvare.\n" +
+                    "I vecchi preset non cambiano le stelle blu finché non li salvi di nuovo.\n" +
                     "<Tendenze>\n" +
                     "Attiva tendenze Popolazione + Soldi e dati extra nei tooltip della barra in basso.\n" +
                     "<Editor>\n" +

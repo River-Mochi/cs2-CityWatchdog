@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "Dùng biểu tượng bàn chân góc trên trái hoặc Shift+N để mở bảng chính.\n" +
                     "Kéo bảng bằng thanh tiêu đề. Dùng mũi tên để thu gọn hoặc mở rộng.\n" +
                     "<Thông báo>\n" +
-                    "Dùng Hiện biểu tượng để ẩn/hiện cảnh báo. Cài đặt sẵn 1/2: nhấp để tải; giữ 1 giây để lưu.\n" +
+                    "Dùng Hiện tất cả để hiện hoặc ẩn biểu tượng trên các tòa nhà.\n" +
+                    "Cài đặt sẵn [1] [2] lưu các ô [x] và sao xanh của Mini HUD. Bấm để tải, giữ 1 giây để lưu.\n" +
+                    "Cài đặt sẵn cũ không đổi sao xanh cho đến khi lưu lại.\n" +
                     "<Xu hướng>\n" +
                     "Bật xu hướng Dân số + Tiền và thông tin thêm trong tooltip menu dưới.\n" +
                     "<Editor>\n" +

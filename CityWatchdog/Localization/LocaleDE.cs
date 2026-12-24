@@ -62,8 +62,8 @@ namespace CityWatchdog
                     "Fenster an der Titelleiste ziehen. Mit dem Pfeil ein-/ausklappen.\n" +
                     "<Warnmeldungen>\n" +
                     "Mit Alle anzeigen die Symbole über Gebäuden ein-/ausblenden.\n" +
-                    "Presets [1] [2] speichern nur die Auswahl der [x]. Klicken zum Laden; 1 Sekunde halten zum Speichern.\n" +
-                    "Blaue Sterne fürs Mini HUD gehören nicht zu den Presets.\n" +
+                    "Presets [1] [2] speichern die [x]-Auswahl und die blauen Sterne fürs Mini HUD. Klicken zum Laden; 1 Sekunde halten zum Speichern.\n" +
+                    "Ältere Presets lassen die blauen Sterne unverändert, bis du sie erneut speicherst.\n" +
                     "<Trends>\n" +
                     "Bevölkerungs- und Geldtrends plus Extra-Infos in den Tooltips der unteren Leiste.\n" +
                     "<Editor>\n" +

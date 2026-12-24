@@ -62,8 +62,8 @@ namespace CityWatchdog
                     "Arrastra el panel por la barra de título. Usa la flecha para contraerlo o expandirlo.\n" +
                     "<Alertas>\n" +
                     "Usa Mostrar todo para mostrar u ocultar los iconos sobre los edificios.\n" +
-                    "Preajustes [1] [2]: solo guardan las casillas [x]. Pulsa para cargar; mantén 1 segundo para guardar.\n" +
-                    "Las estrellas azules del Mini HUD no forman parte de los preajustes.\n" +
+                    "Preajustes [1] [2]: guardan las casillas [x] y las estrellas azules del Mini HUD. Pulsa para cargar; mantén 1 segundo para guardar.\n" +
+                    "Los preajustes antiguos no cambian las estrellas azules hasta que los vuelvas a guardar.\n" +
                     "<Tendencias>\n" +
                     "Activa tendencias de Población + Dinero y datos extra en las ayudas de la barra inferior.\n" +
                     "<Editor>\n" +
