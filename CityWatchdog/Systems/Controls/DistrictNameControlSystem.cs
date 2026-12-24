@@ -6,295 +6,187 @@
 // This notice MUST be kept with copies or substantial portions of this code.
 // ================= </copyright> ======================
 
-// File: Systems/DistrictNameControlSystem.cs
-// Purpose: Suppresses ordinary and leisure district label meshes without changing vanilla settings.
-
+// Owns both district visibility controls. Vanilla owns the three native modes;
+// CWD only suppresses markers when both names and markers are hidden.
 namespace CityWatchdog.Systems
 {
-    using System;
-    using System.Reflection;
-    using CS2Shared.RiverMochi;
+    using Colossal.Serialization.Entities;
+    using Game;
     using Game.Areas;
-    using Game.Rendering;
+    using Game.City;
+    using Game.Common;
+    using Game.Simulation;
+    using Game.UI.InGame;
+    using Game.Tools;
+    using Unity.Entities;
 
     public partial class DistrictNameControlSystem : UISystemBaseExtension
     {
-        private AreaBufferSystem? m_CachedAreaBufferSystem;
-        private FieldInfo? m_HasNameMeshField;
-        private readonly AreaType[] m_NameTypes = { AreaType.District, AreaType.OverlayDistrict };
-        private readonly object?[] m_NameAreaData = new object?[2];
-        private bool m_NamesSuppressed;
-        private bool m_ReflectionReady;
-        private bool m_ReflectionFailed;
-        private BoolBinding m_HideDistrictNamesBinding = null!;
-        private bool m_CurrentlyHiding;
+        private const uint kCityMask = 1u;
+        private const uint kParkMask = 2u;
+        private CitySystem m_CitySystem = null!;
+        private DistrictMarkerControlSystem m_Markers = null!;
+        private DistrictVisibilityCityState m_CityState = null!;
+        private EntityQuery m_ParkQuery;
+        private BoolBinding m_HideNames = null!;
+        private BoolBinding m_HideMarkers = null!;
+        private BoolBinding m_MixedNames = null!;
+        private BoolBinding m_MixedMarkers = null!;
+        private bool m_CityReady;
+
+        public override GameMode gameMode => GameMode.Game;
 
         protected override void OnCreate()
         {
             base.OnCreate();
-
-            m_CurrentlyHiding = CwdSettings.Instance?.HideDistrictNames ?? false;
-            m_HideDistrictNamesBinding = AddBoolBindingAndTriggerBinding(
-                nameof(CwdSettings.HideDistrictNames),
-                m_CurrentlyHiding,
-                OnHideDistrictNamesToggle);
+            m_CitySystem = World.GetOrCreateSystemManaged<CitySystem>();
+            m_Markers = World.GetOrCreateSystemManaged<DistrictMarkerControlSystem>();
+            m_CityState = World.GetOrCreateSystemManaged<DistrictVisibilityCityState>();
+            m_ParkQuery = GetEntityQuery(ComponentType.ReadOnly<LeisureDistrict>(), ComponentType.ReadOnly<Area>(),
+                ComponentType.Exclude<Deleted>(), ComponentType.Exclude<Temp>());
+            m_HideNames = AddBoolBindingAndTriggerBinding(nameof(CwdSettings.HideDistrictNames), false,
+                hide => SetVisibility(true, hide));
+            m_HideMarkers = AddBoolBindingAndTriggerBinding(nameof(CwdSettings.HideDistrictMarkers), false,
+                hide => SetVisibility(false, hide));
+            m_MixedNames = AddBoolBinding("DistrictNamesMixed", false);
+            m_MixedMarkers = AddBoolBinding("DistrictMarkersMixed", false);
         }
 
-        // Restore vanilla's ready flag on unload so disabling CWD cannot leave names hidden.
-        protected override void OnDestroy()
+        protected override void OnGamePreload(Purpose purpose, GameMode mode)
         {
-            RestoreNameMeshes();
-
-            base.OnDestroy();
-        }
-
-        public void SyncFromSettings()
-        {
-            bool value = CwdSettings.Instance?.HideDistrictNames ?? false;
-            if (m_HideDistrictNamesBinding.Value != value)
+            if (mode != GameMode.Game || purpose == Purpose.NewGame || purpose == Purpose.LoadGame)
             {
-                m_HideDistrictNamesBinding.Update(value);
+                m_CityReady = false;
             }
+            base.OnGamePreload(purpose, mode);
+        }
 
-            ApplySetting(value);
+        protected override void OnGameLoadingComplete(Purpose purpose, GameMode mode)
+        {
+            base.OnGameLoadingComplete(purpose, mode);
+            if (mode == GameMode.Game && (purpose == Purpose.NewGame || purpose == Purpose.LoadGame))
+            {
+                m_CityReady = true;
+                if (TryGetBuffer(true, out DynamicBuffer<DistrictVisibilitySetting> buffer))
+                {
+                    SyncFromNative(buffer);
+                }
+            }
         }
 
         protected override void OnUpdate()
         {
-            if (!m_ReflectionReady && !m_ReflectionFailed)
+            if (TryGetBuffer(true, out DynamicBuffer<DistrictVisibilitySetting> buffer))
             {
-                InitializeReflection();
-            }
-
-            bool settingValue = CwdSettings.Instance?.HideDistrictNames ?? false;
-            if (settingValue != m_CurrentlyHiding)
-            {
-                if (m_HideDistrictNamesBinding.Value != settingValue)
-                {
-                    m_HideDistrictNamesBinding.Update(settingValue);
-                }
-
-                ApplySetting(settingValue);
-            }
-
-            if (m_CurrentlyHiding && m_ReflectionReady)
-            {
-                SuppressDistrictNameMesh();
+                SyncFromNative(buffer);
             }
         }
 
-        private void OnHideDistrictNamesToggle(bool value)
+        private bool TryGetBuffer(bool readOnly, out DynamicBuffer<DistrictVisibilitySetting> buffer)
         {
-            m_HideDistrictNamesBinding.Update(value);
-
-            CwdSettings? setting = CwdSettings.Instance;
-            if (setting != null)
+            buffer = default;
+            Entity city = m_CitySystem.City;
+            if (!m_CityReady || city == Entity.Null || !EntityManager.Exists(city) ||
+                !EntityManager.HasBuffer<DistrictVisibilitySetting>(city))
             {
-                setting.HideDistrictNames = value;
-                TryPersist(setting);
+                return false;
             }
 
-            ApplySetting(value);
+            buffer = EntityManager.GetBuffer<DistrictVisibilitySetting>(city, readOnly);
+            return true;
         }
 
-        private void ApplySetting(bool hide)
+        // The compatibility settings setter calls this synchronously. Even a same-value
+        // setter call is an explicit global action, not a preference to replay each frame.
+        internal bool SetVisibility(bool names, bool hide)
         {
-            m_CurrentlyHiding = hide;
-            if (!m_CurrentlyHiding)
+            if (!TryGetBuffer(false, out DynamicBuffer<DistrictVisibilitySetting> buffer))
             {
-                RestoreNameMeshes();
+                return false;
             }
+
+            SyncFromNative(buffer);
+            bool changed = SetType(buffer, DistrictVisibilityType.CityDistrict, names, hide);
+            changed |= SetType(buffer, DistrictVisibilityType.LeisureDistrict, names, hide);
+            SyncFromNative(buffer);
+            if (changed)
+            {
+                World.GetExistingSystemManaged<SelectedInfoUISystem>()?.RequestUpdate();
+            }
+
+            return true;
         }
 
-        private void SuppressDistrictNameMesh()
+        private bool SetType(DynamicBuffer<DistrictVisibilitySetting> buffer, DistrictVisibilityType type, bool names, bool hide)
         {
-            // Finish vanilla's pending label mesh updates before suppressing each draw.
-            // AreaType.OverlayDistrict is LeisureDistrict in game 1.7.0.
-            m_NamesSuppressed = true;
-            for (int i = 0; i < m_NameTypes.Length; i++)
+            DistrictVisibilitySetting setting = DistrictVisibilityUtils.GetSetting(buffer, type);
+            uint bit = DistrictVisibilityUtils.GetTypeMask(type);
+            bool nameVisible = DistrictVisibilityUtils.IsNameVisible(setting.m_Mode);
+            bool markerVisible = DistrictVisibilityUtils.IsMarkerVisible(setting.m_Mode) &&
+                (m_CityState.BothHiddenMask & bit) == 0;
+            if (names)
             {
-                if (m_NameAreaData[i] == null)
-                {
-                    continue;
-                }
-
-                AreaType type = m_NameTypes[i];
-                try
-                {
-                    m_CachedAreaBufferSystem?.GetNameMesh(type, out _, out _);
-                    SetHasNameMesh(i, false);
-                }
-                catch (Exception ex)
-                {
-                    LogUtils.WarnOnce(
-                        $"district-name-render-filter-{type}",
-                        () => $"District-name rendering filter failed for {type}: {ex.GetType().Name}: {ex.Message}",
-                        ex);
-                }
+                nameVisible = !hide;
             }
+            else
+            {
+                markerVisible = !hide;
+            }
+
+            uint oldMask = m_CityState.BothHiddenMask;
+            // MarkerOnly keeps names hidden natively and lets HC read per-type name visibility.
+            m_CityState.BothHiddenMask = !nameVisible && !markerVisible ? oldMask | bit : oldMask & ~bit;
+            DistrictVisibilityMode mode = nameVisible
+                ? (markerVisible ? DistrictVisibilityMode.NameAndMarker : DistrictVisibilityMode.NameOnly)
+                : DistrictVisibilityMode.MarkerOnly;
+            if (setting.m_Mode == mode)
+            {
+                return oldMask != m_CityState.BothHiddenMask;
+            }
+
+            // Keep area visibility and both native scales exactly as they were.
+            setting.m_Mode = mode;
+            DistrictVisibilityUtils.SetSetting(buffer, setting);
+            return true;
         }
 
-        // GetNameMesh is public, but the per-area ready flag is not. Reflection is limited
-        // to this one flag so boundaries and other area labels remain untouched.
-        private void InitializeReflection()
+        private void SyncFromNative(DynamicBuffer<DistrictVisibilitySetting> buffer)
         {
-            try
+            DistrictVisibilityMode city = DistrictVisibilityUtils.GetSetting(buffer, DistrictVisibilityType.CityDistrict).m_Mode;
+            DistrictVisibilityMode park = DistrictVisibilityUtils.GetSetting(buffer, DistrictVisibilityType.LeisureDistrict).m_Mode;
+
+            // A different native mode supersedes supplemental suppression for that type.
+            // Area and scale changes do not affect the extra mask.
+            uint mask = m_CityState.BothHiddenMask;
+            if (city != DistrictVisibilityMode.MarkerOnly)
             {
-                m_CachedAreaBufferSystem = World.GetExistingSystemManaged<AreaBufferSystem>();
-                // Rendering system may not exist yet during startup, so retry next update.
-                if (m_CachedAreaBufferSystem == null)
-                {
-                    return;
-                }
-
-                Type bufferType = typeof(AreaBufferSystem);
-                Type? areaTypeDataType = bufferType.GetNestedType("AreaTypeData", BindingFlags.NonPublic);
-                if (areaTypeDataType == null)
-                {
-                    LogUtils.WarnOnce(
-                        "district-name-reflect",
-                        () => "Cannot find AreaBufferSystem.AreaTypeData; district-name toggle disabled.");
-                    m_ReflectionFailed = true;
-                    return;
-                }
-
-                FieldInfo? arrayField = bufferType.GetField(
-                    "m_AreaTypeData",
-                    BindingFlags.Instance | BindingFlags.NonPublic);
-                m_HasNameMeshField = areaTypeDataType.GetField(
-                    "m_HasNameMesh",
-                    BindingFlags.Instance | BindingFlags.Public);
-
-                if (arrayField == null ||
-                    m_HasNameMeshField == null ||
-                    m_HasNameMeshField.FieldType != typeof(bool))
-                {
-                    LogUtils.WarnOnce(
-                        "district-name-reflect",
-                        () => "District-name toggle disabled because CS2 area rendering internals changed.");
-                    m_ReflectionFailed = true;
-                    return;
-                }
-
-                if (arrayField.GetValue(m_CachedAreaBufferSystem) is not Array array)
-                {
-                    m_ReflectionFailed = true;
-                    LogUtils.WarnOnce("district-name-reflect", () => "AreaTypeData array unavailable.");
-                    return;
-                }
-
-                // A missing area type must not disable the other district type.
-                int availableCount = 0;
-                for (int i = 0; i < m_NameTypes.Length; i++)
-                {
-                    AreaType type = m_NameTypes[i];
-                    int index = (int)type;
-                    object? areaData = index >= 0 && index < array.Length ? array.GetValue(index) : null;
-                    if (areaData == null || !areaTypeDataType.IsInstanceOfType(areaData))
-                    {
-                        LogUtils.WarnOnce(
-                            $"district-name-reflect-{type}",
-                            () => $"District label mesh entry unavailable for {type}; skipping this area type.");
-                        continue;
-                    }
-
-                    m_NameAreaData[i] = areaData;
-                    availableCount++;
-                }
-
-                m_ReflectionReady = availableCount > 0;
-                m_ReflectionFailed = !m_ReflectionReady;
-#if DEBUG
-                if (m_ReflectionReady)
-                {
-                    LogUtils.Debug($"District reflection OK: {availableCount}/{m_NameTypes.Length} district label mesh entries found.");
-                }
-#endif
+                mask &= ~kCityMask;
             }
-            catch (Exception ex)
+            if (park != DistrictVisibilityMode.MarkerOnly)
             {
-                LogUtils.WarnOnce(
-                    "district-name-init",
-                    () => $"District-name reflection initialization failed: {ex.GetType().Name}: {ex.Message}",
-                    ex);
-                m_ReflectionFailed = true;
+                mask &= ~kParkMask;
             }
-        }
+            m_CityState.BothHiddenMask = mask;
+            m_Markers.SetSuppressedMask(mask);
 
-        // Restore the ready flag from the actual vanilla mesh, not an unconditional true.
-        // Vanilla already baked its per-type name visibility and scale into that mesh.
-        private void RestoreNameMeshes()
-        {
-            if (!m_NamesSuppressed || m_CachedAreaBufferSystem == null)
-            {
-                return;
-            }
+            bool cityNames = DistrictVisibilityUtils.IsNameVisible(city);
+            bool parkNames = DistrictVisibilityUtils.IsNameVisible(park);
+            bool cityMarkers = DistrictVisibilityUtils.IsMarkerVisible(city) && (mask & kCityMask) == 0;
+            bool parkMarkers = DistrictVisibilityUtils.IsMarkerVisible(park) && (mask & kParkMask) == 0;
 
-            for (int i = 0; i < m_NameTypes.Length; i++)
-            {
-                if (m_NameAreaData[i] == null)
-                {
-                    continue;
-                }
+            // No park districts on the map: their unused setting cannot make the global
+            // buttons look mixed. The global buttons still set both types for future parks.
+            bool hasParks = (cityNames != parkNames || cityMarkers != parkMarkers) && !m_ParkQuery.IsEmptyIgnoreFilter;
+            bool namesHidden = !cityNames && (!hasParks || !parkNames);
+            bool markersHidden = !cityMarkers && (!hasParks || !parkMarkers);
+            m_HideNames.Value = namesHidden;
+            m_HideMarkers.Value = markersHidden;
+            m_MixedNames.Value = hasParks && cityNames != parkNames;
+            m_MixedMarkers.Value = hasParks && cityMarkers != parkMarkers;
 
-                AreaType type = m_NameTypes[i];
-                try
-                {
-                    m_CachedAreaBufferSystem.GetNameMesh(type, out var mesh, out int subMeshCount);
-                    bool hasNames = false;
-                    if (mesh != null)
-                    {
-                        int count = Math.Min(subMeshCount, mesh.subMeshCount);
-                        for (int j = 0; j < count; j++)
-                        {
-                            hasNames |= mesh.GetSubMesh(j).vertexCount > 0;
-                        }
-                    }
-
-                    SetHasNameMesh(i, hasNames);
-                }
-                catch (Exception ex)
-                {
-                    LogUtils.WarnOnce($"district-name-restore-{type}", () => $"District label restore failed for {type}: {ex.Message}", ex);
-                }
-            }
-
-            m_NamesSuppressed = false;
-        }
-
-        private void SetHasNameMesh(int index, bool value)
-        {
-            if (m_NameAreaData[index] == null || m_HasNameMeshField == null)
-            {
-                return;
-            }
-
-            try
-            {
-                m_HasNameMeshField.SetValue(m_NameAreaData[index], value);
-            }
-            catch (Exception ex)
-            {
-                LogUtils.WarnOnce(
-                    "district-name-set-mesh",
-                    () => $"Setting district m_HasNameMesh failed: {ex.GetType().Name}: {ex.Message}",
-                    ex);
-            }
-        }
-
-        private static void TryPersist(CwdSettings setting)
-        {
-            try
-            {
-                setting.ApplyAndSave();
-            }
-            catch (Exception ex)
-            {
-                LogUtils.WarnOnce(
-                    "district-name-save",
-                    () => $"Failed to persist HideDistrictNames: {ex.GetType().Name}: {ex.Message}",
-                    ex);
-            }
+            // Compatibility getters reflect the current city, without invoking the
+            // explicit-action setters or saving global preferences on native changes.
+            CwdSettings.Instance?.SetDistrictVisibilityState(namesHidden, markersHidden);
         }
     }
 }

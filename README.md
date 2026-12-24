@@ -25,8 +25,9 @@ It can hide/show vanilla alert icons, road names, City and Park District names a
 
 - Use the separate district name and marker buttons to hide both City and Park District labels or markers globally.
 - A blue button means that City Watchdog is hiding that type of display. Click again to restore the vanilla display preferences.
-- Vanilla district settings are respected: if vanilla is set to Name Only, City Watchdog cannot force its marker to appear. The same applies to names in Marker Only mode.
-- District visibility preferences are remembered between game sessions and are independent of alert icon presets and Show All / Hide All.
+- The buttons sync with vanilla district visibility settings. Amber means the two district types differ; click to show both.
+- Vanilla has no both-hidden mode. CWD hides the remaining markers when both controls are off.
+- Visibility is saved with each city, independently of alert icon presets and Show All / Hide All.
 
 ## Mini HUD Quick Start
 

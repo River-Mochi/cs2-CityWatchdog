@@ -64,6 +64,23 @@
     }
 }
 
+// District controls: amber indicates different visibility between the two types.
+.iconButtonPartial {
+    border-top-color: rgba(255, 199, 95, 0.9);
+    border-right-color: rgba(255, 199, 95, 0.9);
+    border-bottom-color: rgba(255, 199, 95, 0.9);
+    border-left-color: rgba(255, 199, 95, 0.9);
+    background-color: rgba(126, 91, 37, 0.58);
+
+    &:hover {
+        border-top-color: rgba(255, 225, 165, 0.95);
+        border-right-color: rgba(255, 225, 165, 0.95);
+        border-bottom-color: rgba(255, 225, 165, 0.95);
+        border-left-color: rgba(255, 225, 165, 0.95);
+        background-color: rgba(164, 116, 46, 0.72);
+    }
+}
+
 // Red alert state for the Info button when all game tooltips are off.
 .iconButtonDanger {
     border-top-color: rgba(255, 96, 96, 0.95);

@@ -6,15 +6,12 @@
 // This notice MUST be kept with copies or substantial portions of this code.
 // ================= </copyright> ======================
 
-// File: Systems/Controls/DistrictMarkerControlSystem.cs
-// Purpose: Global display-only suppression of City and Park district marker prefabs.
-
+// Supplemental display-only marker suppression for the native both-hidden gap.
 namespace CityWatchdog.Systems
 {
     using System;
     using System.Collections.Generic;
     using Colossal.Serialization.Entities;
-    using Colossal.UI.Binding;
     using CS2Shared.RiverMochi;
     using Game;
     using Game.Areas;
@@ -23,16 +20,16 @@ namespace CityWatchdog.Systems
     using Unity.Collections;
     using Unity.Entities;
 
-    public partial class DistrictMarkerControlSystem : UISystemBaseExtension
+    public partial class DistrictMarkerControlSystem : GameSystemBase
     {
         private readonly List<Entity> m_MarkerPrefabs = new();
         private readonly HashSet<Entity> m_DisabledByCwd = new();
         private EntityQuery m_MarkerQuery;
         private IconClusterSystem m_IconClusterSystem = null!;
-        private BoolBinding m_HideMarkersBinding = null!;
         private bool m_CityReady;
-        private bool m_HideApplied;
         private bool m_DiscoveryPending;
+        private uint m_RequestedMask;
+        private uint m_AppliedMask;
 
         protected override void OnCreate()
         {
@@ -48,11 +45,6 @@ namespace CityWatchdog.Systems
                 },
                 Options = EntityQueryOptions.IgnoreComponentEnabledState,
             });
-
-            m_HideMarkersBinding = AddBoolBindingAndTriggerBinding(
-                nameof(CwdSettings.HideDistrictMarkers),
-                CwdSettings.Instance?.HideDistrictMarkers ?? false,
-                OnHideMarkersToggle);
         }
 
         protected override void OnGamePreload(Purpose purpose, GameMode mode)
@@ -62,82 +54,41 @@ namespace CityWatchdog.Systems
                 RestoreMarkers();
                 m_MarkerPrefabs.Clear();
                 m_CityReady = false;
-                m_HideApplied = false;
                 m_DiscoveryPending = false;
+                m_RequestedMask = 0;
+                m_AppliedMask = 0;
             }
-
             base.OnGamePreload(purpose, mode);
         }
 
         protected override void OnGameLoadingComplete(Purpose purpose, GameMode mode)
         {
             base.OnGameLoadingComplete(purpose, mode);
-            if (mode != GameMode.Game || (purpose != Purpose.NewGame && purpose != Purpose.LoadGame))
+            if (mode == GameMode.Game && (purpose == Purpose.NewGame || purpose == Purpose.LoadGame))
             {
-                return;
+                m_CityReady = true;
+                m_DiscoveryPending = true;
             }
+        }
 
-            // Entity IDs are local to the loaded world.
-            m_MarkerPrefabs.Clear();
-            m_DisabledByCwd.Clear();
-            m_CityReady = true;
-            m_HideApplied = false;
-            m_DiscoveryPending = true;
+        internal void SetSuppressedMask(uint mask)
+        {
+            m_RequestedMask = mask;
         }
 
         protected override void OnUpdate()
         {
-            if (!m_CityReady)
+            if (!m_CityReady || m_RequestedMask == m_AppliedMask)
             {
                 return;
             }
 
-            bool hide = CwdSettings.Instance?.HideDistrictMarkers ?? false;
-            if (m_HideMarkersBinding.Value != hide)
-            {
-                m_HideMarkersBinding.Update(hide);
-            }
-
-            // Discover once after load, and retry on a player toggle if discovery was incomplete.
-            if (m_DiscoveryPending || hide != m_HideApplied)
-            {
-                if (m_DiscoveryPending || m_MarkerPrefabs.Count == 0)
-                {
-                    DiscoverMarkers();
-                }
-
-                ApplyVisibility(hide);
-            }
-        }
-
-        private void OnHideMarkersToggle(bool hide)
-        {
-            m_HideMarkersBinding.Update(hide);
-            CwdSettings? settings = CwdSettings.Instance;
-            if (settings != null)
-            {
-                settings.HideDistrictMarkers = hide;
-                try
-                {
-                    settings.ApplyAndSave();
-                }
-                catch (Exception ex)
-                {
-                    LogUtils.WarnOnce("district-marker-save", () => $"District marker setting save failed: {ex.Message}", ex);
-                }
-            }
-
-            if (!m_CityReady)
-            {
-                return;
-            }
-
-            if (m_DiscoveryPending || m_MarkerPrefabs.Count == 0)
+            if (m_DiscoveryPending || (m_RequestedMask != 0 && m_MarkerPrefabs.Count == 0))
             {
                 DiscoverMarkers();
             }
 
-            ApplyVisibility(hide);
+            ApplyVisibility(m_RequestedMask);
         }
 
         private void DiscoverMarkers()
@@ -150,17 +101,10 @@ namespace CityWatchdog.Systems
                 foreach (Entity entity in entities)
                 {
                     AreaType type = EntityManager.GetComponentData<AreaMarkerData>(entity).m_AreaType;
-                    if (type != AreaType.District && type != AreaType.OverlayDistrict)
+                    if (type == AreaType.District || type == AreaType.OverlayDistrict)
                     {
-                        continue;
+                        m_MarkerPrefabs.Add(entity);
                     }
-
-                    m_MarkerPrefabs.Add(entity);
-                }
-
-                if (m_MarkerPrefabs.Count == 0)
-                {
-                    LogUtils.WarnOnce("district-marker-none", () => "No district marker prefabs found; marker toggle will retry on the next click.");
                 }
             }
             catch (Exception ex)
@@ -169,51 +113,52 @@ namespace CityWatchdog.Systems
             }
         }
 
-        private void ApplyVisibility(bool hide)
+        private void ApplyVisibility(uint mask)
         {
-            if (!hide)
-            {
-                RestoreMarkers();
-                m_HideApplied = false;
-                return;
-            }
-
             bool changed = false;
-            try
+            foreach (Entity entity in m_MarkerPrefabs)
             {
-                foreach (Entity entity in m_MarkerPrefabs)
+                try
                 {
-                    if (!EntityManager.Exists(entity) ||
-                        !EntityManager.HasComponent<NotificationIconDisplayData>(entity) ||
-                        !EntityManager.IsComponentEnabled<NotificationIconDisplayData>(entity))
+                    if (!EntityManager.Exists(entity) || !EntityManager.HasComponent<NotificationIconDisplayData>(entity))
                     {
+                        m_DisabledByCwd.Remove(entity);
                         continue;
                     }
 
-                    EntityManager.SetComponentEnabled<NotificationIconDisplayData>(entity, false);
-                    m_DisabledByCwd.Add(entity);
-                    changed = true;
+                    AreaType type = EntityManager.GetComponentData<AreaMarkerData>(entity).m_AreaType;
+                    uint bit = type == AreaType.OverlayDistrict ? 2u : 1u;
+                    if ((mask & bit) != 0)
+                    {
+                        if (EntityManager.IsComponentEnabled<NotificationIconDisplayData>(entity))
+                        {
+                            EntityManager.SetComponentEnabled<NotificationIconDisplayData>(entity, false);
+                            m_DisabledByCwd.Add(entity);
+                            changed = true;
+                        }
+                    }
+                    else if (m_DisabledByCwd.Contains(entity))
+                    {
+                        EntityManager.SetComponentEnabled<NotificationIconDisplayData>(entity, true);
+                        m_DisabledByCwd.Remove(entity);
+                        changed = true;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LogUtils.WarnOnce("district-marker-visibility", () => $"District marker visibility failed: {ex.Message}", ex);
                 }
             }
-            catch (Exception ex)
-            {
-                LogUtils.WarnOnce("district-marker-hide", () => $"District marker hiding failed: {ex.Message}", ex);
-            }
 
-            m_HideApplied = true;
+            m_AppliedMask = mask;
             if (changed)
             {
                 RefreshClusters();
             }
         }
 
-        private void RestoreMarkers()
+        internal void RestoreMarkers()
         {
-            if (m_DisabledByCwd.Count == 0)
-            {
-                return;
-            }
-
             bool changed = false;
             foreach (Entity entity in m_DisabledByCwd)
             {
