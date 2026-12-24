@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "왼쪽 위 발바닥 아이콘 또는 Shift+N으로 메인 패널을 엽니다.\n" +
                     "제목 표시줄을 드래그해 이동하고 화살표로 접거나 펼칩니다.\n" +
                     "<알림>\n" +
-                    "아이콘 표시로 경고를 숨기거나 표시합니다. 프리셋 1/2: 클릭해 불러오기, 1초 길게 눌러 저장.\n" +
+                    "모두 표시로 건물 위 아이콘을 표시하거나 숨깁니다.\n" +
+                    "프리셋 [1] [2]는 체크 [x] 상태만 저장합니다. 클릭해 불러오고 1초간 눌러 저장합니다.\n" +
+                    "미니 HUD의 파란 별은 프리셋에 포함되지 않습니다.\n" +
                     "<추세>\n" +
                     "인구 + 자금 추세와 하단 메뉴 툴팁의 추가 정보를 표시합니다.\n" +
                     "<에디터>\n" +
@@ -75,7 +77,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)), "알림 아이콘 전환" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)),
-                    "게임의 <[아이콘 표시]> 버튼과 같은 동작의 <단축키>입니다.\n" +
+                    "게임의 <[모두 표시]> 버튼과 같은 동작의 <단축키>입니다.\n" +
                     "문제 아이콘을 즉시 표시하거나 숨깁니다.\n" +
                     "**도시 모드 전용.**"
                 },
@@ -99,7 +101,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "City Watchdog 툴팁 끄기" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.DisableCwdTooltips)),
                     "City Watchdog 메인 패널의 대부분 툴팁을 숨깁니다.\n" +
-                    "여기서 다시 켜거나 제목 표시줄의 발바닥 아이콘을 클릭하면 다시 표시됩니다.\n" +
+                    "<이 옵션은 끄기를 권장합니다>.\n" +
                     "City Watchdog에만 적용됩니다. 툴팁이 적은 깔끔한 패널을 원할 때 유용합니다."
                 },
 
@@ -148,7 +150,7 @@ namespace CityWatchdog
                     "[ ✓ ] <켜기 권장>\n" +
                     "하단 메뉴의 <자금 및 인구 화살표>에 추세 값을 표시합니다.\n" +
                     "가벼운 <표시 전용> 호버 기능입니다.\n" +
-                    "게임 정보 보기를 열지 않아도 되어 편합니다."
+                    "게임 정보 보기를 열 필요가 없어 시간을 절약하고 성능에도 도움이 될 수 있습니다."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyViewMode)), "표시 단위" },
@@ -196,12 +198,12 @@ namespace CityWatchdog
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudEnabled)),
                     "작은 HUD 패널을 표시합니다.\n" +
                     "전체 City Watchdog 패널이나 도시의 수많은 아이콘 없이 중요한 경고만 빠르게 봅니다.\n" +
-                    "아이콘을 클릭하면 문제 위치로 이동합니다. 계속 클릭하면 다른 위치를 순서대로 봅니다.\n" +
+                    "아이콘을 클릭하면 문제 위치로 이동합니다. 계속 클릭하면 다른 위치를 순서대로 보고 첫 위치로 돌아갑니다.\n" +
                     "**============================**\n" +
                     "사용 예:\n" +
                     "1. 메인 패널에서 일반 알림 아이콘을 모두 끕니다.\n" +
                     "2. 미니 HUD를 켜고 즐겨찾기 5개 또는 10개만 봅니다.\n" +
-                    "3. 전체 패널에서 추적할 항목에 **파란 별**을 표시합니다.\n" +
+                    "3. 전체 패널에서 원하는 만큼 항목에 **파란 별**을 표시합니다.\n" +
                     "4. 미니 HUD는 그 목록에서 현재 수치가 높은 5개 또는 10개를 표시합니다.\n" +
                     ""
                 },
