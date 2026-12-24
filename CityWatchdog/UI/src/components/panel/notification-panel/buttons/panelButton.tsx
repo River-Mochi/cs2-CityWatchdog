@@ -103,6 +103,7 @@ export const PanelButton = ({
                 focusKey={VanillaComponentResolver.instance.FOCUS_DISABLED}
             >
                 {icon}
+                {tone === "partial" && <div className={styles.mixedIndicator} aria-hidden="true" />}
                 {children}
             </Button>
         );
