@@ -131,8 +131,10 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 <Dependency Id="" DisplayName="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Sync district name and marker visibility with vanilla district controls.
-- Improve compatibility with Mochi's Hover Colors.
+- Improved District and Park District name and marker visibility controls.
+    - Visibility now syncs with vanilla panel and Mochi's Hover Colors mod.
+- Yellow indicators show mixed visibility (if you also have Park Adventures DLC).
+- CWD remembers district visibility settings on reboot.
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
