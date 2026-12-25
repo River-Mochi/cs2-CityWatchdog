@@ -20,7 +20,6 @@ Helps you **hide visual noise, watch active city problems, and jump to trouble s
 *   **Active Alerts** — click the panel title or sort icon to cycle between A–Z, Z–A, and active alerts only.
 *   **District controls** — independently show/hide City and Park District names and markers.
 *   **Road controls** — show/hide road names and one-way road arrows.
-*   **\[i\] button** — instantly show/hide vanilla mouse-over tooltips.
 *   **Bigger UI** — quick access to the game's interface scaling without launching Developer Mode.
 *   **Extra city info** — shows Money Trends and added population stats.
 
@@ -120,7 +119,8 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 <Dependency Id="" DisplayName="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Info button now hides cursor and tool tooltips only, reduced complexity.
+- Improved compatibility with other mods.
+- Removed the Info button (global tooltip hiding).
 - Improved Money Trends and Population tooltip handling.
 - Added safeguards for UI and system initialization.
 - Recent
