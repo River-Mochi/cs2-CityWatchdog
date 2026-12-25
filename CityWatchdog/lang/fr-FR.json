@@ -1,7 +1,6 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Ouvrir le panneau d’alertes.",
-  "TooltipToggle": "Afficher/masquer TOUTES les infobulles du jeu.\nN’inclut pas les infobulles City Watchdog.",
   "TitleBarTooltipPanelOn": "- Clique sur le titre ou l’icône de tri pour changer de vue.\n- Fais glisser le titre ou la poignée du bas pour déplacer le panneau.\n- Plus de fonctions dans les Options.",
   "TitleBarTooltipPanelOff": "Les infobulles City Watchdog sont DÉSACTIVÉES.\nClique pour les réactiver.",
   "PanelCollapseToggle": "Développer/réduire le panneau.\nActualiser les alertes actives.",

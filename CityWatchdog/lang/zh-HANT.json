@@ -1,7 +1,6 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "開啟警報面板。",
-  "TooltipToggle": "顯示/隱藏所有遊戲懸浮提示。\n不包括 City Watchdog 提示。",
   "TitleBarTooltipPanelOn": "- 點擊標題或排序圖示切換檢視。\n- 拖曳標題或底部把手移動面板。\n- 更多功能見選項選單。",
   "TitleBarTooltipPanelOff": "City Watchdog 提示已關閉。\n點擊可重新開啟。",
   "PanelCollapseToggle": "展開/收合面板。\n重新整理目前警報清單。",

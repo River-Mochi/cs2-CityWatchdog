@@ -1,7 +1,6 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Abrir painel de alertas.",
-  "TooltipToggle": "Mostrar/ocultar TODAS as ajudas do jogo.\nNão inclui as ajudas do City Watchdog.",
   "TitleBarTooltipPanelOn": "- Clica no título ou no ícone de ordenação para mudar de vista.\n- Arrasta o título ou a pega inferior para mover o painel.\n- Mais funções nas Opções.",
   "TitleBarTooltipPanelOff": "As ajudas do City Watchdog estão DESATIVADAS.\nClica para as voltar a ativar.",
   "PanelCollapseToggle": "Expandir/recolher painel.\nAtualizar alertas ativos.",
