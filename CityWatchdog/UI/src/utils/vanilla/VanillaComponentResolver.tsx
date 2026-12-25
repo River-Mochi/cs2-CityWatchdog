@@ -292,11 +292,13 @@ export class VanillaComponentResolver {
         return this.resolveTheme("textInputTheme");
     }
 
-    public get FOCUS_DISABLED(): UniqueFocusKey {
-        return this.optional<UniqueFocusKey>(
+    // The key is compared by identity, so it cannot be recreated. If missing, undefined gives the
+    // vanilla default: no error, but these buttons become keyboard/gamepad focusable.
+    public get FOCUS_DISABLED(): UniqueFocusKey | undefined {
+        return this.optional<UniqueFocusKey | undefined>(
             "FOCUS_DISABLED",
             () => this.resolveFocus("FOCUS_DISABLED"),
-            undefined as unknown as UniqueFocusKey,
+            undefined,
         );
     }
 

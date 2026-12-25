@@ -60,7 +60,7 @@ export const CwdTooltip = ({
   }
 
   return (
-    <Tooltip {...{ cwdBypass: true }} tooltip={renderTooltipLines(tooltip)}>
+    <Tooltip tooltip={renderTooltipLines(tooltip)}>
       {children}
     </Tooltip>
   );

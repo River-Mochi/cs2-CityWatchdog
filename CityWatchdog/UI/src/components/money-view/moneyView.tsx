@@ -3,8 +3,8 @@
 
 import { useValue } from "cs2/api";
 import type { ModuleRegistryExtend } from "cs2/modding";
-import { cloneElement, forwardRef, isValidElement, type ReactElement, type ReactNode } from "react";
-import { disableAllTooltips$, moneyView$ } from "../../bindings/bindings";
+import { cloneElement, isValidElement, useState, type ReactElement, type ReactNode } from "react";
+import { moneyView$ } from "../../bindings/bindings";
 import { VanillaComponentResolver } from "../../utils/vanilla";
 import { CwdErrorBoundary, warnOnce } from "../shared/safety";
 import { MoneyViewTooltipContent } from "./moneyViewTooltip";
@@ -36,7 +36,6 @@ export const StatFieldMoneyViewExtension: ModuleRegistryExtend = (Component: any
 };
 
 // Only the two toolbar tooltips are enhanced; every other DescriptionTooltip passes through.
-// Info-button suppression needs nothing here: DescriptionTooltip renders the gated Tooltip.
 export const DescriptionTooltipMoneyViewExtension: ModuleRegistryExtend = (Component: any) => {
     return (props: any) => {
         const kind = getToolbarTooltipKind(props);
@@ -78,7 +77,11 @@ const ToolbarTooltip = ({
     originalProps: any;
     kind: ToolbarTooltipKind;
 }) => {
-    if (!useValue(moneyView$)) {
+    const enabled = useValue(moneyView$);
+    // A failed CWD content render restores the whole vanilla tooltip, title and description included.
+    const [failed, setFailed] = useState(false);
+
+    if (!enabled || failed) {
         return <Component {...originalProps} />;
     }
 
@@ -89,23 +92,12 @@ const ToolbarTooltip = ({
             title={null}
             description={null}
             content={
-                <CwdErrorBoundary feature={`${kind} tooltip`} fallback={originalProps.content}>
+                <CwdErrorBoundary feature={`${kind} tooltip`} onError={() => setFailed(true)}>
                     <Content baseContent={originalProps.content} />
                 </CwdErrorBoundary>
             }
         />
     );
-};
-
-// Info button: mute vanilla game tooltips. CWD's own tooltips pass `cwdBypass` and are
-// controlled by the title-bar icon (disableCwdTooltips$) inside CwdTooltip instead.
-// Vanilla Tooltip is a forwardRef component, so the ref must be passed through.
-export const TooltipGateExtension: ModuleRegistryExtend = (Component: any) => {
-    return forwardRef((props: any, ref) => {
-        const allTooltipsDisabled = useValue(disableAllTooltips$);
-        const suppress = allTooltipsDisabled && props.cwdBypass !== true;
-        return <Component {...props} ref={ref} disabled={suppress ? true : props.disabled} />;
-    }) as any;
 };
 
 const getMoneyViewText = (props: any): ReactNode | null => {

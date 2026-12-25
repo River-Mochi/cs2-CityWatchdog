@@ -17,7 +17,7 @@ export const warnOnce = (feature: string, error?: unknown): void => {
 
 interface BoundaryProps {
     readonly feature: string;
-    readonly fallback?: ReactNode;
+    readonly onError?: () => void;
     readonly children?: ReactNode;
 }
 
@@ -31,9 +31,10 @@ export class CwdErrorBoundary extends Component<BoundaryProps, { failed: boolean
 
     componentDidCatch(error: unknown) {
         warnOnce(this.props.feature, error);
+        this.props.onError?.();
     }
 
     render() {
-        return this.state.failed ? this.props.fallback ?? null : this.props.children;
+        return this.state.failed ? null : this.props.children;
     }
 }

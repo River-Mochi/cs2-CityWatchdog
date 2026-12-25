@@ -51,7 +51,7 @@ const QuickTooltip = ({
   children: ReactElement;
 }) => disabled
   ? <>{children}</>
-  : <Tooltip {...{ cwdBypass: true }} tooltip={tooltip}>{children}</Tooltip>;
+  : <Tooltip tooltip={tooltip}>{children}</Tooltip>;
 
 export const EditorQuickControls = () => {
   const visible = useValue(editorQuickControlsEnabled$);
@@ -119,13 +119,13 @@ export const EditorQuickControls = () => {
         >
           <QuickTooltip
             disabled={panelDragging}
-            tooltip={allTooltipsDisabled ? "Show all game hover tooltips." : "Hide all game hover tooltips."}
+            tooltip={allTooltipsDisabled ? "Show cursor and tool tooltips." : "Hide cursor and tool tooltips, including placement warnings."}
           >
             <PanelButton
               tone={allTooltipsDisabled ? "danger" : "default"}
               ariaPressed={allTooltipsDisabled}
               iconSrc={infoIconSrc}
-              iconAlt="Show or hide game tooltips"
+              iconAlt="Show or hide tool tooltips"
               onClick={() => OnDisableAllTooltipsToggle(!allTooltipsDisabled)}
             />
           </QuickTooltip>

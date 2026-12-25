@@ -80,7 +80,7 @@ export const NotificationPanelToolbar = ({
 
   const infoTooltip = localize(
     "TooltipToggle",
-    "Show/hide ALL Game hover tooltips.\nDoes not include City Watchdog tooltips.",
+    "Hide/show cursor and tool tooltips, including placement warnings.\nMenu hover tooltips stay visible.",
   );
 
   const roadNameTooltip = roadNamesHidden
@@ -117,7 +117,7 @@ export const NotificationPanelToolbar = ({
     <>
       <div className={styles.toolbar}>
         <div className={styles.toolbarLeft}>
-          {/* [i] controls vanilla game tooltips only. */}
+          {/* [i] toggles the game's cursor/tool tooltips only. */}
           <CwdTooltip tooltip={infoTooltip} alwaysVisible>
             <PanelButton
               tone={allTooltipsDisabled ? "danger" : "default"}
