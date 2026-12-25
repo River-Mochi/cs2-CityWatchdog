@@ -136,7 +136,7 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 - Yellow indicators show mixed visibility (if you also have Park Adventures DLC).
 - CWD remembers district visibility settings on reboot.
 - Presets 1 | 2 now save notification checkboxes and Blue Star favorites.
-    - Hold 1 second to re-save over older presets to also capture the Blue stars.
+- Hold 1 second to re-save over older presets to also capture the Blue stars.
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
