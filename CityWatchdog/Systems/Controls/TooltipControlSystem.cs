@@ -27,6 +27,9 @@ namespace CityWatchdog.Systems
         private TooltipUISystem? m_CachedTooltipUISystem;
         private ProxyAction? m_ToggleAllTooltipsAction;
 
+        // Flag value found before CWD took it; null while CWD is not hiding.
+        private bool? m_HideTooltipsBeforeCwd;
+
         protected override void OnCreate()
         {
             base.OnCreate();
@@ -55,25 +58,20 @@ namespace CityWatchdog.Systems
                 OnDisableAllTooltipsToggle(!m_DisableAllTooltipsBinding.Value);
             }
 
-            m_CachedTooltipUISystem ??= World.GetExistingSystemManaged<TooltipUISystem>();
-            if (m_CachedTooltipUISystem == null)
-            {
-                return;
-            }
-
             // Re-assert only while hiding, so CWD does not override other writers when off.
-            if (m_DisableAllTooltipsBinding.Value && !m_CachedTooltipUISystem.hideTooltips)
+            if (m_DisableAllTooltipsBinding.Value)
             {
-                m_CachedTooltipUISystem.hideTooltips = true;
+                HideTooltips();
             }
         }
 
-        // Give the flag back if CWD set it.
+        // Put back what was there before CWD, which may already have been hidden.
         internal void RestoreTooltips()
         {
-            if (m_DisableAllTooltipsBinding?.Value == true && m_CachedTooltipUISystem != null)
+            if (m_HideTooltipsBeforeCwd is bool before && m_CachedTooltipUISystem != null)
             {
-                m_CachedTooltipUISystem.hideTooltips = false;
+                m_CachedTooltipUISystem.hideTooltips = before;
+                m_HideTooltipsBeforeCwd = null;
             }
         }
 
@@ -86,7 +84,15 @@ namespace CityWatchdog.Systems
         private void OnDisableAllTooltipsToggle(bool value)
         {
             m_DisableAllTooltipsBinding.Update(value);
-            ApplyToGame(value);
+
+            if (value)
+            {
+                HideTooltips();
+            }
+            else
+            {
+                RestoreTooltips();
+            }
         }
 
         private void OnDisableCwdTooltipsToggle(bool value)
@@ -115,14 +121,19 @@ namespace CityWatchdog.Systems
             }
         }
 
-        private void ApplyToGame(bool value)
+        private void HideTooltips()
         {
             m_CachedTooltipUISystem ??= World.GetExistingSystemManaged<TooltipUISystem>();
-
-            if (m_CachedTooltipUISystem != null)
+            if (m_CachedTooltipUISystem == null)
             {
-                // Public game API; no patching needed.
-                m_CachedTooltipUISystem.hideTooltips = value;
+                return;
+            }
+
+            // Public game API; no patching needed.
+            m_HideTooltipsBeforeCwd ??= m_CachedTooltipUISystem.hideTooltips;
+            if (!m_CachedTooltipUISystem.hideTooltips)
+            {
+                m_CachedTooltipUISystem.hideTooltips = true;
             }
         }
 
