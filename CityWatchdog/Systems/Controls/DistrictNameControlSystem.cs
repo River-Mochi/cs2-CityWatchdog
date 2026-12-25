@@ -59,8 +59,17 @@ namespace CityWatchdog.Systems
             m_MixedMarkers = AddBoolBinding("DistrictMarkersMixed", false);
 
             // Own only this additional registration; leave the vanilla handler untouched.
-            m_NativeModeBinding = new TriggerBinding<int>("DistrictVisibilitySection", "setVisibilityMode", OnNativeModeSelected);
-            GameManager.instance.userInterface.bindings.AddBinding(m_NativeModeBinding);
+            // Optional: a failure here must not stop the rest of CWD from loading.
+            try
+            {
+                TriggerBinding<int> listener = new TriggerBinding<int>("DistrictVisibilitySection", "setVisibilityMode", OnNativeModeSelected);
+                GameManager.instance.userInterface.bindings.AddBinding(listener);
+                m_NativeModeBinding = listener;
+            }
+            catch (Exception ex)
+            {
+                LogUtils.WarnOnce("district-native-listener", () => $"District panel listener unavailable: {ex.Message}", ex);
+            }
         }
 
         protected override void OnGamePreload(Purpose purpose, GameMode mode)
