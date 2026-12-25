@@ -6,7 +6,7 @@
 // This notice MUST be kept with copies or substantial portions of this code.
 // ================= </copyright> ======================
 
-// Supplemental display-only marker suppression for the native both-hidden gap.
+// Display-only marker suppression, including the native both-hidden gap and name-only transitions.
 namespace CityWatchdog.Systems
 {
     using System;
