@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // File: src/Settings/CwdSettings.Presets.cs
-// Purpose: Saved notification-checkbox layouts for the in-city "1 | 2" preset buttons.
+// Purpose: Saved notification-checkbox layouts and Mini HUD favorites for the in-city "1 | 2" preset buttons.
 
 namespace CityWatchdog
 {
@@ -15,7 +15,7 @@ namespace CityWatchdog
 
     public partial class CwdSettings
     {
-        // Click loads a slot; hold saves the current checkbox layout.
+        // Click loads a slot; hold saves the current checkbox layout and Blue Star favorites.
         // Full NotificationSetting copies avoid a separate index map to maintain.
         [SettingsUIHidden]
         public NotificationSetting Preset1 { get; set; } = new NotificationSetting();
@@ -30,10 +30,55 @@ namespace CityWatchdog
         [SettingsUIHidden]
         public bool Preset2Saved { get; set; }
 
+        // A separate flag distinguishes legacy checkbox-only slots from saved empty favorites.
+        [SettingsUIHidden]
+        public bool Preset1FavoritesSaved { get; set; }
+
+        [SettingsUIHidden]
+        public bool Preset2FavoritesSaved { get; set; }
+
+        [SettingsUIHidden]
+        public int Preset1FavoriteMaskLow { get; set; }
+
+        [SettingsUIHidden]
+        public int Preset1FavoriteMaskHigh { get; set; }
+
+        [SettingsUIHidden]
+        public int Preset1FavoriteMaskExtra { get; set; }
+
+        [SettingsUIHidden]
+        public int Preset2FavoriteMaskLow { get; set; }
+
+        [SettingsUIHidden]
+        public int Preset2FavoriteMaskHigh { get; set; }
+
+        [SettingsUIHidden]
+        public int Preset2FavoriteMaskExtra { get; set; }
+
         // Selected slot in the panel: 0 = none, 1 or 2.
-        // Cleared when Show/Hide Icons or a manual checkbox changes the live layout.
+        // Cleared when the live checkbox layout or saved favorites change.
         [SettingsUIHidden]
         public int ActivePreset { get; set; }
+
+        // Legacy slots do not track favorites, so changing stars does not deselect them.
+        internal bool ClearActivePresetIfFavoritesChanged()
+        {
+            bool changed = (ActivePreset == 1 && Preset1FavoritesSaved &&
+                            (MiniHudFavoriteMaskLow != Preset1FavoriteMaskLow ||
+                             MiniHudFavoriteMaskHigh != Preset1FavoriteMaskHigh ||
+                             MiniHudFavoriteMaskExtra != Preset1FavoriteMaskExtra)) ||
+                           (ActivePreset == 2 && Preset2FavoritesSaved &&
+                            (MiniHudFavoriteMaskLow != Preset2FavoriteMaskLow ||
+                             MiniHudFavoriteMaskHigh != Preset2FavoriteMaskHigh ||
+                             MiniHudFavoriteMaskExtra != Preset2FavoriteMaskExtra));
+
+            if (changed)
+            {
+                ActivePreset = 0;
+            }
+
+            return changed;
+        }
 
         // A full settings reset also clears both preset slots.
         private void ResetPresets()
@@ -42,6 +87,14 @@ namespace CityWatchdog
             Preset2 = new NotificationSetting();
             Preset1Saved = false;
             Preset2Saved = false;
+            Preset1FavoritesSaved = false;
+            Preset2FavoritesSaved = false;
+            Preset1FavoriteMaskLow = 0;
+            Preset1FavoriteMaskHigh = 0;
+            Preset1FavoriteMaskExtra = 0;
+            Preset2FavoriteMaskLow = 0;
+            Preset2FavoriteMaskHigh = 0;
+            Preset2FavoriteMaskExtra = 0;
             ActivePreset = 0;
         }
     }

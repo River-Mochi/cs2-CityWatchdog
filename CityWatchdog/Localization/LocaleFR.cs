@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "Clique la patte en haut à gauche ou utilise Shift+N pour ouvrir le panneau principal.\n" +
                     "Fais glisser le panneau par la barre de titre. Utilise la flèche pour le réduire ou l’agrandir.\n" +
                     "<Alertes>\n" +
-                    "Utilise Afficher les icônes pour masquer/afficher les alertes. Préréglages 1 et 2 : clic pour charger ; maintenir 1 seconde pour enregistrer.\n" +
+                    "Utilise Tout afficher pour afficher/masquer les icônes au-dessus des bâtiments.\n" +
+                    "Préréglages [1] [2] : enregistrent les cases [x] et les étoiles bleues du Mini HUD. Clique pour charger ; maintiens 1 seconde pour enregistrer.\n" +
+                    "Les anciens préréglages ne changent pas les étoiles bleues tant que tu ne les enregistres pas à nouveau.\n" +
                     "<Tendances>\n" +
                     "Active les tendances Population + Argent et les infos supplémentaires dans les infobulles du menu bas.\n" +
                     "<Éditeur>\n" +
@@ -75,7 +77,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)), "Afficher/masquer les icônes d’alerte" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)),
-                    "<Raccourci> pour la même action que le bouton <[AFFICHER LES ICÔNES]> en jeu.\n" +
+                    "<Raccourci> pour la même action que le bouton <[TOUT AFFICHER]> en jeu.\n" +
                     "Affiche ou masque instantanément toutes les icônes de problème.\n" +
                     "**Mode VILLE uniquement.**"
                 },
@@ -93,13 +95,13 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "Panneau principal : ouvrir réduit à 1 ligne" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "Si activé [ ✓ ], City Watchdog ouvre d’abord seulement la ligne de boutons.\n" +
-                    "Utilise la flèche du titre ou le bouton [0/62] pour ouvrir le panneau complet."
+                    "Utilise la flèche du titre ou le bouton de compteur pour ouvrir le panneau complet."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "Désactiver les infobulles City Watchdog" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.DisableCwdTooltips)),
                     "Masque la plupart des infobulles du panneau principal City Watchdog.\n" +
-                    "Réactive-les ici ou clique l’icône patte dans la barre de titre.\n" +
+                    "<Il est conseillé de laisser cette option désactivée>.\n" +
                     "Affecte seulement City Watchdog. Pratique si tu préfères un panneau plus épuré avec moins d’infobulles."
                 },
 
@@ -196,12 +198,12 @@ namespace CityWatchdog
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudEnabled)),
                     "Affiche un petit panneau HUD.\n" +
                     "Sert de bandeau rapide sans ouvrir tout City Watchdog ni remplir la ville d’icônes.\n" +
-                    "Clique une icône pour sauter au problème. Reclique pour parcourir les autres endroits.\n" +
+                    "Clique sur une icône pour aller au problème. Reclique pour parcourir les autres lieux, puis revenir au premier.\n" +
                     "**============================**\n" +
                     "Une façon de l’utiliser :\n" +
                     "1. Désactive toutes les icônes normales dans le panneau principal.\n" +
                     "2. Active Mini HUD pour ne voir que 5 ou 10 favoris.\n" +
-                    "3. Marque avec une **Étoile bleue** les alertes à suivre dans le panneau complet.\n" +
+                    "3. Marque autant d’alertes que tu veux avec une **Étoile bleue** dans le panneau complet.\n" +
                     "4. Mini HUD affiche les 5 ou 10 compteurs les plus élevés de cette liste.\n" +
                     ""
                 },

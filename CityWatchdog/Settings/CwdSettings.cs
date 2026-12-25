@@ -166,11 +166,58 @@ namespace CityWatchdog
         [SettingsUIHidden]
         public bool HideRoadNames { get; set; }
 
-        [SettingsUIHidden]
-        public bool HideDistrictNames { get; set; }
+        // Keep the public bool properties for HC's existing reflection bridge.
+        // They mirror the active city; separate hidden preferences are restored once on load.
+        private bool m_HideDistrictNames;
+        private bool m_HideDistrictMarkers;
 
         [SettingsUIHidden]
-        public bool HideDistrictMarkers { get; set; }
+        public bool HideDistrictNames
+        {
+            get => m_HideDistrictNames;
+            set
+            {
+                if (!TrySetDistrictVisibility(true, value))
+                {
+                    m_HideDistrictNames = value;
+                }
+            }
+        }
+
+        [SettingsUIHidden]
+        public bool HideDistrictMarkers
+        {
+            get => m_HideDistrictMarkers;
+            set
+            {
+                if (!TrySetDistrictVisibility(false, value))
+                {
+                    m_HideDistrictMarkers = value;
+                }
+            }
+        }
+
+        internal void SetDistrictVisibilityState(bool namesHidden, bool markersHidden)
+        {
+            m_HideDistrictNames = namesHidden;
+            m_HideDistrictMarkers = markersHidden;
+        }
+
+        private bool TrySetDistrictVisibility(bool names, bool hide)
+        {
+            return ReferenceEquals(Instance, this) &&
+                (World.DefaultGameObjectInjectionWorld?
+                    .GetExistingSystemManaged<DistrictNameControlSystem>()?
+                    .SetVisibility(names, hide) ?? false);
+        }
+
+        // Global local preferences, not city save data. -1 means no saved choice;
+        // bit 0 hides names, bit 1 hides markers. Separate type values preserve mixed states.
+        [SettingsUIHidden]
+        public int CityDistrictVisibilityPreference { get; set; } = -1;
+
+        [SettingsUIHidden]
+        public int ParkDistrictVisibilityPreference { get; set; } = -1;
 
         [SettingsUIHidden]
         public bool ShowRoadArrows { get; set; }
@@ -315,6 +362,8 @@ namespace CityWatchdog
             HideRoadNames = false;
             HideDistrictNames = false;
             HideDistrictMarkers = false;
+            CityDistrictVisibilityPreference = -1;
+            ParkDistrictVisibilityPreference = -1;
             ShowRoadArrows = false;
 
             PanelButtonsOnlyStart = false;

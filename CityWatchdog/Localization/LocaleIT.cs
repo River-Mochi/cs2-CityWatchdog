@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "Usa l’icona zampa in alto a sinistra o Shift+N per aprire il pannello principale.\n" +
                     "Trascina il pannello dalla barra del titolo. Usa la freccia per chiuderlo o aprirlo.\n" +
                     "<Avvisi>\n" +
-                    "Usa Mostra icone per nascondere o mostrare gli avvisi. Preset 1 e 2: clic per caricare; tieni premuto 1 secondo per salvare.\n" +
+                    "Usa Mostra tutto per mostrare o nascondere le icone sopra gli edifici.\n" +
+                    "Preset [1] [2]: salvano le caselle [x] e le stelle blu del Mini HUD. Clicca per caricare; tieni premuto 1 secondo per salvare.\n" +
+                    "I vecchi preset non cambiano le stelle blu finché non li salvi di nuovo.\n" +
                     "<Tendenze>\n" +
                     "Attiva tendenze Popolazione + Soldi e dati extra nei tooltip della barra in basso.\n" +
                     "<Editor>\n" +
@@ -75,7 +77,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)), "Attiva/disattiva icone notifica" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)),
-                    "<Scorciatoia> per la stessa azione del pulsante <[MOSTRA ICONE]> in gioco.\n" +
+                    "<Scorciatoia> per la stessa azione del pulsante <[MOSTRA TUTTO]> in gioco.\n" +
                     "Mostra o nasconde subito tutte le icone dei problemi.\n" +
                     "**Solo modalità CITTÀ.**"
                 },
@@ -93,13 +95,13 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "Pannello principale: apri chiuso a 1 riga" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "Se attivo [ ✓ ], City Watchdog apre prima solo la riga di pulsanti.\n" +
-                    "Usa la freccia del titolo o il pulsante [0/62] per aprire il pannello completo."
+                    "Usa la freccia del titolo o il contatore per aprire il pannello completo."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "Disattiva suggerimenti City Watchdog" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.DisableCwdTooltips)),
                     "Nasconde la maggior parte dei suggerimenti del pannello principale City Watchdog.\n" +
-                    "Riattivali qui o clicca l’icona zampa nella barra del titolo.\n" +
+                    "<Si consiglia di lasciare questa opzione disattivata>.\n" +
                     "Vale solo per City Watchdog. Utile se preferisci un pannello più pulito con meno suggerimenti."
                 },
 
@@ -196,12 +198,12 @@ namespace CityWatchdog
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudEnabled)),
                     "Mostra un piccolo pannello HUD.\n" +
                     "Usalo come barra rapida senza aprire tutto City Watchdog o riempire la città di icone.\n" +
-                    "Clicca un’icona per saltare al problema. Continua a cliccare per scorrere gli altri punti.\n" +
+                    "Clicca un’icona per saltare al problema. Continua a cliccare per scorrere gli altri punti e tornare al primo.\n" +
                     "**============================**\n" +
                     "Un modo per usarlo:\n" +
                     "1. Disattiva tutte le normali icone notifica nel pannello principale.\n" +
                     "2. Attiva Mini HUD per vedere solo 5 o 10 preferiti.\n" +
-                    "3. Nel pannello completo marca con **Stella blu** gli avvisi da seguire.\n" +
+                    "3. Nel pannello completo marca con **Stella blu** tutti gli avvisi che vuoi seguire.\n" +
                     "4. Mini HUD mostra i 5 o 10 conteggi più alti di quella lista.\n" +
                     ""
                 },

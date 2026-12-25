@@ -7,6 +7,8 @@ import {
   disableAllTooltips$,
   hideDistrictNames$,
   hideDistrictMarkers$,
+  districtNamesMixed$,
+  districtMarkersMixed$,
   hideRoadNames$,
   preset1Saved$,
   preset2Saved$,
@@ -69,6 +71,8 @@ export const NotificationPanelToolbar = ({
   const roadNamesHidden = useValue(hideRoadNames$);
   const districtNamesHidden = useValue(hideDistrictNames$);
   const districtMarkersHidden = useValue(hideDistrictMarkers$);
+  const districtNamesMixed = useValue(districtNamesMixed$);
+  const districtMarkersMixed = useValue(districtMarkersMixed$);
   const roadArrowsShown = useValue(showRoadArrows$);
   const preset1Saved = useValue(preset1Saved$);
   const preset2Saved = useValue(preset2Saved$);
@@ -88,13 +92,17 @@ export const NotificationPanelToolbar = ({
     "Click to show/hide 1-way road arrows on every road.\nThis also hides road names as side effect.\nNormally only visible while a road tool is active.",
   );
 
-  const districtNameTooltip = districtNamesHidden
-    ? localize("DistrictNameToggleOff", "Restore vanilla City and Park District names.")
-    : localize("DistrictNameToggleOn", "Hide City and Park District names.");
+  const districtNameTooltip = districtNamesMixed
+    ? localize("DistrictNameToggleMixed", "Mixed visibility. Show all district names.")
+    : districtNamesHidden
+      ? localize("DistrictNameToggleOff", "Show City and Park District names.")
+      : localize("DistrictNameToggleOn", "Hide City and Park District names.");
 
-  const districtMarkerTooltip = districtMarkersHidden
-    ? localize("DistrictMarkerToggleOff", "Restore City and Park District markers.")
-    : localize("DistrictMarkerToggleOn", "Hide both District and Park Markers.");
+  const districtMarkerTooltip = districtMarkersMixed
+    ? localize("DistrictMarkerToggleMixed", "Mixed visibility. Show all district markers.")
+    : districtMarkersHidden
+      ? localize("DistrictMarkerToggleOff", "Show City and Park District markers.")
+      : localize("DistrictMarkerToggleOn", "Hide both District and Park Markers.");
 
   const savedPresetTooltip = localize(
     "PresetLoadHint",
@@ -121,21 +129,21 @@ export const NotificationPanelToolbar = ({
 
           <CwdTooltip tooltip={districtMarkerTooltip}>
             <PanelButton
-              tone={districtMarkersHidden ? "active" : "default"}
+              tone={districtMarkersMixed ? "partial" : districtMarkersHidden ? "active" : "default"}
               ariaPressed={districtMarkersHidden}
               iconSrc={DistrictMarkerPath}
               iconKind="map"
-              onClick={() => { OnHideDistrictMarkersToggle(!districtMarkersHidden); }}
+              onClick={() => { OnHideDistrictMarkersToggle(!districtMarkersHidden && !districtMarkersMixed); }}
             />
           </CwdTooltip>
 
           <CwdTooltip tooltip={districtNameTooltip}>
             <PanelButton
-              tone={districtNamesHidden ? "active" : "default"}
+              tone={districtNamesMixed ? "partial" : districtNamesHidden ? "active" : "default"}
               ariaPressed={districtNamesHidden}
               iconSrc={districtIconSrc}
               iconKind="map"
-              onClick={() => { OnHideDistrictNamesToggle(!districtNamesHidden); }}
+              onClick={() => { OnHideDistrictNamesToggle(!districtNamesHidden && !districtNamesMixed); }}
             />
           </CwdTooltip>
 

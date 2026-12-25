@@ -35,7 +35,7 @@ namespace CityWatchdog
 
                 // --- Tabs ---
                 { m_Settings.GetOptionTabLocaleID(CwdSettings.kActions), "Chính" },
-                { m_Settings.GetOptionTabLocaleID(CwdSettings.kMiniHudTab), "HUD nhỏ" },
+                { m_Settings.GetOptionTabLocaleID(CwdSettings.kMiniHudTab), "Mini HUD" },
                 { m_Settings.GetOptionTabLocaleID(CwdSettings.kHotkeys), "Phím tắt" },
                 { m_Settings.GetOptionTabLocaleID(CwdSettings.kAbout), "Giới thiệu" },
 
@@ -44,7 +44,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kNotifications), "Bảng thông báo chính" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kHotkeyActions), "Bảng chính và hiển thị" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMoneyViewGroup), "Hiện thông tin xu hướng" },
-                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMiniHudGroup), "Thông báo HUD nhỏ" },
+                { m_Settings.GetOptionGroupLocaleID(CwdSettings.kMiniHudGroup), "Thông báo Mini HUD" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutInfo), "" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutLinks), "" },
                 { m_Settings.GetOptionGroupLocaleID(CwdSettings.kAboutDiagnostics), "CHẨN ĐOÁN" },
@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "Dùng biểu tượng bàn chân góc trên trái hoặc Shift+N để mở bảng chính.\n" +
                     "Kéo bảng bằng thanh tiêu đề. Dùng mũi tên để thu gọn hoặc mở rộng.\n" +
                     "<Thông báo>\n" +
-                    "Dùng Hiện biểu tượng để ẩn/hiện cảnh báo. Cài đặt sẵn 1/2: nhấp để tải; giữ 1 giây để lưu.\n" +
+                    "Dùng Hiện tất cả để hiện hoặc ẩn biểu tượng trên các tòa nhà.\n" +
+                    "Cài đặt sẵn [1] [2] lưu các ô [x] và sao xanh của Mini HUD. Bấm để tải, giữ 1 giây để lưu.\n" +
+                    "Cài đặt sẵn cũ không đổi sao xanh cho đến khi lưu lại.\n" +
                     "<Xu hướng>\n" +
                     "Bật xu hướng Dân số + Tiền và thông tin thêm trong tooltip menu dưới.\n" +
                     "<Editor>\n" +
@@ -75,7 +77,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)), "Bật/tắt biểu tượng thông báo" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)),
-                    "<Phím tắt> cho cùng thao tác với nút <[SHOW ICONS]> trong game.\n" +
+                    "<Phím tắt> cho cùng thao tác với nút <[HIỆN TẤT CẢ]> trong game.\n" +
                     "Hiện hoặc ẩn ngay tất cả biểu tượng vấn đề.\n" +
                     "**Chỉ chế độ THÀNH PHỐ.**"
                 },
@@ -93,13 +95,13 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "Bảng chính: mở thu gọn còn 1 hàng" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "Khi bật [ ✓ ], City Watchdog ban đầu chỉ hiện 1 hàng nút.\n" +
-                    "Dùng mũi tên tiêu đề hoặc nút [0/62] để mở bảng đầy đủ."
+                    "Dùng mũi tên tiêu đề hoặc nút đếm cảnh báo để mở bảng đầy đủ."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "Tắt gợi ý City Watchdog" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.DisableCwdTooltips)),
                     "Ẩn phần lớn gợi ý trong bảng chính City Watchdog.\n" +
-                    "Bật lại tại đây hoặc bấm biểu tượng dấu chân trên thanh tiêu đề.\n" +
+                    "<Nên để tùy chọn này TẮT>.\n" +
                     "Chỉ ảnh hưởng City Watchdog. Hữu ích nếu bạn thích bảng gọn hơn và ít gợi ý."
                 },
 
@@ -148,7 +150,7 @@ namespace CityWatchdog
                     "[ ✓ ] <Khuyên bật>\n" +
                     "Menu dưới: hiện giá trị xu hướng cạnh <mũi tên tiền và dân số>.\n" +
                     "Tính năng nhẹ <chỉ hiển thị> khi rê chuột;\n" +
-                    "giúp bạn đỡ phải mở bảng thông tin của game."
+                    "Tiết kiệm thời gian và có thể nhẹ hơn so với mở bảng thông tin game."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyViewMode)), "Đơn vị hiển thị" },
@@ -192,60 +194,60 @@ namespace CityWatchdog
                 // Mini-HUD tab - Mini HUD Notifications
                 // --------------------------------------------------------------------
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudEnabled)), "Hiện HUD nhỏ" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudEnabled)), "Hiện Mini HUD" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudEnabled)),
-                    "Hiện một bảng HUD nhỏ.\n" +
+                    "Hiện một bảng Mini HUD.\n" +
                     "Dùng như dải cảnh báo nhanh mà không cần mở toàn bộ City Watchdog hay đầy biểu tượng trong thành phố.\n" +
-                    "Nhấp biểu tượng để nhảy đến vấn đề. Nhấp tiếp để chuyển qua các vị trí khác.\n" +
+                    "Bấm biểu tượng để đến vị trí có vấn đề. Bấm tiếp để lần lượt xem các vị trí khác rồi trở lại vị trí đầu.\n" +
                     "**============================**\n" +
                     "Một cách dùng:\n" +
                     "1. Tắt tất cả biểu tượng thông báo thường trong bảng chính.\n" +
-                    "2. Bật HUD nhỏ để chỉ xem 5 hoặc 10 mục yêu thích.\n" +
-                    "3. Trong bảng đầy đủ, đánh **Sao xanh** vào các mục muốn theo dõi.\n" +
-                    "4. HUD nhỏ hiện 5 hoặc 10 giá trị hiện tại cao nhất từ danh sách đó.\n" +
+                    "2. Bật Mini HUD để chỉ xem 5 hoặc 10 mục yêu thích.\n" +
+                    "3. Trong bảng chính, đánh **sao xanh** cho bao nhiêu cảnh báo tùy thích.\n" +
+                    "4. Mini HUD hiện 5 hoặc 10 giá trị hiện tại cao nhất từ danh sách đó.\n" +
                     ""
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ApplyMiniHudRecommendedPreset)), "Nhấp - Bắt đầu nhanh" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ApplyMiniHudRecommendedPreset)),
-                    "Áp dụng <bắt đầu nhanh> cho HUD nhỏ:\n" +
+                    "Áp dụng <bắt đầu nhanh> cho Mini HUD:\n" +
                     "Có **danh sách Sao xanh ban đầu**.\n" +
-                    "Ở chế độ Yêu thích, HUD nhỏ hiện 5 hoặc 10 giá trị hiện tại cao nhất trong danh sách.\n" +
+                    "Ở chế độ Yêu thích, Mini HUD hiện 5 hoặc 10 giá trị hiện tại cao nhất trong danh sách.\n" +
                     "Thêm hoặc bỏ **Sao xanh** trong bảng City Watchdog.\n" +
                     "Thiết lập: Yêu thích, 5 biểu tượng, ngang, kéo được, 100%, bảng tối, ẩn số 0.\n" +
                     "Chạy lại Bắt đầu nhanh bất cứ lúc nào để đặt lại."
                 },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudMode)), "Chế độ HUD nhỏ" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudMode)), "Chế độ Mini HUD" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudMode)),
-                    "Chọn các hàng cảnh báo HUD nhỏ sẽ dùng.\n" +
-                    "**Hoạt động nhiều nhất** hiện các giá trị hiện tại cao nhất.\n" +
+                    "Chọn các hàng cảnh báo Mini HUD sẽ dùng.\n" +
+                    "**Cảnh báo có số lượng cao nhất** hiện các giá trị hiện tại cao nhất.\n" +
                     "**Yêu thích** dùng tất cả hàng có **Sao xanh** trong bảng chính.\n" +
                     "Bạn có thể chọn bao nhiêu mục yêu thích cũng được,\n" +
-                    "nhưng HUD nhỏ chỉ hiện 5 hoặc 10 giá trị cao nhất."
+                    "nhưng Mini HUD chỉ hiện 5 hoặc 10 giá trị cao nhất."
                 },
-                { m_Settings.GetOptionLocaleID("MiniHudModeTopActive"), "Cảnh báo hoạt động nhiều nhất" },
+                { m_Settings.GetOptionLocaleID("MiniHudModeTopActive"), "Cảnh báo có số lượng cao nhất" },
                 { m_Settings.GetOptionLocaleID("MiniHudModeFavorites"), "Yêu thích" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudItemCount)), "Số biểu tượng" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudItemCount)), "Chọn số biểu tượng thông báo HUD nhỏ có thể hiện cùng lúc." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudItemCount)), "Chọn số biểu tượng thông báo Mini HUD có thể hiện cùng lúc." },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudScale)), "Cỡ biểu tượng" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudScale)),
-                    "Chỉnh cỡ biểu tượng và số của HUD nhỏ.\n" +
+                    "Chỉnh cỡ biểu tượng và số của Mini HUD.\n" +
                     "90% = nhỏ gọn. 100% = mặc định.\n" +
                     "Tăng tới 130% để dễ nhìn hơn.\n" +
                     "Giảm về 90% để nhỏ và ít nổi bật."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudOrientation)), "Hướng" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudOrientation)), "Chọn biểu tượng HUD nhỏ xếp theo hàng hay cột." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudOrientation)), "Chọn biểu tượng Mini HUD xếp theo hàng hay cột." },
                 { m_Settings.GetOptionLocaleID("MiniHudOrientationHorizontal"), "Ngang" },
                 { m_Settings.GetOptionLocaleID("MiniHudOrientationVertical"), "Dọc" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudPlacement)), "Vị trí HUD" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudPlacement)),
-                    "Chọn vị trí HUD nhỏ xuất hiện.\n" +
+                    "Chọn vị trí Mini HUD xuất hiện.\n" +
                     "Kéo được cho phép di chuyển tự do trong giao diện thành phố."
                 },
                 { m_Settings.GetOptionLocaleID("MiniHudPlacementTopCenter"), "Giữa phía trên" },
@@ -254,7 +256,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudPanelStyle)), "Kiểu Tối hoặc Kính" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudPanelStyle)),
-                    "Chọn kiểu nền HUD nhỏ.\n" +
+                    "Chọn kiểu nền Mini HUD.\n" +
                     "Kính đi từ trong suốt đến trắng mờ; không tối hơn.\n" +
                     "Dùng bảng Tối nếu muốn kiểu HUD tối hơn."
                 },
@@ -263,14 +265,14 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudPanelOpacity)), "Độ trong suốt bảng Mini" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudPanelOpacity)),
-                    "Chỉnh độ trong suốt HUD nhỏ.\n" +
+                    "Chỉnh độ trong suốt Mini HUD.\n" +
                     "Thấp = trong hơn.\n" +
                     "Cao = đặc hơn.\n" +
                     "Kính sẽ trắng/mờ hơn. Tối sẽ đậm/tối hơn."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudHideZero)), "Ẩn cảnh báo bằng 0" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudHideZero)), "Khi bật [ ✓ ], HUD nhỏ ẩn các hàng thông báo có giá trị 0." },
+                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudHideZero)), "Khi bật [ ✓ ], Mini HUD ẩn các hàng thông báo có giá trị 0." },
 
                 // --------------------------------------------------------------------
                 // About tab

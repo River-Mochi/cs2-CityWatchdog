@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "ใช้ไอคอนอุ้งเท้ามุมซ้ายบน หรือ Shift+N เพื่อเปิดแผงหลัก\n" +
                     "ลากแผงที่แถบชื่อ ใช้ลูกศรเพื่อย่อหรือขยาย\n" +
                     "<การแจ้งเตือน>\n" +
-                    "ใช้ แสดงไอคอน เพื่อซ่อนหรือแสดงการแจ้งเตือน พรีเซ็ต 1 และ 2: คลิกเพื่อโหลด; กดค้าง 1 วินาทีเพื่อบันทึก\n" +
+                    "ใช้ แสดงทั้งหมด เพื่อแสดงหรือซ่อนไอคอนเหนืออาคาร\n" +
+                    "พรีเซ็ต [1] [2] บันทึกช่อง [x] และดาวสีฟ้าของ Mini HUD คลิกเพื่อโหลด กดค้าง 1 วินาทีเพื่อบันทึก\n" +
+                    "พรีเซ็ตเก่าจะไม่เปลี่ยนดาวสีฟ้าจนกว่าจะบันทึกใหม่\n" +
                     "<แนวโน้ม>\n" +
                     "เปิดแนวโน้มประชากร + เงิน และข้อมูลเพิ่มในทูลทิปเมนูด้านล่าง\n" +
                     "<Editor>\n" +
@@ -75,7 +77,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)), "สลับไอคอนการแจ้งเตือน" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)),
-                    "<ปุ่มลัด>สำหรับคำสั่งเดียวกับปุ่ม <[SHOW ICONS]> ในเกม\n" +
+                    "<ปุ่มลัด>สำหรับคำสั่งเดียวกับปุ่ม <[แสดงทั้งหมด]> ในเกม\n" +
                     "แสดงหรือซ่อนไอคอนปัญหาทั้งหมดทันที\n" +
                     "**เฉพาะโหมดเมือง**"
                 },
@@ -93,13 +95,13 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "แผงหลัก: เปิดแบบย่อเหลือ 1 แถว" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "เมื่อเปิด [ ✓ ] City Watchdog จะแสดงแค่ปุ่ม 1 แถวก่อน\n" +
-                    "ใช้ลูกศรบนแถบชื่อหรือปุ่ม [0/62] เพื่อเปิดแผงเต็ม"
+                    "ใช้ลูกศรบนแถบชื่อหรือปุ่มจำนวนการแจ้งเตือนเพื่อเปิดแผงเต็ม"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "ปิดทูลทิป City Watchdog" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.DisableCwdTooltips)),
                     "ซ่อนทูลทิปส่วนใหญ่ในแผงหลักของ City Watchdog\n" +
-                    "เปิดกลับได้ที่นี่ หรือคลิกไอคอนอุ้งเท้าบนแถบชื่อ\n" +
+                    "<แนะนำให้ปิดตัวเลือกนี้ไว้>\n" +
                     "มีผลเฉพาะ City Watchdog เหมาะถ้าชอบแผงที่ดูโล่งและมีทูลทิปน้อยลง"
                 },
 
@@ -148,7 +150,7 @@ namespace CityWatchdog
                     "[ ✓ ] <แนะนำให้เปิด>\n" +
                     "เมนูด้านล่าง: แสดงค่าแนวโน้มข้าง <ลูกศรเงินและประชากร>\n" +
                     "เป็นฟีเจอร์เบาๆ <แสดงผลเท่านั้น> เมื่อเอาเมาส์ชี้\n" +
-                    "ช่วยลดการเปิดหน้าข้อมูลของเกม"
+                    "ประหยัดเวลาและอาจลื่นกว่าการเปิดหน้าข้อมูลของเกม"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyViewMode)), "หน่วยการแสดงผล" },
@@ -196,12 +198,12 @@ namespace CityWatchdog
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudEnabled)),
                     "แสดงแผง HUD ขนาดเล็ก\n" +
                     "ใช้เป็นแถบแจ้งเตือนเร็วๆ โดยไม่ต้องเปิด City Watchdog เต็มหรือมีไอคอนเต็มเมือง\n" +
-                    "คลิกไอคอนเพื่อไปยังจุดปัญหา คลิกซ้ำเพื่อวนดูจุดอื่น\n" +
+                    "คลิกไอคอนเพื่อไปยังจุดปัญหา คลิกซ้ำเพื่อดูจุดถัดไปจนครบแล้ววนกลับจุดแรก\n" +
                     "**============================**\n" +
                     "ตัวอย่างการใช้:\n" +
                     "1. ปิดไอคอนแจ้งเตือนปกติทั้งหมดในแผงหลัก\n" +
                     "2. เปิด มินิ HUD เพื่อดูเฉพาะรายการโปรด 5 หรือ 10 รายการ\n" +
-                    "3. ในแผงเต็ม ทำเครื่องหมาย **ดาวสีน้ำเงิน** ที่ต้องการติดตาม\n" +
+                    "3. ในแผงเต็ม ติด **ดาวสีฟ้า** ให้การแจ้งเตือนได้ตามต้องการ ไม่จำกัดจำนวน\n" +
                     "4. มินิ HUD จะแสดง 5 หรือ 10 ค่าปัจจุบันที่สูงสุดจากรายการนั้น\n" +
                     ""
                 },
@@ -219,12 +221,12 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudMode)), "โหมด มินิ HUD" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudMode)),
                     "เลือกแถวแจ้งเตือนที่ มินิ HUD ใช้\n" +
-                    "**ใช้งานมากสุด** แสดงค่าปัจจุบันที่สูงสุด\n" +
+                    "**แจ้งเตือนที่มีจำนวนสูงสุด** แสดงจำนวนปัจจุบันที่สูงสุด\n" +
                     "**รายการโปรด** ใช้ทุกแถวที่มี **ดาวสีน้ำเงิน** ในแผงหลัก\n" +
                     "เลือกได้กี่รายการก็ได้\n" +
                     "แต่ มินิ HUD จะแสดงแค่ 5 หรือ 10 ค่าสูงสุด"
                 },
-                { m_Settings.GetOptionLocaleID("MiniHudModeTopActive"), "แจ้งเตือนที่ใช้งานมากสุด" },
+                { m_Settings.GetOptionLocaleID("MiniHudModeTopActive"), "แจ้งเตือนที่มีจำนวนสูงสุด" },
                 { m_Settings.GetOptionLocaleID("MiniHudModeFavorites"), "รายการโปรด" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudItemCount)), "จำนวนไอคอน" },

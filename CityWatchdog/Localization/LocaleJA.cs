@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "左上の肉球アイコンか Shift+N でメインパネルを開きます。\n" +
                     "タイトルバーをドラッグして移動。矢印で折りたたみ／展開します。\n" +
                     "<通知>\n" +
-                    "「アイコン表示」で警告を表示／非表示。プリセット1/2はクリックで読込、1秒長押しで保存。\n" +
+                    "「すべて表示」で建物上のアイコンを表示／非表示。\n" +
+                    "プリセット [1] [2] はチェック [x] とミニ HUD の青い星を保存。クリックで読み込み、1秒長押しで保存。\n" +
+                    "旧プリセットは再保存するまで青い星を変更しません。\n" +
                     "<トレンド>\n" +
                     "人口＋資金のトレンドと、下部メニューの追加ツールチップ情報を表示します。\n" +
                     "<エディター>\n" +
@@ -75,7 +77,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)), "通知アイコン切替" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)),
-                    "ゲーム内の <[アイコン表示]> と同じ操作の<ホットキー>です。\n" +
+                    "ゲーム内の <[すべて表示]> と同じ操作の<ホットキー>です。\n" +
                     "問題アイコンをすぐ表示／非表示にします。\n" +
                     "**都市モードのみ。**"
                 },
@@ -93,13 +95,13 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "メインパネル：1行だけで開く" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "有効 [ ✓ ] にすると、City Watchdog は最初にボタン1行だけで開きます。\n" +
-                    "タイトルの矢印か [0/62] ボタンで全体を展開します。"
+                    "タイトルの矢印か通知件数ボタンで全体を展開します。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "City Watchdogのツールチップを無効化" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.DisableCwdTooltips)),
                     "City Watchdogメインパネルのほとんどのツールチップを非表示にします。\n" +
-                    "ここで戻すか、タイトルバーの足あとアイコンをクリックすると再び表示できます。\n" +
+                    "<この設定はオフを推奨>。\n" +
                     "City Watchdogだけに影響します。ツールチップを減らしてすっきり表示したい時に便利です。"
                 },
 
@@ -148,7 +150,7 @@ namespace CityWatchdog
                     "[ ✓ ] <有効推奨>\n" +
                     "下部メニューの<資金と人口の矢印>にトレンド値を表示します。\n" +
                     "軽い<表示だけ>のホバー機能です。\n" +
-                    "ゲームの情報ビューを開く手間を減らせます。"
+                    "ゲームの情報ビューを開く手間を減らし、動作が軽くなる場合もあります。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyViewMode)), "表示単位" },
@@ -196,12 +198,12 @@ namespace CityWatchdog
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudEnabled)),
                     "小さい HUD パネルを表示します。\n" +
                     "フルパネルや大量の街中アイコンを出さずに、必要な警告だけ確認できます。\n" +
-                    "アイコンをクリックすると問題地点へ移動。続けてクリックすると他の地点を順番に表示します。\n" +
+                    "アイコンをクリックすると問題地点へ移動。続けてクリックすると他の地点を順番に表示し、最初の地点に戻ります。\n" +
                     "**============================**\n" +
                     "使い方の例：\n" +
                     "1. メインパネルで通常の通知アイコンを全部オフ。\n" +
                     "2. ミニ HUD を有効にしてお気に入り5件または10件だけ表示。\n" +
-                    "3. フルパネルで追いたい項目に **青い星** を付ける。\n" +
+                    "3. フルパネルで追いたい項目に好きなだけ **青い星** を付ける。\n" +
                     "4. ミニ HUD はその中から現在値が高い5件または10件を表示。\n" +
                     ""
                 },

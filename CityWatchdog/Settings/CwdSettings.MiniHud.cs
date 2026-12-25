@@ -110,7 +110,14 @@ namespace CityWatchdog
                 uiSystem?.UpdateMiniHudPanelStyleBinding(MiniHudPanelStyle);
                 uiSystem?.UpdateMiniHudPanelOpacityBinding(MiniHudPanelOpacity);
                 uiSystem?.UpdateMiniHudPositionBindings();
-                uiSystem?.UpdateMiniHudFavoritesBinding();
+                if (uiSystem != null)
+                {
+                    uiSystem.UpdateMiniHudFavoritesBinding();
+                }
+                else
+                {
+                    ClearActivePresetIfFavoritesChanged();
+                }
 
                 try
                 {

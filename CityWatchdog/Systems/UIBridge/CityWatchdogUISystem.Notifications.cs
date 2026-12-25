@@ -585,21 +585,30 @@ namespace CityWatchdog.Systems
             m_ParkLowMaintenanceNotificationBinding.Update(enabled);
         }
 
-        // Holding 1 or 2 saves the current checkbox layout into that slot.
+        // Holding 1 or 2 saves the current checkbox layout and Blue Star favorites.
         private void SavePreset(int slot)
         {
-            CwdSettings.NotificationSetting live = CwdSettings.Instance.Notification;
+            CwdSettings settings = CwdSettings.Instance;
+            CwdSettings.NotificationSetting live = settings.Notification;
 
             if (slot == 1)
             {
-                CwdSettings.Instance.Preset1.CopyFrom(live);
-                CwdSettings.Instance.Preset1Saved = true;
+                settings.Preset1.CopyFrom(live);
+                settings.Preset1FavoriteMaskLow = settings.MiniHudFavoriteMaskLow;
+                settings.Preset1FavoriteMaskHigh = settings.MiniHudFavoriteMaskHigh;
+                settings.Preset1FavoriteMaskExtra = settings.MiniHudFavoriteMaskExtra;
+                settings.Preset1FavoritesSaved = true;
+                settings.Preset1Saved = true;
                 m_Preset1SavedBinding.Update(true);
             }
             else if (slot == 2)
             {
-                CwdSettings.Instance.Preset2.CopyFrom(live);
-                CwdSettings.Instance.Preset2Saved = true;
+                settings.Preset2.CopyFrom(live);
+                settings.Preset2FavoriteMaskLow = settings.MiniHudFavoriteMaskLow;
+                settings.Preset2FavoriteMaskHigh = settings.MiniHudFavoriteMaskHigh;
+                settings.Preset2FavoriteMaskExtra = settings.MiniHudFavoriteMaskExtra;
+                settings.Preset2FavoritesSaved = true;
+                settings.Preset2Saved = true;
                 m_Preset2SavedBinding.Update(true);
             }
             else
@@ -611,38 +620,61 @@ namespace CityWatchdog.Systems
             TrySavePresetSettings("preset-save");
         }
 
-        // Clicking a saved slot restores its checkbox layout.
-        // Unsaved slots do nothing, so they cannot replace the live layout with defaults.
+        // Clicking a saved slot restores its checkbox layout and, if saved, favorites.
+        // Unsaved slots do nothing; legacy slots leave current Blue Stars untouched.
         private void LoadPreset(int slot)
         {
+            CwdSettings settings = CwdSettings.Instance;
             CwdSettings.NotificationSetting source;
+            bool restoreFavorites;
 
             if (slot == 1)
             {
-                if (!CwdSettings.Instance.Preset1Saved)
+                if (!settings.Preset1Saved)
                 {
                     return;
                 }
-                source = CwdSettings.Instance.Preset1;
+
+                source = settings.Preset1;
+                restoreFavorites = settings.Preset1FavoritesSaved;
+                if (restoreFavorites)
+                {
+                    settings.MiniHudFavoriteMaskLow = settings.Preset1FavoriteMaskLow;
+                    settings.MiniHudFavoriteMaskHigh = settings.Preset1FavoriteMaskHigh;
+                    settings.MiniHudFavoriteMaskExtra = settings.Preset1FavoriteMaskExtra;
+                }
             }
             else if (slot == 2)
             {
-                if (!CwdSettings.Instance.Preset2Saved)
+                if (!settings.Preset2Saved)
                 {
                     return;
                 }
-                source = CwdSettings.Instance.Preset2;
+
+                source = settings.Preset2;
+                restoreFavorites = settings.Preset2FavoritesSaved;
+                if (restoreFavorites)
+                {
+                    settings.MiniHudFavoriteMaskLow = settings.Preset2FavoriteMaskLow;
+                    settings.MiniHudFavoriteMaskHigh = settings.Preset2FavoriteMaskHigh;
+                    settings.MiniHudFavoriteMaskExtra = settings.Preset2FavoriteMaskExtra;
+                }
             }
             else
             {
                 return;
             }
 
-            // Apply the saved layout in one pass, then refresh every panel checkbox.
-            CwdSettings.Instance.Notification.CopyFrom(source);
+            // Apply the saved layout in one pass, then refresh the panel and Mini HUD.
+            settings.Notification.CopyFrom(source);
             m_AlertIconSystem.ApplyNotificationSettings();
             PushNotificationBindingsFromSettings();
             SetActivePreset(slot);
+            if (restoreFavorites)
+            {
+                UpdateMiniHudFavoritesBinding();
+            }
+
             TrySavePresetSettings("preset-load");
         }
 

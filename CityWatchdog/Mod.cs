@@ -25,6 +25,7 @@ namespace CityWatchdog
     using Game;
     using Game.Modding;
     using Game.SceneFlow;
+    using Unity.Entities;
 
     public sealed class Mod : IMod
     {
@@ -154,7 +155,7 @@ namespace CityWatchdog
                 updateSystem.UpdateAt<EditorQuickControlsUISystem>(SystemUpdatePhase.UIUpdate);
                 updateSystem.UpdateAt<TooltipControlSystem>(SystemUpdatePhase.UIUpdate);
                 updateSystem.UpdateAt<RoadNameControlSystem>(SystemUpdatePhase.UIUpdate);
-                updateSystem.UpdateAt<DistrictNameControlSystem>(SystemUpdatePhase.Rendering);
+                updateSystem.UpdateAt<DistrictNameControlSystem>(SystemUpdatePhase.UIUpdate);
                 updateSystem.UpdateAt<DistrictMarkerControlSystem>(SystemUpdatePhase.UIUpdate);
                 updateSystem.UpdateAt<RoadArrowControlSystem>(SystemUpdatePhase.UIUpdate);
                 updateSystem.UpdateAt<InterfaceScaleControlSystem>(SystemUpdatePhase.UIUpdate);
@@ -171,6 +172,27 @@ namespace CityWatchdog
 
         public void OnDispose()
         {
+            try
+            {
+                DistrictNameControlSystem? visibility = World.DefaultGameObjectInjectionWorld?
+                    .GetExistingSystemManaged<DistrictNameControlSystem>();
+                if (visibility != null)
+                {
+                    visibility.StopVisibility();
+                }
+
+                DistrictMarkerControlSystem? markers = World.DefaultGameObjectInjectionWorld?
+                    .GetExistingSystemManaged<DistrictMarkerControlSystem>();
+                if (markers != null)
+                {
+                    markers.Enabled = false;
+                    markers.RestoreMarkers();
+                }
+            }
+            catch (Exception ex)
+            {
+                LogUtils.WarnOnce("district-marker-dispose", () => $"District marker cleanup failed: {ex.Message}", ex);
+            }
             Settings?.UnregisterInOptionsUI();
             Settings = null;
         }

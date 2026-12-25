@@ -61,7 +61,9 @@ namespace CityWatchdog
                     "Sol üstteki pati simgesine tıkla veya Shift+N ile ana paneli aç.\n" +
                     "Paneli başlık çubuğundan sürükle. Okla daralt veya genişlet.\n" +
                     "<Bildirimler>\n" +
-                    "Simgeleri Göster ile uyarıları gizle/göster. Önayar 1/2: yüklemek için tıkla; kaydetmek için 1 saniye basılı tut.\n" +
+                    "Tümünü Göster ile binaların üzerindeki simgeleri göster/gizle.\n" +
+                    "Önayarlar [1] [2], [x] onay kutularını ve Mini HUD mavi yıldızlarını kaydeder. Yüklemek için tıkla, kaydetmek için 1 saniye basılı tut.\n" +
+                    "Eski önayarlar yeniden kaydedilene kadar mavi yıldızları değiştirmez.\n" +
                     "<Trendler>\n" +
                     "Nüfus + Para trendlerini ve alt menü araç ipuçlarındaki ekstra bilgileri aç.\n" +
                     "<Editör>\n" +
@@ -75,7 +77,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)), "Bildirim simgelerini aç/kapat" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)),
-                    "Oyundaki <[SİMGELERİ GÖSTER]> düğmesiyle aynı işlev için <kısayol>.\n" +
+                    "Oyundaki <[TÜMÜNÜ GÖSTER]> düğmesiyle aynı işlev için <kısayol>.\n" +
                     "Tüm sorun simgelerini anında gösterir veya gizler.\n" +
                     "**Yalnızca ŞEHİR modu.**"
                 },
@@ -93,13 +95,13 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "Ana panel: 1 satıra daraltılmış aç" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "Açıkken [ ✓ ], City Watchdog önce yalnızca 1 satır düğme gösterir.\n" +
-                    "Tam paneli açmak için başlık oku veya [0/62] düğmesini kullan."
+                    "Tam paneli açmak için başlık okunu veya uyarı sayacı düğmesini kullan."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "City Watchdog ipuçlarını kapat" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.DisableCwdTooltips)),
                     "City Watchdog ana panelindeki çoğu ipucunu gizler.\n" +
-                    "Buradan tekrar açabilir veya başlık çubuğundaki pati simgesine tıklayabilirsin.\n" +
+                    "<Bu seçeneği kapalı tutman önerilir>.\n" +
                     "Yalnızca City Watchdog'u etkiler. Daha sade ve daha az ipuçlu bir panel isteyenler için kullanışlıdır."
                 },
 
@@ -148,7 +150,7 @@ namespace CityWatchdog
                     "[ ✓ ] <Açılması önerilir>\n" +
                     "Alt menüde <para ve nüfus oklarının> yanında trend değerlerini gösterir.\n" +
                     "Hafif bir <yalnızca gösterim> özelliğidir.\n" +
-                    "Oyunun bilgi görünümünü açma ihtiyacını azaltır."
+                    "Oyunun bilgi ekranını açmaya göre zaman kazandırır ve daha hafif çalışabilir."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyViewMode)), "Görünüm sıklığı" },
@@ -196,12 +198,12 @@ namespace CityWatchdog
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudEnabled)),
                     "Küçük bir HUD paneli gösterir.\n" +
                     "Tam City Watchdog panelini açmadan veya şehri simgeyle doldurmadan hızlı uyarı şeridi olarak kullan.\n" +
-                    "Bir simgeye tıklayınca soruna gider. Tekrar tıklayarak diğer noktaları dolaş.\n" +
+                    "Simgeye tıklayarak sorun konumuna git. Tekrar tıklayarak diğer konumları dolaş ve ilkine dön.\n" +
                     "**============================**\n" +
                     "Bir kullanım örneği:\n" +
                     "1. Ana panelden normal bildirim simgelerini kapat.\n" +
                     "2. Mini HUD'ı açıp yalnızca 5 veya 10 favoriyi göster.\n" +
-                    "3. Tam panelde takip etmek istediğin satırlara **Mavi Yıldız** koy.\n" +
+                    "3. Tam panelde istediğin kadar uyarıyı **mavi yıldız** ile işaretle.\n" +
                     "4. Mini HUD bu listeden en yüksek 5 veya 10 güncel değeri gösterir.\n" +
                     ""
                 },
@@ -269,7 +271,7 @@ namespace CityWatchdog
                     "Cam daha beyaz/bulutlu olur. Koyu panel daha koyu ve dolu olur."
                 },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudHideZero)), "Sıfır uyarıları gizle" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudHideZero)), "Sıfır sayımlı uyarıları gizle" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudHideZero)), "Açıkken [ ✓ ], Mini HUD değeri 0 olan bildirim satırlarını gizler." },
 
                 // --------------------------------------------------------------------

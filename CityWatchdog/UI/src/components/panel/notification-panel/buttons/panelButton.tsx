@@ -97,12 +97,13 @@ export const PanelButton = ({
     if (kind === "icon") {
         return (
             <Button
-                className={classNames(styles.iconButton, toneClass(tone))}
+                className={classNames(styles.iconButton, tone === "partial" ? styles.iconButtonPartial : toneClass(tone))}
                 variant="icon"
                 onSelect={onClick}
                 focusKey={VanillaComponentResolver.instance.FOCUS_DISABLED}
             >
                 {icon}
+                {tone === "partial" && <div className={styles.mixedIndicator} aria-hidden="true" />}
                 {children}
             </Button>
         );
