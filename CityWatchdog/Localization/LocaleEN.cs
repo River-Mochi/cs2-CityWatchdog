@@ -94,8 +94,8 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "Always open big panel collapsed" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
-                    "When enabled [ ✓ ], always opens the city big CWD panel minimized to only 1-row of buttons.\n" +
-                    "Use the title-bar arrow or click the button looks like [0/62] to expand and show the full panel."
+                    "When enabled [ ✓ ], the main city panel opens collapsed to one row of buttons.\n" +
+                    "Use the title-bar arrow or alert-count button to expand the full panel."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "Disable City Watchdog tooltips" },

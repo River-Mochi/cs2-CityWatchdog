@@ -95,7 +95,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "メインパネル：1行だけで開く" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "有効 [ ✓ ] にすると、City Watchdog は最初にボタン1行だけで開きます。\n" +
-                    "タイトルの矢印か [0/62] ボタンで全体を展開します。"
+                    "タイトルの矢印か通知件数ボタンで全体を展開します。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "City Watchdogのツールチップを無効化" },

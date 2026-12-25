@@ -95,7 +95,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "메인 패널: 1줄로 접힌 상태로 열기" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "활성화 [ ✓ ]하면 City Watchdog이 처음에 버튼 1줄만 표시합니다.\n" +
-                    "제목 화살표 또는 [0/62] 버튼으로 전체 패널을 펼칩니다."
+                    "제목 화살표 또는 알림 개수 버튼으로 전체 패널을 펼칩니다."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "City Watchdog 툴팁 끄기" },

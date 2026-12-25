@@ -77,7 +77,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)), "切換通知圖示" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)),
-                    "與遊戲內 <[顯示圖示]> 按鈕相同操作的<快捷鍵>。\n" +
+                    "與遊戲內 <[全部顯示]> 按鈕相同操作的<快捷鍵>。\n" +
                     "立即顯示或隱藏所有問題圖示。\n" +
                     "**僅城市模式。**"
                 },
@@ -95,13 +95,13 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "主面板：預設只展開 1 列" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "啟用 [ ✓ ] 後，City Watchdog 一開始只顯示 1 列按鈕。\n" +
-                    "用標題列箭頭或 [0/62] 按鈕展開完整面板。"
+                    "點擊標題列箭頭或警報計數按鈕展開完整面板。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "關閉 City Watchdog 提示" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.DisableCwdTooltips)),
                     "隱藏 City Watchdog 主面板的大部分提示。\n" +
-                    "可在這裡重新開啟，或點擊標題列的爪印圖示恢復。\n" +
+                    "<建議保持關閉>。\n" +
                     "只影響 City Watchdog。適合喜歡更簡潔、提示更少的面板。"
                 },
 
@@ -150,7 +150,7 @@ namespace CityWatchdog
                     "[ ✓ ] <建議開啟>\n" +
                     "底部選單：在<金錢和人口箭頭>旁顯示趨勢值。\n" +
                     "這是輕量的<只顯示>懸停功能；\n" +
-                    "可減少打開遊戲資訊檢視的次數。"
+                    "省去開啟遊戲資訊檢視的操作，更方便，也可能更流暢。"
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MoneyViewMode)), "顯示頻率" },
@@ -198,12 +198,12 @@ namespace CityWatchdog
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudEnabled)),
                     "顯示一個小型 HUD 面板。\n" +
                     "不用打開完整 City Watchdog，也不用讓城市裡滿是圖示，就能快速看警報。\n" +
-                    "點擊圖示跳到問題位置。繼續點擊可輪換其他位置。\n" +
+                    "點擊圖示定位問題；連續點擊可依序查看其他位置，再回到第一個。\n" +
                     "**============================**\n" +
                     "一種用法：\n" +
                     "1. 在主面板關閉所有一般通知圖示。\n" +
                     "2. 開啟 迷你 HUD，只看 5 或 10 個收藏。\n" +
-                    "3. 在完整面板給想追蹤的項目加 **藍色星號**。\n" +
+                    "3. 在完整面板中為任意數量的警報加上 **藍星**。\n" +
                     "4. 迷你 HUD 會顯示這份清單裡目前數值最高的 5 或 10 項。\n" +
                     ""
                 },
@@ -211,9 +211,9 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ApplyMiniHudRecommendedPreset)), "點擊 - 快速開始" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ApplyMiniHudRecommendedPreset)),
                     "為 迷你 HUD 套用<快速開始>：\n" +
-                    "包含一組**藍色星號初始收藏**。\n" +
+                    "包含一組**藍星初始收藏**。\n" +
                     "收藏模式會顯示清單中目前數值最高的 5 或 10 項。\n" +
-                    "可在 City Watchdog 面板新增或移除**藍色星號**。\n" +
+                    "可在 City Watchdog 面板新增或移除**藍星**。\n" +
                     "設定為：收藏、5 個圖示、橫向、可拖曳、100%、深色面板、隱藏 0。\n" +
                     "需要時再次執行即可重設。"
                 },
@@ -221,12 +221,12 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudMode)), "迷你 HUD 模式" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudMode)),
                     "選擇 迷你 HUD 使用哪些通知列。\n" +
-                    "**最活躍警報**顯示目前數值最高的項目。\n" +
-                    "**收藏**使用主面板裡所有帶**藍色星號**的列。\n" +
+                    "**警報數量最多**顯示目前數值最高的項目。\n" +
+                    "**收藏**使用主面板裡所有帶**藍星**的列。\n" +
                     "收藏數量不限，\n" +
                     "但 迷你 HUD 只顯示最高的 5 或 10 項。"
                 },
-                { m_Settings.GetOptionLocaleID("MiniHudModeTopActive"), "最活躍警報" },
+                { m_Settings.GetOptionLocaleID("MiniHudModeTopActive"), "警報數量最多" },
                 { m_Settings.GetOptionLocaleID("MiniHudModeFavorites"), "收藏" },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudItemCount)), "圖示數量" },
@@ -263,7 +263,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLocaleID("MiniHudPanelStyleDark"), "深色面板" },
                 { m_Settings.GetOptionLocaleID("MiniHudPanelStyleGlass"), "玻璃面板" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudPanelOpacity)), "Mini 面板透明度" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudPanelOpacity)), "迷你 HUD 不透明度" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudPanelOpacity)),
                     "調整 迷你 HUD 透明度。\n" +
                     "數值低 = 更透明。\n" +
@@ -271,7 +271,7 @@ namespace CityWatchdog
                     "玻璃會更白/更霧；深色面板會更暗、更實。"
                 },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudHideZero)), "隱藏 0 警報" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudHideZero)), "隱藏零計數警報" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudHideZero)), "啟用 [ ✓ ] 後，迷你 HUD 會隱藏計數為 0 的通知列。" },
 
                 // --------------------------------------------------------------------

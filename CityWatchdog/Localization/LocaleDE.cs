@@ -95,7 +95,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "Hauptfenster: nur 1 Zeile eingeklappt öffnen" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "Wenn aktiv [ ✓ ], öffnet City Watchdog zuerst nur die 1-zeilige Buttonleiste.\n" +
-                    "Mit dem Titelleisten-Pfeil oder dem [0/62]-Button das volle Fenster öffnen."
+                    "Mit dem Titelpfeil oder dem Zähler das volle Fenster öffnen."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "City-Watchdog-Tooltips deaktivieren" },
@@ -198,7 +198,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudEnabled)),
                     "Zeigt ein kleines HUD-Fenster.\n" +
                     "Schnelle Warnleiste ohne das volle City-Watchdog-Fenster oder tausende Icons in der Stadt.\n" +
-                    "Icon anklicken: springt zum Problem. Wieder klicken: weitere Treffer durchgehen.\n" +
+                    "Icon anklicken: zum Problem springen. Erneut klicken: weitere Orte durchgehen, dann zurück zum ersten.\n" +
                     "**============================**\n" +
                     "Eine mögliche Nutzung:\n" +
                     "1. Alle normalen Benachrichtigungs-Icons im Hauptfenster deaktivieren.\n" +

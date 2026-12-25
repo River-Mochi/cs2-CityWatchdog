@@ -77,7 +77,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)), "Alternar ícones de notificação" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)),
-                    "<Atalho> para a mesma ação do botão <[MOSTRAR ÍCONES]> no jogo.\n" +
+                    "<Atalho> para a mesma ação do botão <[MOSTRAR TUDO]> no jogo.\n" +
                     "Mostra ou oculta imediatamente todos os ícones de problemas.\n" +
                     "**Só no modo CIDADE.**"
                 },
@@ -95,13 +95,13 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "Painel principal: abrir recolhido a 1 linha" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "Quando ativo [ ✓ ], o City Watchdog abre primeiro só a linha de botões.\n" +
-                    "Usa a seta do título ou o botão [0/62] para abrir o painel completo."
+                    "Usa a seta do título ou o contador para abrir o painel completo."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "Desativar ajudas do City Watchdog" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.DisableCwdTooltips)),
                     "Oculta a maioria das ajudas do painel principal do City Watchdog.\n" +
-                    "Ativa-as novamente aqui ou clica no ícone da pata na barra de título.\n" +
+                    "<Recomendamos deixar esta opção desativada>.\n" +
                     "Só afeta o City Watchdog. É útil se preferires um painel mais limpo e com menos ajudas."
                 },
 
@@ -198,12 +198,12 @@ namespace CityWatchdog
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudEnabled)),
                     "Mostra um pequeno painel HUD.\n" +
                     "Usa como uma faixa rápida de alertas sem abrir todo o City Watchdog nem encher a cidade de ícones.\n" +
-                    "Clica num ícone para ir ao problema. Continua a clicar para percorrer outros locais.\n" +
+                    "Clica num ícone para ir ao problema. Continua a clicar para percorrer os outros locais e voltar ao primeiro.\n" +
                     "**============================**\n" +
                     "Uma forma de usar:\n" +
                     "1. Desativa todos os ícones normais no painel principal.\n" +
                     "2. Ativa o Mini HUD para ver só 5 ou 10 favoritos.\n" +
-                    "3. No painel completo, marca com **Estrela azul** o que queres acompanhar.\n" +
+                    "3. No painel completo, marca com **estrelas azuis** os alertas que quiseres.\n" +
                     "4. O Mini HUD mostra os 5 ou 10 maiores valores atuais dessa lista.\n" +
                     ""
                 },

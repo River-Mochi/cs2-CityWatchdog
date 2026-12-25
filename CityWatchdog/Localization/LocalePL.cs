@@ -77,7 +77,7 @@ namespace CityWatchdog
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)), "Przełącz ikony powiadomień" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleNotificationsKeyboardBinding)),
-                    "<Skrót> do tej samej akcji co przycisk <[POKAŻ IKONY]> w grze.\n" +
+                    "<Skrót> do tej samej akcji co przycisk <[POKAŻ WSZYSTKO]> w grze.\n" +
                     "Natychmiast pokazuje lub ukrywa wszystkie ikony problemów.\n" +
                     "**Tylko tryb MIASTA.**"
                 },
@@ -95,13 +95,13 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "Główny panel: otwieraj zwinięty do 1 wiersza" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "Gdy włączone [ ✓ ], City Watchdog najpierw pokazuje tylko 1 wiersz przycisków.\n" +
-                    "Użyj strzałki tytułu albo przycisku [0/62], aby rozwinąć pełny panel."
+                    "Użyj strzałki na pasku tytułu lub licznika alertów, aby rozwinąć panel."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "Wyłącz podpowiedzi City Watchdog" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.DisableCwdTooltips)),
                     "Ukrywa większość podpowiedzi głównego panelu City Watchdog.\n" +
-                    "Włącz je ponownie tutaj albo kliknij ikonę łapy na pasku tytułu.\n" +
+                    "<Zalecamy pozostawić tę opcję wyłączoną>.\n" +
                     "Dotyczy tylko City Watchdog. Przydatne, jeśli wolisz czystszy panel z mniejszą liczbą podpowiedzi."
                 },
 
@@ -198,12 +198,12 @@ namespace CityWatchdog
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudEnabled)),
                     "Pokazuje mały panel HUD.\n" +
                     "Szybki pasek alertów bez otwierania całego City Watchdog i bez tysięcy ikon w mieście.\n" +
-                    "Kliknij ikonę, aby przejść do problemu. Klikaj dalej, aby przechodzić po kolejnych miejscach.\n" +
+                    "Kliknij ikonę, aby przejść do problemu. Klikaj dalej, aby przejść przez kolejne miejsca i wrócić do pierwszego.\n" +
                     "**============================**\n" +
                     "Przykład użycia:\n" +
                     "1. Wyłącz wszystkie zwykłe ikony powiadomień w głównym panelu.\n" +
                     "2. Włącz Mini HUD i pokazuj tylko 5 lub 10 ulubionych.\n" +
-                    "3. W pełnym panelu oznacz śledzone pozycje **Niebieską gwiazdką**.\n" +
+                    "3. W pełnym panelu oznacz **niebieską gwiazdką** dowolną liczbę alertów.\n" +
                     "4. Mini HUD pokaże 5 lub 10 najwyższych bieżących wartości z tej listy.\n" +
                     ""
                 },
@@ -250,11 +250,11 @@ namespace CityWatchdog
                     "Wybierz, gdzie pojawia się Mini HUD.\n" +
                     "Przeciągany można dowolnie przesuwać w interfejsie miasta."
                 },
-                { m_Settings.GetOptionLocaleID("MiniHudPlacementTopCenter"), "Góra środek" },
-                { m_Settings.GetOptionLocaleID("MiniHudPlacementTopRight"), "Góra prawa" },
+                { m_Settings.GetOptionLocaleID("MiniHudPlacementTopCenter"), "U góry, na środku" },
+                { m_Settings.GetOptionLocaleID("MiniHudPlacementTopRight"), "Prawy górny róg" },
                 { m_Settings.GetOptionLocaleID("MiniHudPlacementDraggable"), "Przeciągany" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudPanelStyle)), "Styl ciemny lub szkło" },
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.MiniHudPanelStyle)), "Ciemny lub szklany" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.MiniHudPanelStyle)),
                     "Wybierz tło Mini HUD.\n" +
                     "Szkło przechodzi od przezroczystego do mlecznobiałego; nie robi się ciemniejsze.\n" +

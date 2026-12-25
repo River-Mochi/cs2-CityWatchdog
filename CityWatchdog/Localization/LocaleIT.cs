@@ -95,7 +95,7 @@ namespace CityWatchdog
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)), "Pannello principale: apri chiuso a 1 riga" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.PanelButtonsOnlyStart)),
                     "Se attivo [ ✓ ], City Watchdog apre prima solo la riga di pulsanti.\n" +
-                    "Usa la freccia del titolo o il pulsante [0/62] per aprire il pannello completo."
+                    "Usa la freccia del titolo o il contatore per aprire il pannello completo."
                 },
 
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.DisableCwdTooltips)), "Disattiva suggerimenti City Watchdog" },
