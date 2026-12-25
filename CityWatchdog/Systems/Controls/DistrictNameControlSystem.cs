@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // Owns both district visibility controls. Vanilla owns the three native modes;
-// CWD only suppresses markers when both names and markers are hidden.
+// CWD keeps hidden markers suppressed across native name visibility transitions.
 namespace CityWatchdog.Systems
 {
     using System;
@@ -164,9 +164,9 @@ namespace CityWatchdog.Systems
             DistrictVisibilityType type = DistrictVisibilityUtils.GetVisibilityType(
                 EntityManager.HasComponent<LeisureDistrict>(selected));
             // A repeated Marker Only click is still explicit intent to show markers.
-            // Clear synchronously, then let the next UI update read the native result.
+            // Clear the intent flag, but let SyncFromNative decide marker suppression
+            // after the vanilla callback has applied the selected mode.
             m_BothHiddenMask &= ~DistrictVisibilityUtils.GetTypeMask(type);
-            m_Markers.SetSuppressedMask(m_BothHiddenMask);
         }
 
         internal void StopVisibility()
@@ -280,12 +280,16 @@ namespace CityWatchdog.Systems
                 mask &= ~kParkMask;
             }
             m_BothHiddenMask = mask;
-            m_Markers.SetSuppressedMask(mask);
-
             bool cityNames = DistrictVisibilityUtils.IsNameVisible(city);
             bool parkNames = DistrictVisibilityUtils.IsNameVisible(park);
             bool cityMarkers = DistrictVisibilityUtils.IsMarkerVisible(city) && (mask & kCityMask) == 0;
             bool parkMarkers = DistrictVisibilityUtils.IsMarkerVisible(park) && (mask & kParkMask) == 0;
+
+            // Native mode changes can reach the marker renderer after the UI update.
+            // Keep suppression unchanged between NameOnly and CWD's both-hidden state
+            // so the old marker cannot flash while names are being shown or hidden.
+            uint suppressed = (cityMarkers ? 0u : kCityMask) | (parkMarkers ? 0u : kParkMask);
+            m_Markers.SetSuppressedMask(suppressed);
 
             // No park districts on the map: their unused setting cannot make the global
             // buttons look mixed. The global buttons still set both types for future parks.
