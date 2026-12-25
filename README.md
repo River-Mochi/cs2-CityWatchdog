@@ -24,10 +24,10 @@ It can hide/show vanilla alert icons, road names, City and Park District names a
 ## District visibility
 
 - Use the separate district name and marker buttons to hide both City and Park District labels or markers globally.
-- A blue button means that City Watchdog is hiding that type of display. Click again to restore the vanilla display preferences.
-- The buttons sync with vanilla district visibility settings. Amber means the two district types differ; click to show both.
+- Blue means both district types are hidden; click to show both.
+- The buttons sync with vanilla and Mochi's Hover Colors. A yellow ring and bottom bar mean mixed visibility; click to show both.
 - Vanilla has no both-hidden mode. CWD hides the remaining markers when both controls are off.
-- Visibility is saved with each city, independently of alert icon presets and Show All / Hide All.
+- Visibility preferences are remembered between game sessions and cities, independently of alert presets and Show All / Hide All.
 
 ## Mini HUD Quick Start
 
@@ -38,14 +38,15 @@ The Mini HUD can show either:
 
 The Quick Start button sets the Mini HUD to:
 - Curated blue-star rows pre-selected.
-- Favorites mode, 5 icons, vertical layout, draggable placement, 100% size, dark panel
+- Favorites mode, 5 icons, horizontal layout, draggable placement, 100% size, dark panel
 - zero-count icons hidden
 
 ## Good to know
 
 - Open the main panel using the top-left Paw icon.
 - Active Alerts lists alerts that had a nonzero count when entering the view; counts continue to update.
-- Presets 1 and 2 save alert checkbox layouts. Blue-star Mini HUD favorites are separate.
+- Presets 1 and 2 save alert checkboxes and Blue Star favorites. Click to load; hold 1 second to save. Re-save older presets to include favorites.
+- Current Blue Stars are automatically saved, even without using a preset.
 - City Watchdog hides or shows icons. It does **not** fix the underlying city problem.
 - Safe to remove; no Harmony patches.
 - The optional **Leveling Building** row is a positive status icon, not a normal problem alert.
@@ -63,6 +64,10 @@ Default hotkeys:
 
 Any Hotkey can be changed in the game Options menu.
 
+## Future plans
+
+- Optional Day/Night title-bar integration with the separate **Day-Night No Flash** mod (planned; not part of this release).
+
 ## Map Editor helpers
 
 The full notification panel stays city-only. In Editor mode, your same **Open/Close panel** hotkey opens a compact **Editor Quick Controls** instead, with:
@@ -72,6 +77,9 @@ The full notification panel stays city-only. In Editor mode, your same **Open/Cl
 - **1-way Arrows** — show/hide directions without opening a road tool
 - **All Game Tooltips** — hide/show hover tooltips
 
+## Supported Languages
+English, French, Spanish, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Portuguese (Portugal), Simplified Chinese, Traditional Chinese, Thai, Vietnamese, Turkish.
+
 ## License and credits
 
 City Watchdog's original source code is licensed under **GPL-3.0-or-later with the Cities: Skylines II Linking Exception**. See [LICENSE](LICENSE) and [LICENSE-EXCEPTION](LICENSE-EXCEPTION).
@@ -79,10 +87,3 @@ City Watchdog's original source code is licensed under **GPL-3.0-or-later with t
 Shared utilities and reusable scripts retain their MIT license; see [LICENSE-MIT](LICENSE-MIT). Third-party materials, game/toolchain declarations and artwork retain their applicable terms. Previously released MIT versions remain under their original license.
 
 Notices inspired by the original City Controller by Mbyron26. See the [Paradox Mods page](https://mods.paradoxplaza.com/mods/144908/Windows) for full credits.
-
-## Future plans
-
-- Optional Day/Night title-bar integration with the separate **Day-Night No Flash** mod (planned; not part of this release).
-
-## Supported Languages
-English, French, Spanish, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Portuguese (Portugal), Simplified Chinese, Traditional Chinese, Thai, Vietnamese, Turkish.
