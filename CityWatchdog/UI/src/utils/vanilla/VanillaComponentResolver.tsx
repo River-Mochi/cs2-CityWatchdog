@@ -4,6 +4,7 @@
 import type { FocusKey, UniqueFocusKey } from "cs2/bindings";
 import type { ModuleRegistry } from "cs2/modding";
 import type { FC } from "react";
+import { warnOnce } from "../../components/shared/safety";
 import { VANILLA_COMPONENT_MODULES, type VanillaComponentModuleName } from "./components";
 import { VANILLA_FOCUS_MODULES, type VanillaFocusModuleName } from "./focus";
 import { VANILLA_THEME_MODULES, type VanillaThemeModuleName } from "./themes";
@@ -71,7 +72,7 @@ export class VanillaComponentResolver {
 
     private resolve<T>(entry: VanillaModuleName, path: string, exportName: string): T {
         const cached = this.cache[entry];
-        if (cached !== undefined) {
+        if (entry in this.cache) {
             return cached as T;
         }
 
@@ -85,6 +86,22 @@ export class VanillaComponentResolver {
         const resolved = (moduleValue as Record<string, unknown>)[exportName] as T;
         this.cache[entry] = resolved;
         return resolved;
+    }
+
+    // Lookup for optional vanilla exports: undefined instead of a throw.
+    public tryGet<T>(path: string, exportName: string): T | undefined {
+        return this.registryData.registry.get(path)?.[exportName] as T | undefined;
+    }
+
+    // Cache the fallback so a renamed export is looked up and reported only once.
+    private optional<T>(entry: VanillaModuleName, resolve: () => T, fallback: T): T {
+        try {
+            return resolve();
+        } catch (error) {
+            warnOnce(`vanilla ${entry}`, error);
+            this.cache[entry] = fallback;
+            return fallback;
+        }
     }
 
     public resolveComponent<T = FC<any>>(entry: VanillaComponentModuleName): T {
@@ -123,7 +140,12 @@ export class VanillaComponentResolver {
     }
 
     public get DescriptionTooltip(): FC<VanillaDescriptionTooltipProps> {
-        return this.resolveComponent("DescriptionTooltip");
+        // Without the vanilla tooltip, keep the wrapped control visible.
+        return this.optional<FC<VanillaDescriptionTooltipProps>>(
+            "DescriptionTooltip",
+            () => this.resolveComponent("DescriptionTooltip"),
+            ({ children }) => <>{children}</>,
+        );
     }
 
     public get ColorField(): FC<VanillaColorFieldProps> {
@@ -271,7 +293,11 @@ export class VanillaComponentResolver {
     }
 
     public get FOCUS_DISABLED(): UniqueFocusKey {
-        return this.resolveFocus("FOCUS_DISABLED");
+        return this.optional<UniqueFocusKey>(
+            "FOCUS_DISABLED",
+            () => this.resolveFocus("FOCUS_DISABLED"),
+            undefined as unknown as UniqueFocusKey,
+        );
     }
 
     public get FOCUS_AUTO(): UniqueFocusKey {
