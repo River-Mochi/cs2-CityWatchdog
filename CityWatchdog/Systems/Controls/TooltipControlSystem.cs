@@ -7,7 +7,7 @@
 // ================= </copyright> ======================
 
 // File: Systems/TooltipControlSystem.cs
-// Purpose: Controls vanilla and CWD tooltip visibility, including the tooltip hotkey.
+// Purpose: Hides the game's cursor/tool tooltips and CWD panel tooltips, including the hotkey.
 
 namespace CityWatchdog.Systems
 {
@@ -31,7 +31,7 @@ namespace CityWatchdog.Systems
         {
             base.OnCreate();
 
-            // Global game-tooltip toggle stays session-only.
+            // Cursor/tool tooltip toggle stays session-only.
             m_DisableAllTooltipsBinding = AddBoolBindingAndTriggerBinding(
                 kDisableAllTooltipsBindingName,
                 false,
@@ -61,11 +61,26 @@ namespace CityWatchdog.Systems
                 return;
             }
 
-            bool desired = m_DisableAllTooltipsBinding.Value;
-            if (m_CachedTooltipUISystem.hideTooltips != desired)
+            // Re-assert only while hiding, so CWD does not override other writers when off.
+            if (m_DisableAllTooltipsBinding.Value && !m_CachedTooltipUISystem.hideTooltips)
             {
-                m_CachedTooltipUISystem.hideTooltips = desired;
+                m_CachedTooltipUISystem.hideTooltips = true;
             }
+        }
+
+        // Give the flag back if CWD set it.
+        internal void RestoreTooltips()
+        {
+            if (m_DisableAllTooltipsBinding?.Value == true && m_CachedTooltipUISystem != null)
+            {
+                m_CachedTooltipUISystem.hideTooltips = false;
+            }
+        }
+
+        protected override void OnDestroy()
+        {
+            RestoreTooltips();
+            base.OnDestroy();
         }
 
         private void OnDisableAllTooltipsToggle(bool value)
