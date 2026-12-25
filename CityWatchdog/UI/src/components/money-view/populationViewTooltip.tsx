@@ -5,8 +5,8 @@ import { bindValue, useValue } from "cs2/api";
 import { infoview, toolbarBottom } from "cs2/bindings";
 import { LocalizedNumber, Unit, useLocalization, type Localization } from "cs2/l10n";
 import { useText } from "../shared/localization";
-import { Children, isValidElement, type CSSProperties, type ReactNode } from "react";
-import { moneyViewMode$, moneyView$, populationTooltipFontScale$ } from "../../bindings/bindings";
+import { type CSSProperties, type ReactNode } from "react";
+import { moneyViewMode$, populationTooltipFontScale$ } from "../../bindings/bindings";
 import styles from "./moneyView.module.scss";
 import {
   getDisplayWholeValue,
@@ -14,7 +14,6 @@ import {
   getSignedAmountTone,
   HOURS_PER_GAME_MONTH,
   MONEY_VIEW_MODE_MONTHLY,
-  POPULATION_ICON,
 } from "./moneyViewShared";
 
 // Vanilla population data only — no CWD sim queries.
@@ -25,7 +24,6 @@ export const PopulationViewTooltipContent = ({ baseContent }: { readonly baseCon
   const localization = useLocalization();
   const text = useText();
 
-  const moneyViewEnabled = useValue(moneyView$);
   const moneyViewMode = useValue(moneyViewMode$);
   const populationTooltipFontScale = useValue(populationTooltipFontScale$);
   const unemployment = getNumericValue(useValue(infoview.unemployment$)); // generated vanilla binding
@@ -45,10 +43,6 @@ export const PopulationViewTooltipContent = ({ baseContent }: { readonly baseCon
   const homelessRate = getNumericValue(useValue(homelessness$));
   const movedIn = getNumericValue(useValue(infoview.movedIn$));
   const movedAway = getNumericValue(useValue(infoview.movedAway$));
-
-  if (!moneyViewEnabled) {
-    return baseContent ? <>{baseContent}</> : null;
-  }
 
   const tooltipStyle = {
     "--populationTooltipValueSize": getTooltipValueSize(populationTooltipFontScale),
@@ -104,24 +98,6 @@ export const PopulationViewTooltipContent = ({ baseContent }: { readonly baseCon
       </div>
     </div>
   );
-};
-
-export const isPopulationTooltip = (props: any): boolean => {
-  return containsIcon(props?.children, POPULATION_ICON);
-};
-
-// Walk vanilla tooltip tree instead of relying on generated CSS names.
-const containsIcon = (node: ReactNode, icon: string): boolean => {
-  if (!isValidElement(node)) {
-    return false;
-  }
-
-  const props = node.props as any;
-  if (props?.icon === icon) {
-    return true;
-  }
-
-  return Children.toArray(props?.children).some((child) => containsIcon(child, icon));
 };
 
 const PopulationTooltipFlow = ({
