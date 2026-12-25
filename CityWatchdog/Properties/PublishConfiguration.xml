@@ -113,20 +113,20 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/city-watchdog.1924169/" />
 <!--Version of the mod-->
-<ModVersion Value="1.5.2" />
+<ModVersion Value="1.5.3" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
 <Dependency Id="" DisplayName="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Improved District and Park District name and marker visibility controls.
-- Visibility now syncs with vanilla panel and Mochi's Hover Colors mod.
-- Yellow indicators show mixed states (if you also have Park Adventures DLC).
-- CWD remembers district visibility settings on reboot.
-- Presets 1 | 2 now save notification checkboxes and Blue Star favorites.
+- Info button now hides cursor and tool tooltips only, reduced complexity.
+- Improved Money Trends and Population tooltip handling.
+- Added safeguards for UI and system initialization.
+- Recent
+- District + Park District show/hide now syncs with vanilla panel and Mochi's Hover Colors mod.
+- Presets 1 | 2 now save Blue Star favorites in addition to notification checkboxes.
 - Hold 1 second to re-save over older presets to also capture the Blue stars.
-- Compatible with Mochi's Hover Colors mod.
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
