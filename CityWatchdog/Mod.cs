@@ -182,21 +182,6 @@ namespace CityWatchdog
         {
             try
             {
-                TooltipControlSystem? tooltips = World.DefaultGameObjectInjectionWorld?
-                    .GetExistingSystemManaged<TooltipControlSystem>();
-                if (tooltips != null)
-                {
-                    tooltips.Enabled = false;
-                    tooltips.RestoreTooltips();
-                }
-            }
-            catch (Exception ex)
-            {
-                LogUtils.WarnOnce("tooltip-dispose", () => $"Tooltip cleanup failed: {ex.Message}", ex);
-            }
-
-            try
-            {
                 DistrictNameControlSystem? visibility = World.DefaultGameObjectInjectionWorld?
                     .GetExistingSystemManaged<DistrictNameControlSystem>();
                 if (visibility != null)

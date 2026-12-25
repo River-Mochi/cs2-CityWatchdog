@@ -113,15 +113,6 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "Nascondi/mostra nomi strade" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "Disattiva tutti i tooltip del gioco" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
-                    "<Scorciatoia> per nascondere o mostrare TUTTI i tooltip al passaggio del mouse del gioco — edifici, cittadini, strumenti e icone del menu in basso.\n" +
-                    "Questa casella [x] è sincronizzata con l’icona [i] nel pannello City Watchdog.\n" +
-                    "Non tocca i tooltip di City Watchdog.\n" +
-                    "**Funziona in EDITOR + CITTÀ.**"
-                },
-                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "Nascondi/mostra tooltip del gioco" },
-
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "Interfaccia di gioco più grande" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "Se attivo [ ✓ ], <tutta l’interfaccia del gioco> diventa più grande — pannelli del gioco e delle mod.\n" +

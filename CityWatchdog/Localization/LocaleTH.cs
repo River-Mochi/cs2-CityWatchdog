@@ -113,15 +113,6 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "ซ่อน/แสดงชื่อถนน" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "ปิดทูลทิปเกมทั้งหมด" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
-                    "<ปุ่มลัด>สำหรับซ่อนหรือแสดงทูลทิปเมื่อเอาเมาส์ชี้ของเกมทั้งหมด — อาคาร ประชาชน เครื่องมือ และไอคอนเมนูด้านล่าง\n" +
-                    "ช่อง [x] นี้ซิงก์กับไอคอน [i] ในแผง City Watchdog\n" +
-                    "ไม่กระทบทูลทิปของ City Watchdog เอง\n" +
-                    "**ใช้ได้ใน EDITOR + เมือง**"
-                },
-                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "ซ่อน/แสดงทูลทิปเกมทั้งหมด" },
-
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "UI เกมใหญ่ขึ้น" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "เมื่อเปิด [ ✓ ] <UI เกมทั้งหมด>จะใหญ่ขึ้น — ทั้งแผงเกมและม็อด\n" +

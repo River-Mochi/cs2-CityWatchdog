@@ -113,15 +113,6 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "Ocultar/mostrar nombres de calles" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "Desactivar todas las ayudas del juego" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
-                    "<Atajo> para ocultar o mostrar TODAS las ayudas al pasar el ratón del juego — edificios, ciudadanos, herramientas e iconos de la barra inferior.\n" +
-                    "Esta casilla [x] está sincronizada con el icono [i] del panel de City Watchdog.\n" +
-                    "No afecta a las ayudas propias de City Watchdog.\n" +
-                    "**Funciona en EDITOR + CIUDAD.**"
-                },
-                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "Ocultar/mostrar ayudas del juego" },
-
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "Interfaz del juego más grande" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "Al activarlo [ ✓ ], <toda la interfaz del juego> se hace más grande — paneles del juego y mods.\n" +

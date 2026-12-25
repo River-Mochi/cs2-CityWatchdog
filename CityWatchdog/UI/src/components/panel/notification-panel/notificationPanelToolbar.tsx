@@ -4,7 +4,6 @@
 import { useValue } from "cs2/api";
 import {
   activePreset$,
-  disableAllTooltips$,
   hideDistrictNames$,
   hideDistrictMarkers$,
   districtNamesMixed$,
@@ -13,7 +12,6 @@ import {
   preset1Saved$,
   preset2Saved$,
   showRoadArrows$,
-  OnDisableAllTooltipsToggle,
   OnHideDistrictNamesToggle,
   OnHideDistrictMarkersToggle,
   OnHideRoadNamesToggle,
@@ -34,7 +32,6 @@ import styles from "./notificationPanel.module.scss";
 import { CwdTooltip } from "./notificationPanelFrame";
 import { allIconSources, setAllNotifications, type Localize } from "./notificationData";
 
-const infoIconSrc = "Media/Game/Icons/AdvisorInfoViewWhite.svg";
 const roadNameOnSrc = RoadNameOnPath;
 const districtIconSrc = "Media/Game/Icons/Districts.svg";
 const roadArrowIconSrc = RoadArrowIconPath;
@@ -67,7 +64,6 @@ export const NotificationPanelToolbar = ({
   onExitToGroupedView: () => void;
   onToggleAllSections: () => void;
 }) => {
-  const allTooltipsDisabled = useValue(disableAllTooltips$);
   const roadNamesHidden = useValue(hideRoadNames$);
   const districtNamesHidden = useValue(hideDistrictNames$);
   const districtMarkersHidden = useValue(hideDistrictMarkers$);
@@ -77,11 +73,6 @@ export const NotificationPanelToolbar = ({
   const preset1Saved = useValue(preset1Saved$);
   const preset2Saved = useValue(preset2Saved$);
   const activePreset = useValue(activePreset$);
-
-  const infoTooltip = localize(
-    "TooltipToggle",
-    "Hide/show cursor and tool tooltips, including placement warnings.\nMenu hover tooltips stay visible.",
-  );
 
   const roadNameTooltip = roadNamesHidden
     ? localize("RoadNameToggleOff", "Click to show road names.\nHotkey: \\")
@@ -117,16 +108,6 @@ export const NotificationPanelToolbar = ({
     <>
       <div className={styles.toolbar}>
         <div className={styles.toolbarLeft}>
-          {/* [i] toggles the game's cursor/tool tooltips only. */}
-          <CwdTooltip tooltip={infoTooltip} alwaysVisible>
-            <PanelButton
-              tone={allTooltipsDisabled ? "danger" : "default"}
-              ariaPressed={allTooltipsDisabled}
-              iconSrc={infoIconSrc}
-              onClick={() => { OnDisableAllTooltipsToggle(!allTooltipsDisabled); }}
-            />
-          </CwdTooltip>
-
           <CwdTooltip tooltip={districtMarkerTooltip}>
             <PanelButton
               tone={districtMarkersMixed ? "partial" : districtMarkersHidden ? "active" : "default"}

@@ -113,15 +113,6 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "道路名を表示／非表示" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "ゲームの全ツールチップを無効化" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
-                    "建物、市民、ツール、下部メニューなど、ゲームのマウスオーバー用ツールチップをすべて表示／非表示にする<ホットキー>です。\n" +
-                    "この [x] は City Watchdog パネルの [i] と同期します。\n" +
-                    "City Watchdog 自体のツールチップには影響しません。\n" +
-                    "**エディター＋都市で使用可。**"
-                },
-                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "ゲームの全ツールチップを表示／非表示" },
-
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "ゲームUIを大きく" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "有効 [ ✓ ] にすると、<ゲーム全体のUI>（ゲーム＋MODパネル）が大きくなります。\n" +
