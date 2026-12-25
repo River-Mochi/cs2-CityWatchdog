@@ -28,12 +28,12 @@ City Watchdog helps you see and manage city info — it does not fix city proble
 
 #### Good to know
 
-*   Open the main panel from the top-left Paw icon.
-*   **Blue Stars** are Mini HUD favorites and are automatically saved.
+* Open the main panel from the top-left Paw icon.
+* Compatible with [Hover Colors](https://mods.paradoxplaza.com/mods/146044/Windows) mod.
+* **Blue Stars** are Mini HUD favorites and are automatically saved.
 *   Safe to remove any time. No Harmony patches.
 *   **Presets 1 | 2** — save notification checkbox layouts and Blue Star favorites. Click to load; hold 1 second to save. Re-save older presets to include Blue Stars.
-*   Milestones and other money-management tools moved to the [Budget + Milestones mod](https://mods.paradoxplaza.com/mods/158395/Windows). Install both if you want the previous combined functionality.
-*   Money and Population Trends remain in City Watchdog.
+*   Trends for Population and Money remain in City Watchdog. Milestones and other money-management tools moved to the [Budget + Milestones mod](https://mods.paradoxplaza.com/mods/158395/Windows). Install both if you want the previous combined functionality.
 
 ### Support and feedback
 
@@ -126,6 +126,7 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 - CWD remembers district visibility settings on reboot.
 - Presets 1 | 2 now save notification checkboxes and Blue Star favorites.
 - Hold 1 second to re-save over older presets to also capture the Blue stars.
+- Compatible with Mochi's Hover Colors mod.
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
