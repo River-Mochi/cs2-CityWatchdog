@@ -120,7 +120,7 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 <Dependency Id="" DisplayName="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Restored the Info button and optional hotkey to hide/show cursor and tool tooltips. Menu hover tooltips stay visible.
+- Restored the Info button and optional hotkey to hide/show mouse and tool tooltips. Menu hover tooltips stay visible.
 - Improved compatibility with other mods.
 - Improved Money Trends and Population tooltip handling.
 - Added safeguards for UI and system initialization.
