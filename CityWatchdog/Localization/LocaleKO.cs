@@ -113,6 +113,15 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "도로 이름 숨기기/표시" },
 
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "도구 툴팁 숨기기" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
+                    "<단축키> — 커서와 도구 툴팁(배치 경고 포함) 표시/숨기기.\n" +
+                    "메뉴 툴팁은 계속 표시됩니다.\n" +
+                    "City Watchdog 패널의 [i] 아이콘과 연동됩니다.\n" +
+                    "**에디터 + 도시에서 작동.**"
+                },
+                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "도구 툴팁 표시/숨기기" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "게임 UI 크게" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "활성화 [ ✓ ]하면 <전체 게임 UI>가 커집니다 — 게임 + 모드 패널.\n" +

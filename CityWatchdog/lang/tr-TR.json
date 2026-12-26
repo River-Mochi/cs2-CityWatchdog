@@ -1,6 +1,7 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Uyarı panelini aç.",
+  "TooltipToggle": "İmleç ve araç ipuçlarını, yerleştirme uyarıları dahil, gizle/göster.\nMenü ipuçları görünür kalır.",
   "TitleBarTooltipPanelOn": "- Görünümü değiştirmek için başlığa veya sıralama simgesine tıkla.\n- Paneli taşımak için başlığı veya alt tutamacı sürükle.\n- Diğer özellikler Seçenekler'de.",
   "TitleBarTooltipPanelOff": "City Watchdog ipuçları KAPALI.\nTekrar açmak için tıkla.",
   "PanelCollapseToggle": "Paneli aç/kapat.\nAktif uyarı listesini yenile.",

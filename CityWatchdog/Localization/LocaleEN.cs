@@ -113,6 +113,15 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "Hide/Show road names" },
 
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "Hide tool tooltips" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
+                    "<Hotkey> to hide or show the game's cursor and tool tooltips, including placement warnings.\n" +
+                    "Menu hover tooltips remain visible.\n" +
+                    "Same as clicking the [i] icon on the City Watchdog panel (both are synced).\n" +
+                    "**Works in EDITOR + CITY mode.**"
+                },
+                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "Hide/Show tool tooltips" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "Bigger Game UI" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "When enabled [ ✓ ], the <whole game UI> is a little larger — game + all panels.\n" +

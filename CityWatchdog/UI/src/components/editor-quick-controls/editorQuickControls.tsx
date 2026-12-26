@@ -6,6 +6,7 @@ import { Tooltip } from "cs2/ui";
 import { playSelectSound } from "../../utils/uiSound";
 import { type ReactElement, type ReactNode } from "react";
 import {
+  disableAllTooltips$,
   disableCwdTooltips$,
   editorQuickControlsEnabled$,
   editorQuickControlsPositionX$,
@@ -13,6 +14,7 @@ import {
   hideRoadNames$,
   interfaceScaleEnabled$,
   mainPanelOpacity$,
+  OnDisableAllTooltipsToggle,
   OnEditorQuickControlsEnabledChanged,
   OnEditorQuickControlsPositionChanged,
   OnHideRoadNamesToggle,
@@ -28,6 +30,8 @@ import RoadNameOnPath from "../../../images/icon-RoadName-max.svg";
 import RoadArrowIconPath from "../../../images/icon-RoadArrows-max.svg";
 import ScalePanelsPath from "../../../images/ScalePanels.svg";
 import ScalePanelsOutlinePath from "../../../images/ScalePanelsOutline.svg";
+
+const infoIconSrc = "Media/Game/Icons/AdvisorInfoViewWhite.svg";
 
 const getPanelOpacityClass = (value: number) => {
   const normalized = Math.round(
@@ -54,6 +58,7 @@ export const EditorQuickControls = () => {
   const savedPositionX = useValue(editorQuickControlsPositionX$);
   const savedPositionY = useValue(editorQuickControlsPositionY$);
   const cwdTooltipsDisabled = useValue(disableCwdTooltips$);
+  const allTooltipsDisabled = useValue(disableAllTooltips$);
   const interfaceScaleEnabled = useValue(interfaceScaleEnabled$);
   const mainPanelOpacity = useValue(mainPanelOpacity$);
   const roadNamesHidden = useValue(hideRoadNames$);
@@ -112,6 +117,19 @@ export const EditorQuickControls = () => {
           className={styles.controls}
           onMouseDown={(event) => event.stopPropagation()}
         >
+          <QuickTooltip
+            disabled={panelDragging}
+            tooltip={allTooltipsDisabled ? "Show cursor and tool tooltips." : "Hide cursor and tool tooltips, including placement warnings."}
+          >
+            <PanelButton
+              tone={allTooltipsDisabled ? "danger" : "default"}
+              ariaPressed={allTooltipsDisabled}
+              iconSrc={infoIconSrc}
+              iconAlt="Show or hide tool tooltips"
+              onClick={() => OnDisableAllTooltipsToggle(!allTooltipsDisabled)}
+            />
+          </QuickTooltip>
+
           <QuickTooltip
             disabled={tooltipsDisabled}
             tooltip={interfaceScaleEnabled

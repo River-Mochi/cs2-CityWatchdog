@@ -1,6 +1,7 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Open Notification alert panel.",
+  "TooltipToggle": "Hide/show cursor and tool tooltips, including placement warnings.\nMenu hover tooltips stay visible.",
   "TitleBarTooltipPanelOn": "- Click the title or sort icon to cycle views.\n- Drag the title or bottom grip to move.\n- More features in Options.",
   "TitleBarTooltipPanelOff": "City Watchdog tooltips are OFF.\nClick to turn them back on.",
   "PanelCollapseToggle": "Expand/collapse panel.\nRefresh active-alert list.",

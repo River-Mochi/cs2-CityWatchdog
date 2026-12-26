@@ -1,6 +1,7 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Mở bảng cảnh báo.",
+  "TooltipToggle": "Ẩn/hiện tooltip con trỏ và công cụ, kể cả cảnh báo khi đặt.\nTooltip menu vẫn hiển thị.",
   "TitleBarTooltipPanelOn": "- Bấm tiêu đề hoặc biểu tượng sắp xếp để đổi chế độ xem.\n- Kéo tiêu đề hoặc tay nắm dưới để di chuyển bảng.\n- Xem thêm tính năng trong Tùy chọn.",
   "TitleBarTooltipPanelOff": "Gợi ý City Watchdog đang TẮT.\nBấm để bật lại.",
   "PanelCollapseToggle": "Mở/thu bảng.\nLàm mới danh sách cảnh báo hiện có.",

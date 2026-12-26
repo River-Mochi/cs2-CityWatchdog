@@ -7,7 +7,7 @@ import { VanillaComponentResolver } from "../../../../utils/vanilla";
 import styles from "./panelButton.module.scss";
 
 export type PanelButtonKind = "icon" | "sort" | "count" | "toggle";
-export type PanelButtonTone = "default" | "active" | "on" | "partial" | "off";
+export type PanelButtonTone = "default" | "active" | "danger" | "on" | "partial" | "off";
 export type PanelButtonIconKind = "default" | "map" | "sort";
 
 interface PanelButtonProps {
@@ -35,6 +35,8 @@ const toneClass = (tone: PanelButtonTone) => {
     switch (tone) {
         case "active":
             return styles.iconButtonActive;
+        case "danger":
+            return styles.iconButtonDanger;
         case "on":
             return styles.toggleAllOn;
         case "partial":

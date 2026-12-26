@@ -1,6 +1,7 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Apri il pannello avvisi.",
+  "TooltipToggle": "Nascondi/mostra tooltip di cursore e strumenti, inclusi gli avvisi di posizionamento.\nI tooltip dei menu restano visibili.",
   "TitleBarTooltipPanelOn": "- Clicca sul titolo o sull’icona di ordinamento per cambiare vista.\n- Trascina il titolo o la maniglia in basso per spostare il pannello.\n- Altre funzioni nelle Opzioni.",
   "TitleBarTooltipPanelOff": "I suggerimenti di City Watchdog sono DISATTIVATI.\nClicca per riattivarli.",
   "PanelCollapseToggle": "Espandi/riduci pannello.\nAggiorna avvisi attivi.",

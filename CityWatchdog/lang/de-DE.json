@@ -1,6 +1,7 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Warnmeldungs-Panel öffnen.",
+  "TooltipToggle": "Mauszeiger- und Tool-Tooltips aus/ein, auch Platzierungswarnungen.\nMenü-Tooltips bleiben sichtbar.",
   "TitleBarTooltipPanelOn": "- Titel oder Sortiersymbol anklicken, um die Ansicht zu wechseln.\n- Titel oder unteren Griff zum Verschieben ziehen.\n- Weitere Funktionen in den Optionen.",
   "TitleBarTooltipPanelOff": "City-Watchdog-Tooltips sind AUS.\nKlicken, um sie wieder einzuschalten.",
   "PanelCollapseToggle": "Panel aus-/einklappen.\nAktive Warnungen aktualisieren.",
