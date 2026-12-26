@@ -20,8 +20,8 @@ namespace CityWatchdog.Systems
     using Game.Common;
     using Game.SceneFlow;
     using Game.Simulation;
-    using Game.UI.InGame;
     using Game.Tools;
+    using Game.UI.InGame;
     using Unity.Entities;
 
     public partial class DistrictNameControlSystem : UISystemBaseExtension
@@ -62,7 +62,7 @@ namespace CityWatchdog.Systems
             // Optional: a failure here must not stop the rest of CWD from loading.
             try
             {
-                TriggerBinding<int> listener = new TriggerBinding<int>("DistrictVisibilitySection", "setVisibilityMode", OnNativeModeSelected);
+                TriggerBinding<int> listener = new("DistrictVisibilitySection", "setVisibilityMode", OnNativeModeSelected);
                 GameManager.instance.userInterface.bindings.AddBinding(listener);
                 m_NativeModeBinding = listener;
             }
