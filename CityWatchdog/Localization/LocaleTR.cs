@@ -113,15 +113,6 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "Yol adlarını gizle/göster" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "Tüm oyun araç ipuçlarını kapat" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
-                    "Binalar, vatandaşlar, araçlar ve alt menü simgeleri dahil oyundaki TÜM fare üstü araç ipuçlarını gizleyip gösteren <kısayol>.\n" +
-                    "Bu [x], City Watchdog panelindeki [i] simgesiyle eşzamanlıdır.\n" +
-                    "City Watchdog'un kendi araç ipuçlarını etkilemez.\n" +
-                    "**EDİTÖR + ŞEHİR modunda çalışır.**"
-                },
-                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "Tüm oyun araç ipuçlarını gizle/göster" },
-
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "Daha büyük oyun arayüzü" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "Açıkken [ ✓ ], <tüm oyun arayüzü> büyür — oyun + mod panelleri.\n" +

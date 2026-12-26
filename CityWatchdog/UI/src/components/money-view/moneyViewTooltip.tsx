@@ -5,12 +5,11 @@ import { useValue } from "cs2/api";
 import { economyBudget, toolbarBottom } from "cs2/bindings";
 import { Unit, useLocalization, type Localization } from "cs2/l10n";
 import { useText } from "../shared/localization";
-import { Children, isValidElement, type CSSProperties, type ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 import {
     moneyTooltipFontScale$,
     moneyTooltipMode$,
     moneyViewMode$,
-    moneyView$,
 } from "../../bindings/bindings";
 import styles from "./moneyView.module.scss";
 import {
@@ -19,7 +18,6 @@ import {
     getNumericValue,
     getSignedAmountTone,
     HOURS_PER_GAME_MONTH,
-    MONEY_ICON,
     MONEY_TOOLTIP_MODE_COMPACT,
     MONEY_TOOLTIP_MODE_MINI,
     MONEY_VIEW_MODE_MONTHLY,
@@ -29,7 +27,6 @@ export const MoneyViewTooltipContent = ({ baseContent }: { readonly baseContent:
     const localization = useLocalization();
     const text = useText();
 
-    const moneyViewEnabled = useValue(moneyView$);
     const moneyViewMode = useValue(moneyViewMode$);
     const moneyTooltipMode = useValue(moneyTooltipMode$);
     const moneyTooltipFontScale = useValue(moneyTooltipFontScale$);
@@ -42,10 +39,6 @@ export const MoneyViewTooltipContent = ({ baseContent }: { readonly baseContent:
     const monthlyNet = monthlyIncome + monthlyExpenses;
     const hourlyIncome = monthlyIncome / HOURS_PER_GAME_MONTH;
     const hourlyExpenses = monthlyExpenses / HOURS_PER_GAME_MONTH;
-
-    if (!moneyViewEnabled) {
-        return <>{baseContent}</>;
-    }
 
     const mini = moneyTooltipMode === MONEY_TOOLTIP_MODE_MINI;
     const selectedUnit = moneyViewMode === MONEY_VIEW_MODE_MONTHLY
@@ -120,24 +113,6 @@ const getTooltipRowsClassName = (mode: number): string => {
     }
 
     return classes.join(" ");
-};
-
-export const isMoneyTooltip = (props: any): boolean => {
-    return Boolean(props?.content) && containsIcon(props?.children, MONEY_ICON);
-};
-
-// Identify the vanilla money tooltip by its icon, not generated CSS names.
-const containsIcon = (node: ReactNode, icon: string): boolean => {
-    if (!isValidElement(node)) {
-        return false;
-    }
-
-    const props = node.props as any;
-    if (props?.icon === icon) {
-        return true;
-    }
-
-    return Children.toArray(props?.children).some((child) => containsIcon(child, icon));
 };
 
 const MoneyViewTooltipGroup = ({

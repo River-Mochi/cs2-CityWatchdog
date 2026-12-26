@@ -67,7 +67,6 @@ namespace CityWatchdog
         public const string ToggleNotificationsAction = nameof(ToggleNotificationsAction);
         public const string ToggleNotificationPanelAction = nameof(ToggleNotificationPanelAction);
         public const string ToggleRoadNamesAction = nameof(ToggleRoadNamesAction);
-        public const string ToggleAllTooltipsAction = nameof(ToggleAllTooltipsAction);
 
         // Group IDs.
         internal const string kNotifications = "Notifications";
@@ -157,10 +156,6 @@ namespace CityWatchdog
         [SettingsUIKeyboardBinding(BindingKeyboard.Backslash, ToggleRoadNamesAction)]
         [SettingsUISection(kHotkeys, kHotkeyActions)]
         public ProxyBinding ToggleRoadNamesKeyboardBinding { get; set; }
-
-        [SettingsUIKeyboardBinding(BindingKeyboard.None, ToggleAllTooltipsAction)]
-        [SettingsUISection(kHotkeys, kHotkeyActions)]
-        public ProxyBinding ToggleAllTooltipsKeyboardBinding { get; set; }
 
         // Persisted across sessions but controlled from the in-game panel/hotkeys.
         [SettingsUIHidden]

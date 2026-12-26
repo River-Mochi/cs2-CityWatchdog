@@ -11,7 +11,6 @@ export const moneyTooltipMode$ = bindValue<number>(mod.id, "MoneyTooltipMode", 0
 
 export const moneyTooltipFontScale$ = bindValue<number>(mod.id, "MoneyTooltipFontScale", 120);
 export const populationTooltipFontScale$ = bindValue<number>(mod.id, "PopulationTooltipFontScale", 120);
-export const disableAllTooltips$ = bindValue<boolean>(mod.id, "DisableAllTooltips", false);
 export const disableCwdTooltips$ = bindValue<boolean>(mod.id, "DisableCwdTooltips", false);
 export const hideRoadNames$ = bindValue<boolean>(mod.id, "HideRoadNames", false);
 export const hideDistrictNames$ = bindValue<boolean>(mod.id, "HideDistrictNames", false);
@@ -131,7 +130,6 @@ export const OnLoadPreset = (slot: number) => trigger(mod.id, "LoadPreset", slot
 export const OnSavePreset = (slot: number) => trigger(mod.id, "SavePreset", slot);
 // Clears the "selected" preset ring once the live layout diverges from a loaded preset (manual checkbox change).
 export const OnClearActivePreset = () => trigger(mod.id, "ClearActivePreset");
-export const OnDisableAllTooltipsToggle = (disable: boolean) => trigger(mod.id, "DisableAllTooltips", disable);
 export const OnDisableCwdTooltipsToggle = (disable: boolean) => trigger(mod.id, "DisableCwdTooltips", disable);
 export const OnHideRoadNamesToggle = (hide: boolean) => trigger(mod.id, "HideRoadNames", hide);
 export const OnHideDistrictNamesToggle = (hide: boolean) => trigger(mod.id, "HideDistrictNames", hide);

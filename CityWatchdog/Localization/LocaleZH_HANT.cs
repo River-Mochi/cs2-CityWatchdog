@@ -113,15 +113,6 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "隱藏/顯示道路名稱" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "關閉所有遊戲提示" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
-                    "隱藏或顯示遊戲中所有滑鼠懸停提示的<快捷鍵>——建築、市民、工具和底部選單圖示等。\n" +
-                    "這個 [x] 與 City Watchdog 面板中的 [i] 圖示同步。\n" +
-                    "不會影響 City Watchdog 自己的提示。\n" +
-                    "**編輯器 + 城市都可用。**"
-                },
-                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "隱藏/顯示所有遊戲提示" },
-
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "放大遊戲介面" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "啟用 [ ✓ ] 後，<整個遊戲介面>都會變大——遊戲和模組面板。\n" +

@@ -1,7 +1,6 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "通知アラートパネルを開く。",
-  "TooltipToggle": "ゲーム内ツールチップをすべて表示/非表示。\nCity Watchdogのツールチップは対象外です。",
   "TitleBarTooltipPanelOn": "- タイトルや並べ替えアイコンをクリックして表示切替。\n- タイトルや下部のグリップをドラッグして移動。\n- その他の機能はオプションにあります。",
   "TitleBarTooltipPanelOff": "City Watchdogのツールチップはオフです。\nクリックするとオンに戻せます。",
   "PanelCollapseToggle": "パネルを展開／折りたたみ。\n発生中の警告一覧を更新。",

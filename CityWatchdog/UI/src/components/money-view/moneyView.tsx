@@ -3,14 +3,25 @@
 
 import { useValue } from "cs2/api";
 import type { ModuleRegistryExtend } from "cs2/modding";
-import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
-import { disableAllTooltips$ } from "../../bindings/bindings";
-import { MoneyViewTooltipContent, isMoneyTooltip } from "./moneyViewTooltip";
-import { PopulationViewTooltipContent, isPopulationTooltip } from "./populationViewTooltip";
+import { cloneElement, isValidElement, useState, type ReactElement, type ReactNode } from "react";
+import { moneyView$ } from "../../bindings/bindings";
+import { VanillaComponentResolver } from "../../utils/vanilla";
+import { CwdErrorBoundary, warnOnce } from "../shared/safety";
+import { MoneyViewTooltipContent } from "./moneyViewTooltip";
+import { PopulationViewTooltipContent } from "./populationViewTooltip";
 import { ToolbarMoneyDelta, ToolbarPopulationDelta } from "./toolbarTrendAmount";
 import { MONEY_ICON, POPULATION_ICON } from "./moneyViewShared";
 
+const LOC_MODULE = "game-ui/common/localization/loc.generated.ts";
+
 export const StatFieldMoneyViewExtension: ModuleRegistryExtend = (Component: any) => {
+    // The result is called directly so the trend can be appended. That only works for a plain
+    // function; leave a memo/class replacement from another mod untouched.
+    if (typeof Component !== "function" || Component.prototype?.isReactComponent) {
+        warnOnce("toolbar trend (StatFieldTrend is not a function component)");
+        return Component;
+    }
+
     return (props: any) => {
         const result = Component(props);
         const moneyViewText = getMoneyViewText(props);
@@ -24,72 +35,69 @@ export const StatFieldMoneyViewExtension: ModuleRegistryExtend = (Component: any
     };
 };
 
-// MoneyField is already captured by the vanilla toolbar before this mod can reliably wrap it.
-// Hook the shared DescriptionTooltip instead. Filter for our money/population case first; for
-// every other DescriptionTooltip in the game (top-bar City Name, button hovers, etc.), defer to
-// the Info-button gate so the popup is suppressed when global toggle is on.
-//
-// Money/population popups are controlled exclusively by Setting.MoneyView in the Options UI,
-// NOT by the in-game Info button or the title-bar CWD-icon panel-tooltip toggle.
+// Only the two toolbar tooltips are enhanced; every other DescriptionTooltip passes through.
 export const DescriptionTooltipMoneyViewExtension: ModuleRegistryExtend = (Component: any) => {
     return (props: any) => {
-        if (isMoneyTooltip(props)) {
-            return <Component {...props} title={null} description={null} content={<MoneyViewTooltipContent baseContent={props.content} />} />;
-        }
-
-        if (isPopulationTooltip(props)) {
-            return <Component {...props} title={null} description={null} content={<PopulationViewTooltipContent baseContent={props.content} />} />;
-        }
-
-        return <DescriptionTooltipGate Component={Component} originalProps={props} />;
+        const kind = getToolbarTooltipKind(props);
+        return kind
+            ? <ToolbarTooltip Component={Component} originalProps={props} kind={kind} />
+            : <Component {...props} />;
     };
 };
 
-// Inner React component so useValue stays reactive: toggling the Info button immediately
-// re-renders this gate. When global toggle is on we render only the children (the host button /
-// label stays visible) — no balloon popup. Returning null would strip the host too.
-const DescriptionTooltipGate = ({
+type ToolbarTooltipKind = "money" | "population";
+
+// Match the vanilla title component, not an icon that other tooltips may also use.
+const getToolbarTooltipKind = (props: any): ToolbarTooltipKind | null => {
+    const titleType = props?.title?.type;
+    if (!titleType) {
+        return null;
+    }
+
+    const main = VanillaComponentResolver.instance.tryGet<any>(LOC_MODULE, "Loc")?.Main;
+    if (!main?.TOOLTIP_TITLE_MONEY || !main?.TOOLTIP_TITLE_POPULATION) {
+        warnOnce("toolbar tooltips (vanilla titles not found)");
+        return null;
+    }
+
+    if (titleType === main.TOOLTIP_TITLE_MONEY) {
+        return "money";
+    }
+
+    return titleType === main.TOOLTIP_TITLE_POPULATION ? "population" : null;
+};
+
+// Money View is controlled only by the Options UI. When off, vanilla props are untouched.
+const ToolbarTooltip = ({
     Component,
     originalProps,
+    kind,
 }: {
     Component: any;
     originalProps: any;
+    kind: ToolbarTooltipKind;
 }) => {
-    const allTooltipsDisabled = useValue(disableAllTooltips$);
-    if (allTooltipsDisabled) {
-        return <>{originalProps.children}</>;
-    }
-    return <Component {...originalProps} />;
-};
+    const enabled = useValue(moneyView$);
+    // A failed CWD content render restores the whole vanilla tooltip, title and description included.
+    const [failed, setFailed] = useState(false);
 
-// Extends the base Tooltip component — the simple hover wrapper used by bottom menu icons,
-// advisor buttons, and most game UI besides DescriptionTooltip. When the global tooltip
-// toggle is on, pass disabled={true} so the popup is suppressed but children still render.
-//
-// Tooltips marked with `cwdBypass` (the mod's own panel tooltips) opt out of this gate so
-// the Info button only mutes vanilla game tooltips. They're controlled by the CWD title-bar
-// icon (disableCwdTooltips$) inside CwdTooltip itself.
-export const TooltipGateExtension: ModuleRegistryExtend = (Component: any) => {
-    return (props: any) => {
-        if (props.cwdBypass === true) {
-            return <Component {...props} />;
-        }
-        return <TooltipGate Component={Component} originalProps={props} />;
-    };
-};
-
-const TooltipGate = ({
-    Component,
-    originalProps,
-}: {
-    Component: any;
-    originalProps: any;
-}) => {
-    const allTooltipsDisabled = useValue(disableAllTooltips$);
-    if (allTooltipsDisabled) {
-        return <Component {...originalProps} disabled={true} />;
+    if (!enabled || failed) {
+        return <Component {...originalProps} />;
     }
-    return <Component {...originalProps} />;
+
+    const Content = kind === "money" ? MoneyViewTooltipContent : PopulationViewTooltipContent;
+    return (
+        <Component
+            {...originalProps}
+            title={null}
+            description={null}
+            content={
+                <CwdErrorBoundary feature={`${kind} tooltip`} onError={() => setFailed(true)}>
+                    <Content baseContent={originalProps.content} />
+                </CwdErrorBoundary>
+            }
+        />
+    );
 };
 
 const getMoneyViewText = (props: any): ReactNode | null => {
@@ -99,11 +107,11 @@ const getMoneyViewText = (props: any): ReactNode | null => {
 
     // Vanilla icon props identify which stat field is being extended.
     if (props?.icon === MONEY_ICON) {
-        return <ToolbarMoneyDelta />;
+        return <CwdErrorBoundary feature="money trend"><ToolbarMoneyDelta /></CwdErrorBoundary>;
     }
 
     if (props?.icon === POPULATION_ICON) {
-        return <ToolbarPopulationDelta />;
+        return <CwdErrorBoundary feature="population trend"><ToolbarPopulationDelta /></CwdErrorBoundary>;
     }
 
     return null;

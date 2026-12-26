@@ -20,7 +20,6 @@ Helps you **hide visual noise, watch active city problems, and jump to trouble s
 *   **Active Alerts** — click the panel title or sort icon to cycle between A–Z, Z–A, and active alerts only.
 *   **District controls** — independently show/hide City and Park District names and markers.
 *   **Road controls** — show/hide road names and one-way road arrows.
-*   **\[i\] button** — instantly show/hide vanilla mouse-over tooltips.
 *   **Bigger UI** — quick access to the game's interface scaling without launching Developer Mode.
 *   **Extra city info** — shows Money Trends and added population stats.
 
@@ -81,7 +80,7 @@ Thumbnail photo by [Maryia Shedava at Mont Saint-Michel in Normandy, France](htt
 
 *   **地图清理** — 一键显示或隐藏道路名称和单行道箭头。
 
-*   **界面优化** — 减少悬停提示干扰，快速调整游戏界面大小。
+*   **界面优化** — 快速调整游戏界面大小。
 
 *   **城市数据** — 轻松掌握资金和人口变化趋势。
 
@@ -113,20 +112,21 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/city-watchdog.1924169/" />
 <!--Version of the mod-->
-<ModVersion Value="1.5.2" />
+<ModVersion Value="1.5.3" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
 <Dependency Id="" DisplayName="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Improved District and Park District name and marker visibility controls.
-- Visibility now syncs with vanilla panel and Mochi's Hover Colors mod.
-- Yellow indicators show mixed states (if you also have Park Adventures DLC).
-- CWD remembers district visibility settings on reboot.
-- Presets 1 | 2 now save notification checkboxes and Blue Star favorites.
+- Improved compatibility with other mods.
+- Removed the Info button (global tooltip hiding).
+- Improved Money Trends and Population tooltip handling.
+- Added safeguards for UI and system initialization.
+- Recent
+- District + Park District show/hide now syncs with vanilla panel and Mochi's Hover Colors mod.
+- Presets 1 | 2 now save Blue Star favorites in addition to notification checkboxes.
 - Hold 1 second to re-save over older presets to also capture the Blue stars.
-- Compatible with Mochi's Hover Colors mod.
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />

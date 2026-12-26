@@ -149,22 +149,30 @@ namespace CityWatchdog
                     ex);
             }
 
+            // One failing system must not stop the others, above all the notification systems.
+            Schedule<CityWatchdogUISystem>(updateSystem, SystemUpdatePhase.UIUpdate);
+            Schedule<EditorQuickControlsUISystem>(updateSystem, SystemUpdatePhase.UIUpdate);
+            Schedule<TooltipControlSystem>(updateSystem, SystemUpdatePhase.UIUpdate);
+            Schedule<RoadNameControlSystem>(updateSystem, SystemUpdatePhase.UIUpdate);
+            Schedule<DistrictNameControlSystem>(updateSystem, SystemUpdatePhase.UIUpdate);
+            Schedule<DistrictMarkerControlSystem>(updateSystem, SystemUpdatePhase.UIUpdate);
+            Schedule<RoadArrowControlSystem>(updateSystem, SystemUpdatePhase.UIUpdate);
+            Schedule<InterfaceScaleControlSystem>(updateSystem, SystemUpdatePhase.UIUpdate);
+            Schedule<AlertIconSystem>(updateSystem, SystemUpdatePhase.ModificationEnd);
+        }
+
+        // UpdateAt creates the system, so this also catches an exception thrown by its OnCreate.
+        private static void Schedule<T>(UpdateSystem updateSystem, SystemUpdatePhase phase)
+            where T : ComponentSystemBase
+        {
             try
             {
-                updateSystem.UpdateAt<CityWatchdogUISystem>(SystemUpdatePhase.UIUpdate);
-                updateSystem.UpdateAt<EditorQuickControlsUISystem>(SystemUpdatePhase.UIUpdate);
-                updateSystem.UpdateAt<TooltipControlSystem>(SystemUpdatePhase.UIUpdate);
-                updateSystem.UpdateAt<RoadNameControlSystem>(SystemUpdatePhase.UIUpdate);
-                updateSystem.UpdateAt<DistrictNameControlSystem>(SystemUpdatePhase.UIUpdate);
-                updateSystem.UpdateAt<DistrictMarkerControlSystem>(SystemUpdatePhase.UIUpdate);
-                updateSystem.UpdateAt<RoadArrowControlSystem>(SystemUpdatePhase.UIUpdate);
-                updateSystem.UpdateAt<InterfaceScaleControlSystem>(SystemUpdatePhase.UIUpdate);
-                updateSystem.UpdateAt<AlertIconSystem>(SystemUpdatePhase.ModificationEnd);
+                updateSystem.UpdateAt<T>(phase);
             }
             catch (Exception ex)
             {
                 LogUtils.Error(
-                    $"{ModTag} System scheduling failed: " +
+                    $"{ModTag} {typeof(T).Name} failed to start: " +
                     $"{ex.GetType().Name}: {ex.Message}",
                     ex);
             }

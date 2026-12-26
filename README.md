@@ -17,7 +17,6 @@ It can hide/show vanilla alert icons, road names, City and Park District names a
 | **Jump to problem** | Click active counts or Mini HUD icons to jump to matching buildings/problems |
 | **District controls** | Independently hide/show City and Park District names and markers globally |
 | **Road controls** | Hide/show road names and one-way road arrows while building |
-| **Tooltip control** | Use the [i] button to hide/show vanilla hover tooltips; City Watchdog tooltips remain available |
 | **Bigger Game UI** | Quickly toggle the game's Interface Scaling option when you want bigger panels and text |
 | **Bottom-bar info** | Extra money and population details on hover, without opening Info Views |
 
@@ -60,7 +59,6 @@ Default hotkeys:
 - **Shift + N** — open/close the main panel
 - **N** — toggle normal alert icons on/off
 - **\\** — hide/show road names
-- **Unassigned by default** — hide/show game hover tooltips (also available via the [i] button)
 
 Any Hotkey can be changed in the game Options menu.
 

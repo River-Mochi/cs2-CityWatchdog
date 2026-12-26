@@ -62,7 +62,7 @@ module.exports = {
                 auto: true,
                 exportLocalsConvention: "camelCase",
                 namedExport: false,
-                localIdentName: "[local]_[hash:base64:3]",
+                localIdentName: "[local]_cwd_[hash:base64:5]",
               },
             },
           },

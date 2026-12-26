@@ -445,7 +445,7 @@ export const MiniHud = () => {
                     ))}
                 </div>
                 {isDraggable && (
-                  <Tooltip {...{ cwdBypass: true }} tooltip={openHandleTooltip}>
+                  <Tooltip tooltip={openHandleTooltip}>
                     {openHandleButton}
                   </Tooltip>
                 )}

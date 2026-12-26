@@ -1,7 +1,6 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "เปิดแผงแจ้งเตือน",
-  "TooltipToggle": "แสดง/ซ่อนทูลทิปของเกมทั้งหมด\nไม่รวมทูลทิป City Watchdog",
   "TitleBarTooltipPanelOn": "- คลิกชื่อหรือไอคอนจัดเรียงเพื่อสลับมุมมอง\n- ลากชื่อหรือที่จับด้านล่างเพื่อย้ายแผง\n- ฟีเจอร์เพิ่มเติมในตัวเลือก",
   "TitleBarTooltipPanelOff": "ทูลทิป City Watchdog ปิดอยู่\nคลิกเพื่อเปิดกลับ",
   "PanelCollapseToggle": "ขยาย/ยุบแผง\nรีเฟรชรายการแจ้งเตือนที่เกิดขึ้น",

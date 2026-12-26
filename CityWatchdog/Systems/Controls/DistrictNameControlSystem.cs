@@ -59,8 +59,17 @@ namespace CityWatchdog.Systems
             m_MixedMarkers = AddBoolBinding("DistrictMarkersMixed", false);
 
             // Own only this additional registration; leave the vanilla handler untouched.
-            m_NativeModeBinding = new TriggerBinding<int>("DistrictVisibilitySection", "setVisibilityMode", OnNativeModeSelected);
-            GameManager.instance.userInterface.bindings.AddBinding(m_NativeModeBinding);
+            // Optional: a failure here must not stop the rest of CWD from loading.
+            try
+            {
+                TriggerBinding<int> listener = new TriggerBinding<int>("DistrictVisibilitySection", "setVisibilityMode", OnNativeModeSelected);
+                GameManager.instance.userInterface.bindings.AddBinding(listener);
+                m_NativeModeBinding = listener;
+            }
+            catch (Exception ex)
+            {
+                LogUtils.WarnOnce("district-native-listener", () => $"District panel listener unavailable: {ex.Message}", ex);
+            }
         }
 
         protected override void OnGamePreload(Purpose purpose, GameMode mode)
@@ -147,26 +156,34 @@ namespace CityWatchdog.Systems
 
         private void OnNativeModeSelected(int mode)
         {
-            if (!Enabled || !m_CityReady || m_RestorePending || mode < 0 || mode > 2 ||
-                !TryGetBuffer(true, out _))
+            // Shared vanilla trigger: nothing from CWD may escape into the game's UI action.
+            try
             {
-                return;
-            }
+                if (!Enabled || !m_CityReady || m_RestorePending || mode < 0 || mode > 2 ||
+                    !TryGetBuffer(true, out _))
+                {
+                    return;
+                }
 
-            Entity selected = m_SelectedInfo.selectedEntity;
-            if (selected == Entity.Null || !EntityManager.Exists(selected) ||
-                !EntityManager.HasComponent<Area>(selected) ||
-                (!EntityManager.HasComponent<District>(selected) && !EntityManager.HasComponent<OverlayDistrict>(selected)))
+                Entity selected = m_SelectedInfo.selectedEntity;
+                if (selected == Entity.Null || !EntityManager.Exists(selected) ||
+                    !EntityManager.HasComponent<Area>(selected) ||
+                    (!EntityManager.HasComponent<District>(selected) && !EntityManager.HasComponent<OverlayDistrict>(selected)))
+                {
+                    return;
+                }
+
+                DistrictVisibilityType type = DistrictVisibilityUtils.GetVisibilityType(
+                    EntityManager.HasComponent<LeisureDistrict>(selected));
+                // A repeated Marker Only click is still explicit intent to show markers.
+                // Clear the intent flag, but let SyncFromNative decide marker suppression
+                // after the vanilla callback has applied the selected mode.
+                m_BothHiddenMask &= ~DistrictVisibilityUtils.GetTypeMask(type);
+            }
+            catch (Exception ex)
             {
-                return;
+                LogUtils.WarnOnce("district-native-mode", () => $"District panel click handling failed: {ex.Message}", ex);
             }
-
-            DistrictVisibilityType type = DistrictVisibilityUtils.GetVisibilityType(
-                EntityManager.HasComponent<LeisureDistrict>(selected));
-            // A repeated Marker Only click is still explicit intent to show markers.
-            // Clear the intent flag, but let SyncFromNative decide marker suppression
-            // after the vanilla callback has applied the selected mode.
-            m_BothHiddenMask &= ~DistrictVisibilityUtils.GetTypeMask(type);
         }
 
         internal void StopVisibility()

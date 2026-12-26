@@ -113,15 +113,6 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "Ẩn/hiện tên đường" },
 
-                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "Tắt tất cả tooltip của game" },
-                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
-                    "<Phím tắt> để ẩn hoặc hiện TẤT CẢ tooltip khi rê chuột của game — tòa nhà, cư dân, công cụ và biểu tượng menu dưới.\n" +
-                    "Ô [x] này đồng bộ với biểu tượng [i] trong bảng City Watchdog.\n" +
-                    "Không ảnh hưởng tooltip riêng của City Watchdog.\n" +
-                    "**Dùng được trong EDITOR + THÀNH PHỐ.**"
-                },
-                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "Ẩn/hiện tất cả tooltip game" },
-
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "Giao diện game lớn hơn" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "Khi bật [ ✓ ], <toàn bộ giao diện game> sẽ lớn hơn — bảng của game + mod.\n" +
