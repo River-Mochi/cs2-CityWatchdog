@@ -8,96 +8,96 @@
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <!--LongDescription Value="This is a long description" /-->
 <LongDescription>
-    ### City Watchdog
+### City Watchdog
 
-    Helps you **hide visual noise, watch active city problems, and jump to trouble spots fast**. Many bonus QOL features, try it to see :)
+Helps you **hide visual noise, watch active city problems, and jump to trouble spots fast**. Many bonus QOL features, try it to see :)
 
-    #### Features
+#### Features
 
-    *   **Lower Stress** — reduce information overload.
-    *   **Show All / Hide All** — instantly show or hide all city notification icons.
-    *   **Mini HUD** — track notifications you care about with simple total numbers. Click to instantly jump to problems, cycles all locations with each click. Use \*\*Favorites \*\* to control which icons appear. See Options menu (Favorites is recommended, then the Blue stars work as a filter).
-    *   **Active Alerts** — click the panel title or sort icon to cycle between A–Z, Z–A, and active alerts only.
-    *   **District controls** — independently show/hide City and Park District names and markers.
-    *   **Road controls** — show/hide road names and one-way road arrows.
-    *   **\[i\] button** — instantly hide/show cursor and tool tooltips.
-    *   **Bigger UI** — quick access to the game's interface scaling without launching Developer Mode.
-    *   **Extra city info** — shows Money Trends and added population stats.
+*   **Lower Stress** — reduce information overload.
+*   **Show All / Hide All** — instantly show or hide all city notification icons.
+*   **Mini HUD** — track notifications you care about with simple total numbers. Click to instantly jump to problems, cycles all locations with each click. Use \*\*Favorites \*\* to control which icons appear. See Options menu (Favorites is recommended, then the Blue stars work as a filter).
+*   **Active Alerts** — click the panel title or sort icon to cycle between A–Z, Z–A, and active alerts only.
+*   **District controls** — independently show/hide City and Park District names and markers.
+*   **Road controls** — show/hide road names and one-way road arrows.
+*   **\[i\] button** — instantly hide/show cursor and tool tooltips.
+*   **Bigger UI** — quick access to the game's interface scaling without launching Developer Mode.
+*   **Extra city info** — shows Money Trends and added population stats.
 
-    City Watchdog helps you see and manage city info — it does not fix city problems for you.
+City Watchdog helps you see and manage city info — it does not fix city problems for you.
 
-    #### Good to know
+#### Good to know
 
-    * Open the main panel from the top-left Paw icon.
-    * Compatible with [Hover Colors](https://mods.paradoxplaza.com/mods/146044/Windows) mod.
-    * **Blue Stars** are Mini HUD favorites and are automatically saved.
-    *   Safe to remove any time. No Harmony patches.
-    *   **Presets 1 | 2** — save notification checkbox layouts and Blue Star favorites. Click to load; hold 1 second to save. Re-save older presets to include Blue Stars.
-    *   Trends for Population and Money remain in City Watchdog.
+* Open the main panel from the top-left Paw icon.
+* Compatible with [Hover Colors](https://mods.paradoxplaza.com/mods/146044/Windows) mod.
+* **Blue Stars** are Mini HUD favorites and are automatically saved.
+*   Safe to remove any time. No Harmony patches.
+*   **Presets 1 | 2** — save notification checkbox layouts and Blue Star favorites. Click to load; hold 1 second to save. Re-save older presets to include Blue Stars.
+*   Trends for Population and Money remain in City Watchdog.
 
-    ### Support and feedback
+### Support and feedback
 
-    *   Enjoy! Support by clicking LIKE 👍 (top right); helps people know about the mod. No donations requested.
-    *   Feedback is welcome through [Discord](https://discord.gg/gwXgvtyhjc) | [Github](https://github.com/River-Mochi/cs2-CityWatchdog) buttons on the right. Code PRs welcome, License GPL-3.0, details on Github.
+*   Enjoy! Support by clicking LIKE 👍 (top right); helps people know about the mod. No donations requested.
+*   Feedback is welcome through [Discord](https://discord.gg/gwXgvtyhjc) | [Github](https://github.com/River-Mochi/cs2-CityWatchdog) buttons on the right. Code PRs welcome, License GPL-3.0, details on Github.
 Some of my [other mods here](https://mods.paradoxplaza.com/authors/River-mochi/cities_skylines_2).
 
-    ### Credits and Thanks
+### Credits and Thanks
 
-    *   River Mochi - main author
-    *   yenyang - locale tech feedback
-    *   Erdgeist [video here](https://www.youtube.com/watch?v=IoAuewDJDt4)  More options added since this older video.
-    *   ChaosFun [video here](https://www.youtube.com/watch?v=FFRRMy1j6Vw)
-    *   Notices inspired by the original City Controller by Mbyron26
-    *   Money Trends inspired by Show Text Trends (retired) by DanielNZ
-    *   Nukprach, Dataknase, Dorkington, Brainium, Flightech, SonNathan - testers
-    *   UnMaestro - testing, German editor
-    *   Gagaxm - testing, French editor
-    *   Obelix - testing, Portuguese editor
+*   River Mochi - main author
+*   yenyang - locale tech feedback
+*   Erdgeist [video here](https://www.youtube.com/watch?v=IoAuewDJDt4)  More options added since this older video.
+*   ChaosFun [video here](https://www.youtube.com/watch?v=FFRRMy1j6Vw)
+*   Notices inspired by the original City Controller by Mbyron26
+*   Money Trends inspired by Show Text Trends (retired) by DanielNZ
+*   Nukprach, Dataknase, Dorkington, Brainium, Flightech, SonNathan - testers
+*   UnMaestro - testing, German editor
+*   Gagaxm - testing, French editor
+*   Obelix - testing, Portuguese editor
 
-    Thumbnail photo by [Maryia Shedava at Mont Saint-Michel in Normandy, France](https://unsplash.com/photos/a-dog-poses-in-front-of-a-distant-castle-bEpjaU_CTcM)
+Thumbnail photo by [Maryia Shedava at Mont Saint-Michel in Normandy, France](https://unsplash.com/photos/a-dog-poses-in-front-of-a-distant-castle-bEpjaU_CTcM)
 
-    **Languages:** English, Deutsch, Español, Français, Italiano, 日本語, 한국어, Polski, Português Brasileiro, Português Portugal, ไทย, Türkçe, Tiếng Việt, 简体中文, 繁體中文.
+**Languages:** English, Deutsch, Español, Français, Italiano, 日本語, 한국어, Polski, Português Brasileiro, Português Portugal, ไทย, Türkçe, Tiếng Việt, 简体中文, 繁體中文.
 
 
-    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-    #### City Watchdog — 城市监控助手（简体中文）
+#### City Watchdog — 城市监控助手（简体中文）
 
-    **告别满屏警告，还你一个清爽的城市！**
+**告别满屏警告，还你一个清爽的城市！**
 
-    图标太多、界面太乱？轻点按钮即可显示或隐藏地图信息，只保留你想看的内容。
+图标太多、界面太乱？轻点按钮即可显示或隐藏地图信息，只保留你想看的内容。
 
-    **原版不能同时隐藏城区名称和标记，CWD 可以！** 无需反复打开原版面板，轻松清理地图，专心建城。
+**原版不能同时隐藏城区名称和标记，CWD 可以！** 无需反复打开原版面板，轻松清理地图，专心建城。
 
-    #### 主要功能
+#### 主要功能
 
-    *   **一键隐藏警告** — 随时显示或隐藏通知图标，让地图更干净。
+*   **一键隐藏警告** — 随时显示或隐藏通知图标，让地图更干净。
 
-    *   **迷你 HUD + 蓝色星标** — 只追踪关心的问题，点击直达事发地点。
+*   **迷你 HUD + 蓝色星标** — 只追踪关心的问题，点击直达事发地点。
 
-    *   **当前警报 + 预设 1 | 2** — 快速查看实际问题，随时切换常用配置。
+*   **当前警报 + 预设 1 | 2** — 快速查看实际问题，随时切换常用配置。
 
-    *   **城区名称和标记** — 可同时隐藏两者（原版不支持）。
+*   **城区名称和标记** — 可同时隐藏两者（原版不支持）。
 
-    *   **地图清理** — 一键显示或隐藏道路名称和单行道箭头。
+*   **地图清理** — 一键显示或隐藏道路名称和单行道箭头。
 
-    *   **界面优化** — 一键隐藏鼠标和工具提示，快速调整界面大小。
+*   **界面优化** — 一键隐藏鼠标和工具提示，快速调整界面大小。
 
-    *   **城市数据** — 轻松掌握资金和人口变化趋势。
+*   **城市数据** — 轻松掌握资金和人口变化趋势。
 
-    点击左上角的**狗爪图标**即可开始。支持简体中文，更多功能可在游戏内探索。
+点击左上角的**狗爪图标**即可开始。支持简体中文，更多功能可在游戏内探索。
 
-    无需 Harmony，可随时安全卸载。本模组只帮助你管理和发现问题，不会自动解决问题。
+无需 Harmony，可随时安全卸载。本模组只帮助你管理和发现问题，不会自动解决问题。
 
-    #### 支持作者
+#### 支持作者
 
-    作者：River-Mochi
+作者：River-Mochi
 
-    喜欢的话，欢迎点击右上角 **点赞（LIKE）👍**，让更多玩家发现它！
+喜欢的话，欢迎点击右上角 **点赞（LIKE）👍**，让更多玩家发现它！
 
-    无需捐赠，感谢支持，祝大家建城愉快！
+无需捐赠，感谢支持，祝大家建城愉快！
 
-    tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
+tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 </LongDescription>
 <!--Thumbnail-->
 <Thumbnail Value="Properties/Thumbnail-dog-city01.jpg" />
