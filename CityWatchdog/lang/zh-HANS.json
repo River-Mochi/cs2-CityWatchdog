@@ -1,6 +1,7 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "打开警报面板。",
+  "TooltipToggle": "隐藏/显示鼠标及工具提示（含放置警告）。\n菜单悬停提示仍显示。",
   "TitleBarTooltipPanelOn": "- 点击标题或排序图标切换视图。\n- 拖动标题或底部手柄移动面板。\n- 更多功能见选项菜单。",
   "TitleBarTooltipPanelOff": "City Watchdog 提示已关闭。\n点击可重新开启。",
   "PanelCollapseToggle": "展开/收起面板。\n刷新当前警报列表。",

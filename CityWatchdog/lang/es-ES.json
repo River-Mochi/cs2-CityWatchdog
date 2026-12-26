@@ -1,6 +1,7 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Abrir panel de alertas.",
+  "TooltipToggle": "Ocultar/mostrar ayudas del cursor y herramientas, incluidos avisos de colocación.\nLas ayudas de los menús siguen visibles.",
   "TitleBarTooltipPanelOn": "- Pulsa el título o el icono de orden para cambiar de vista.\n- Arrastra el título o el asa inferior para mover el panel.\n- Más funciones en Opciones.",
   "TitleBarTooltipPanelOff": "Las ayudas de City Watchdog están DESACTIVADAS.\nHaz clic para volver a activarlas.",
   "PanelCollapseToggle": "Expandir/contraer panel.\nActualizar alertas activas.",

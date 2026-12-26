@@ -113,6 +113,15 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "Ocultar/mostrar nomes das ruas" },
 
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "Ocultar dicas de ferramentas" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
+                    "<Atalho> — Ocultar/mostrar dicas do cursor e das ferramentas, incluindo avisos de colocação.\n" +
+                    "As dicas dos menus continuam visíveis.\n" +
+                    "Sincronizado com o ícone [i] do painel City Watchdog.\n" +
+                    "**Funciona no EDITOR + CIDADE.**"
+                },
+                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "Ocultar/mostrar dicas de ferramentas" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "Interface do jogo maior" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "Quando ativo [ ✓ ], <toda a interface do jogo> fica maior — painéis do jogo e mods.\n" +

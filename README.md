@@ -2,7 +2,7 @@
 
 City Watchdog helps you **hide visual noise, watch active city problems, and jump to trouble spots fast**.
 
-It can hide/show vanilla alert icons, road names, City and Park District names and markers, one-way road arrows, game hover tooltips, and more. It also adds a small Mini HUD with live alert counts so you can keep building without keeping the full panel open.
+It can hide/show vanilla alert icons, road names, City and Park District names and markers, one-way road arrows, cursor and tool tooltips, and more. It also adds a small Mini HUD with live alert counts so you can keep building without keeping the full panel open.
 
 ## Key things it does
 
@@ -17,6 +17,7 @@ It can hide/show vanilla alert icons, road names, City and Park District names a
 | **Jump to problem** | Click active counts or Mini HUD icons to jump to matching buildings/problems |
 | **District controls** | Independently hide/show City and Park District names and markers globally |
 | **Road controls** | Hide/show road names and one-way road arrows while building |
+| **Tooltip control** | Use the [i] button to hide/show cursor and tool tooltips, including placement warnings; menu hover tooltips remain visible |
 | **Bigger Game UI** | Quickly toggle the game's Interface Scaling option when you want bigger panels and text |
 | **Bottom-bar info** | Extra money and population details on hover, without opening Info Views |
 
@@ -60,6 +61,8 @@ Default hotkeys:
 - **N** — toggle normal alert icons on/off
 - **\\** — hide/show road names
 
+- **Unassigned by default** — hide/show cursor and tool tooltips (also available via the [i] button)
+
 Any Hotkey can be changed in the game Options menu.
 
 ## Future plans
@@ -73,7 +76,7 @@ The full notification panel stays city-only. In Editor mode, your same **Open/Cl
 - **Bigger Game UI** — turn Interface Scaling on or off
 - **Road Names** — hide/show map road labels
 - **1-way Arrows** — show/hide directions without opening a road tool
-- **All Game Tooltips** — hide/show hover tooltips
+- **Tool Tooltips** — hide/show cursor and tool tooltips
 
 ## Supported Languages
 English, French, Spanish, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Portuguese (Portugal), Simplified Chinese, Traditional Chinese, Thai, Vietnamese, Turkish.

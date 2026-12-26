@@ -113,6 +113,15 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "Straßennamen aus/ein" },
 
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "Tool-Tooltips ausblenden" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
+                    "<Tastenkürzel> — Mauszeiger- und Tool-Tooltips aus/ein, auch Platzierungswarnungen.\n" +
+                    "Menü-Tooltips bleiben sichtbar.\n" +
+                    "Mit dem [i]-Symbol im City Watchdog-Panel synchronisiert.\n" +
+                    "**Funktioniert in EDITOR + STADT.**"
+                },
+                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "Tool-Tooltips aus/ein" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "Größere Spieloberfläche" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "Wenn aktiv [ ✓ ], wird die <gesamte Spieloberfläche> größer — Spiel- und Mod-Fenster.\n" +

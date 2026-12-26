@@ -1,6 +1,7 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Ouvrir le panneau d’alertes.",
+  "TooltipToggle": "Masquer/afficher les infobulles du curseur et des outils, y compris les alertes de placement.\nLes infobulles des menus restent visibles.",
   "TitleBarTooltipPanelOn": "- Clique sur le titre ou l’icône de tri pour changer de vue.\n- Fais glisser le titre ou la poignée du bas pour déplacer le panneau.\n- Plus de fonctions dans les Options.",
   "TitleBarTooltipPanelOff": "Les infobulles City Watchdog sont DÉSACTIVÉES.\nClique pour les réactiver.",
   "PanelCollapseToggle": "Développer/réduire le panneau.\nActualiser les alertes actives.",

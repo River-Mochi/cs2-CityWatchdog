@@ -113,6 +113,15 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "Ukryj/pokaż nazwy dróg" },
 
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "Ukryj podpowiedzi narzędzi" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
+                    "<Skrót> — Ukryj/pokaż podpowiedzi kursora i narzędzi, także ostrzeżenia przy budowie.\n" +
+                    "Podpowiedzi menu pozostają widoczne.\n" +
+                    "Zsynchronizowane z ikoną [i] w panelu City Watchdog.\n" +
+                    "**Działa w EDYTORZE + MIEŚCIE.**"
+                },
+                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "Ukryj/pokaż podpowiedzi narzędzi" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "Większy interfejs gry" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "Gdy włączone [ ✓ ], <cały interfejs gry> jest większy — panele gry i modów.\n" +

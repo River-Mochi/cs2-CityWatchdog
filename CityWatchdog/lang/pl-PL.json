@@ -1,6 +1,7 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "Otwórz panel alertów.",
+  "TooltipToggle": "Ukryj/pokaż podpowiedzi kursora i narzędzi, także ostrzeżenia przy budowie.\nPodpowiedzi menu pozostają widoczne.",
   "TitleBarTooltipPanelOn": "- Kliknij tytuł lub ikonę sortowania, aby zmienić widok.\n- Przeciągnij tytuł lub dolny uchwyt, aby przesunąć panel.\n- Więcej funkcji w opcjach.",
   "TitleBarTooltipPanelOff": "Podpowiedzi City Watchdog są WYŁĄCZONE.\nKliknij, aby je ponownie włączyć.",
   "PanelCollapseToggle": "Rozwiń/zwiń panel.\nOdśwież aktywne alerty.",

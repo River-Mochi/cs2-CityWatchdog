@@ -113,6 +113,15 @@ namespace CityWatchdog
                 },
                 { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleRoadNamesAction), "Masquer/afficher les noms de rues" },
 
+                { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)), "Masquer les infobulles d’outils" },
+                { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.ToggleAllTooltipsKeyboardBinding)),
+                    "<Raccourci> — Masquer/afficher les infobulles du curseur et des outils, y compris les alertes de placement.\n" +
+                    "Les infobulles des menus restent visibles.\n" +
+                    "Synchronisé avec l’icône [i] du panneau City Watchdog.\n" +
+                    "**Fonctionne dans ÉDITEUR + VILLE.**"
+                },
+                { m_Settings.GetBindingKeyLocaleID(CwdSettings.ToggleAllTooltipsAction), "Masquer/afficher les infobulles d’outils" },
+
                 { m_Settings.GetOptionLabelLocaleID(nameof(CwdSettings.InterfaceScaling)), "Interface de jeu agrandie" },
                 { m_Settings.GetOptionDescLocaleID(nameof(CwdSettings.InterfaceScaling)),
                     "Si activé [ ✓ ], <toute l’interface du jeu> est plus grande — panneaux du jeu et des mods.\n" +

@@ -20,6 +20,7 @@ Helps you **hide visual noise, watch active city problems, and jump to trouble s
 *   **Active Alerts** — click the panel title or sort icon to cycle between A–Z, Z–A, and active alerts only.
 *   **District controls** — independently show/hide City and Park District names and markers.
 *   **Road controls** — show/hide road names and one-way road arrows.
+*   **\[i\] button** — instantly hide/show cursor and tool tooltips.
 *   **Bigger UI** — quick access to the game's interface scaling without launching Developer Mode.
 *   **Extra city info** — shows Money Trends and added population stats.
 
@@ -80,7 +81,7 @@ Thumbnail photo by [Maryia Shedava at Mont Saint-Michel in Normandy, France](htt
 
 *   **地图清理** — 一键显示或隐藏道路名称和单行道箭头。
 
-*   **界面优化** — 快速调整游戏界面大小。
+*   **界面优化** — 一键隐藏鼠标和工具提示，快速调整界面大小。
 
 *   **城市数据** — 轻松掌握资金和人口变化趋势。
 
@@ -112,15 +113,15 @@ tags: Visual, UI UX tool tips, UI organize icons, Mini HUD view, clean UI
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/city-watchdog.1924169/" />
 <!--Version of the mod-->
-<ModVersion Value="1.5.3" />
+<ModVersion Value="1.5.4" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
 <Dependency Id="" DisplayName="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
+- Restored the Info button and optional hotkey to hide/show mouse and tool tooltips. Menu hover tooltips stay visible.
 - Improved compatibility with other mods.
-- Removed the Info button (global tooltip hiding).
 - Improved Money Trends and Population tooltip handling.
 - Added safeguards for UI and system initialization.
 - Recent

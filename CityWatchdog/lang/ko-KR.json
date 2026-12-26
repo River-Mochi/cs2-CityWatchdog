@@ -1,6 +1,7 @@
 {
   "EntryButtonTitle": "CITY WATCHDOG",
   "EntryButtonDescription": "알림 경고 패널 열기.",
+  "TooltipToggle": "커서와 도구 툴팁(배치 경고 포함) 표시/숨기기.\n메뉴 툴팁은 계속 표시됩니다.",
   "TitleBarTooltipPanelOn": "- 제목 또는 정렬 아이콘을 클릭해 보기 전환.\n- 제목이나 하단 손잡이를 드래그해 패널 이동.\n- 더 많은 기능은 옵션에 있습니다.",
   "TitleBarTooltipPanelOff": "City Watchdog 툴팁이 꺼져 있습니다.\n클릭하면 다시 켤 수 있습니다.",
   "PanelCollapseToggle": "패널 펼치기/접기.\n활성 알림 목록 새로고침.",
